@@ -1,1 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TOÁN HỌC – KỲ 1</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #162238;
+    --muted: #5c6b82;
+    --primary: #1d4ed8;
+    --primary-2: #0f766e;
+    --border: #dbe3ef;
+    --ok-bg: #ecfdf5;
+    --ok-bd: #10b981;
+    --bad-bg: #fef2f2;
+    --bad-bd: #ef4444;
+    --bad-tx: #991b1b;
+    --done-bg: #dcfce7;
+    --done-tx: #166534;
+    --undone-bg: #fef3c7;
+    --undone-tx: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 64px; }
+  .hero { background: linear-gradient(135deg, #1e3a8a, #0f766e); color: #fff; border-radius: 18px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .hero-title { margin: 0; font-size: 28px; font-weight: 800; }
+  .hero-sub { margin: 4px 0 0; font-size: 14px; opacity: 0.92; }
+  .term-switch { display: inline-flex; background: rgba(255,255,255,0.16); padding: 4px; border-radius: 12px; gap: 4px; }
+  .term-btn { border: none; background: transparent; color: #fff; font-weight: 700; padding: 8px 14px; border-radius: 9px; cursor: pointer; font-size: 13px; }
+  .term-btn.active { background: #fff; color: #1e3a8a; }
+  .main-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+  .nav-big { border: 2px solid var(--border); background: var(--card); color: var(--ink); border-radius: 16px; padding: 18px 20px; text-align: left; cursor: pointer; }
+  .nav-big.active { border-color: var(--primary); background: #eff6ff; }
+  .big-label { font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .big-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .badge-count { background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .badge-count.warn { background: #dc2626; }
+  .panel { margin-top: 18px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .week-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+  .week-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #fff; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .week-card:hover { border-color: var(--primary); }
+  .week-title { font-weight: 800; font-size: 16px; }
+  .week-topic { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .status-bar { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; width: fit-content; }
+  .status-done { background: var(--done-bg); color: var(--done-tx); border: 1px solid #86efac; }
+  .status-undone { background: var(--undone-bg); color: var(--undone-tx); border: 1px solid #fcd34d; }
+  .score-pill { font-size: 12px; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 4px 9px; border-radius: 8px; }
+  .q-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 14px; background: #fff; }
+  .q-card.q-correct { border-color: var(--ok-bd); background: var(--ok-bg); }
+  .q-card.q-wrong { border-color: var(--bad-bd); background: var(--bad-bg); }
+  .q-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .q-num { font-weight: 800; color: var(--primary); font-size: 14px; }
+  .verdict-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; color: #fff; }
+  .verdict-ok { background: #10b981; }
+  .verdict-bad { background: #ef4444; }
+  .q-prompt { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .choice-group { display: grid; gap: 8px; }
+  .choice-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; cursor: pointer; font-size: 14px; }
+  .steps-box { margin-bottom: 12px; }
+  .steps-box label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  textarea.steps-input { width: 100%; min-height: 70px; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px; }
+  .answer-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .ans-label { font-weight: 700; font-size: 14px; }
+  input.ans-input, input.seq-input { border: 1.5px solid #94a3b8; border-radius: 9px; padding: 8px 11px; font-size: 15px; font-weight: 700; background: #fff; }
+  input.ans-input { width: 170px; }
+  input.seq-input { width: 96px; text-align: center; }
+  .unit-tag { font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 6px 10px; border-radius: 8px; font-size: 14px; }
+  .frac-input-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px; border: 1.5px dashed #64748b; border-radius: 12px; background: #f8fafc; }
+  .frac-input-box input { width: 82px; text-align: center; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 6px 8px; font-size: 15px; font-weight: 700; background: #fff; }
+  .frac-bar { width: 82px; height: 2.5px; background: var(--ink); }
+  .visual-box { margin: 10px 0 14px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); overflow-x: auto; }
+  .solution-box { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #fff; border-left: 4px solid #ef4444; color: var(--bad-tx); font-size: 14px; }
+  .solution-box ol { margin: 6px 0 6px 18px; padding: 0; }
+  .btn { border: none; border-radius: 11px; padding: 10px 16px; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--primary-2); color: #fff; }
+  .btn-secondary { background: #e2e8f0; color: var(--ink); }
+  .grade-banner { margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: #eff6ff; border: 1.5px solid #93c5fd; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .grade-score { font-size: 22px; font-weight: 900; color: #1e3a8a; }
+  .relearn-remove-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #ecfdf5; border: 1px solid #6ee7b7; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .top-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1 class="hero-title" id="appTitle">TOÁN HỌC – KỲ 1</h1>
+      <p class="hero-sub">Khung app mẫu: Phân số · Que diêm · Hình vẽ · Chấm thông minh · Học lại</p>
+    </div>
+    <div class="term-switch">
+      <button class="term-btn active" id="btnKy1" onclick="switchTerm('ky1')">KỲ 1 (Tập 1)</button>
+      <button class="term-btn" id="btnKy2" onclick="switchTerm('ky2')">KỲ 2 (Tập 2)</button>
+    </div>
+  </header>
 
+  <nav class="main-nav">
+    <button class="nav-big active" id="navReview" onclick="setView('review')">
+      <div class="big-label">
+        <span>ÔN TẬP TUẦN</span>
+        <span class="badge-count" id="weekCountBadge">2 tuần mẫu</span>
+      </div>
+      <div class="big-desc">Học từng tuần theo trình tự · Có nút Chấm bài ở cuối tuần</div>
+    </button>
+    <button class="nav-big" id="navRelearn" onclick="setView('relearn')">
+      <div class="big-label">
+        <span>HỌC LẠI</span>
+        <span class="badge-count warn" id="relearnCountBadge">0 câu</span>
+      </div>
+      <div class="big-desc">Tự lưu câu làm sai · Làm đúng mới hiện nút tích bỏ từng câu</div>
+    </button>
+  </nav>
+
+  <section class="panel" id="appContent"></section>
+</div>
+
+<script>
+const STORAGE_KEY = "toan_lop4_step_v2";
+
+const CURRICULUM = {
+  ky1: {
+    title: "TOÁN HỌC – KỲ 1",
+    weeks: [
+      {
+        id: "ky1-tuan-01",
+        weekLabel: "Tuần 1",
+        topic: "Số có nhiều chữ số, dãy số, que diêm & đơn vị",
+        questions: [
+          {
+            id: "q1-1",
+            number: "Câu 1",
+            type: "number",
+            prompt: "Viết số gồm 5 nghìn, 0 trăm, 2 chục, 8 đơn vị (thử gõ 5028 hoặc 5 028):",
+            requireSteps: false,
+            unit: "",
+            answer: 5028,
+            steps: ["5 nghìn = 5 000; 2 chục = 20; 8 đơn vị = 8.", "Cộng lại được 5 028."],
+            answerText: "5 028"
+          },
+          {
+            id: "q1-2",
+            number: "Câu 2",
+            type: "sequence",
+            prompt: "Điền các số thích hợp vào dãy số cách đều:",
+            sequencePrefix: "1 200 ; 1 400 ;",
+            sequenceSuffix: "; 2 000",
+            answers: [1600, 1800],
+            steps: ["Mỗi số cách nhau 200 đơn vị.", "Điền 1 600 và 1 800."],
+            answerText: "1 600 ; 1 800"
+          },
+          {
+            id: "q1-3",
+            number: "Câu 3",
+            type: "matchstick",
+            prompt: "Quan sát hình xếp que diêm dưới đây. Có tất cả bao nhiêu que diêm?",
+            visualType: "matchsticks_row",
+            matchCount: 7,
+            unit: "que diêm",
+            answer: 7,
+            steps: ["Đếm lần lượt từ trái sang phải có 7 que diêm."],
+            answerText: "7 que diêm"
+          },
+          {
+            id: "q1-4",
+            number: "Câu 4",
+            type: "number",
+            prompt: "Một bao gạo nặng 10 kg. Hỏi 3 bao gạo như vậy nặng bao nhiêu ki-lô-gam?",
+            requireSteps: true,
+            unit: "kg",
+            answer: 30,
+            steps: ["Cân nặng 3 bao gạo là: 10 × 3 = 30 (kg)."],
+            answerText: "30 kg"
+          }
+        ]
+      },
+      {
+        id: "ky1-tuan-02",
+        weekLabel: "Tuần 2",
+        topic: "Góc & hình vẽ trực quan",
+        questions: [
+          {
+            id: "q2-1",
+            number: "Câu 1",
+            type: "choice",
+            prompt: "Quan sát hình góc dưới đây. Đây là loại góc nào?",
+            visualType: "angle_obtuse",
+            choices: [
+              { key: "A", label: "Góc nhọn" },
+              { key: "B", label: "Góc vuông" },
+              { key: "C", label: "Góc tù" },
+              { key: "D", label: "Góc bẹt" }
+            ],
+            answerChoice: "C",
+            steps: ["Góc lớn hơn góc vuông và nhỏ hơn góc bẹt là góc tù."],
+            answerText: "C (Góc tù)"
+          }
+        ]
+      }
+    ]
+  },
+  ky2: {
+    title: "TOÁN HỌC – KỲ 2",
+    weeks: [
+      {
+        id: "ky2-tuan-01",
+        weekLabel: "Tuần 1 (Kỳ 2)",
+        topic: "Phân số & hình chia phần",
+        questions: [
+          {
+            id: "q2-101",
+            number: "Câu 1",
+            type: "fraction",
+            prompt: "Hình tròn chia thành 4 phần bằng nhau, tô màu 3 phần. Viết phân số chỉ phần đã tô màu:",
+            visualType: "pie_fraction",
+            pieTotal: 4,
+            pieShaded: 3,
+            unit: "",
+            numerator: 3,
+            denominator: 4,
+            allowEquivalent: false,
+            steps: ["Chia 4 phần bằng nhau nên mẫu số là 4.", "Tô màu 3 phần nên tử số là 3 -> phân số 3/4."],
+            answerText: "3/4"
+          },
+          {
+            id: "q2-102",
+            number: "Câu 2",
+            type: "fraction",
+            prompt: "Viết phân số bằng với phân số 1/2:",
+            unit: "",
+            numerator: 1,
+            denominator: 2,
+            allowEquivalent: true,
+            steps: ["Nhân cả tử và mẫu của 1/2 với cùng một số khác 0 (ví dụ 2/4)."],
+            answerText: "1/2 (hoặc phân số bằng 1/2 như 2/4)"
+          }
+        ]
+      }
+    ]
+  }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    term: "ky1", view: "review", selectedWeekId: "ky1-tuan-01",
+    completedWeeks: {}, weekScores: {}, draftAnswers: {},
+    relearn: [], relearnDrafts: {}, relearnCheckedCorrect: {}, relearnMarkedRemove: {}
+  };
+}
+
+let state = loadState();
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+function parseSmartNumber(raw) {
+  if (raw === null || raw === undefined) return NaN;
+  let s = String(raw).trim().replace(/\s+/g, "");
+  if (!s) return NaN;
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  else s = s.replace(/,/g, ".");
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function gcd(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b !== 0) { const t = b; b = a % b; a = t; }
+  return a || 1;
+}
+
+function checkFractionAnswer(numRaw, denRaw, q) {
+  const n = parseSmartNumber(numRaw), d = parseSmartNumber(denRaw);
+  if (!Number.isInteger(n) || !Number.isInteger(d) || d === 0) return false;
+  if (q.allowEquivalent) {
+    const gU = gcd(n, d), gA = gcd(q.numerator, q.denominator);
+    return (n / gU) === (q.numerator / gA) && (d / gU) === (q.denominator / gA);
+  }
+  return n === q.numerator && d === q.denominator;
+}
+
+function evaluateQuestion(q, u) {
+  if (!u) return false;
+  if (q.type === "choice") return u.choice === q.answerChoice;
+  if (q.type === "number" || q.type === "matchstick") {
+    const val = parseSmartNumber(u.number);
+    return !Number.isNaN(val) && val === q.answer;
+  }
+  if (q.type === "sequence") {
+    const arr = u.sequence || [];
+    if (arr.length !== q.answers.length) return false;
+    return q.answers.every((exp, idx) => parseSmartNumber(arr[idx]) === exp);
+  }
+  if (q.type === "fraction") return checkFractionAnswer(u.num, u.den, q);
+  return false;
+}
+
+function renderVisual(q) {
+  if (q.visualType === "matchsticks_row") {
+    const count = q.matchCount || 6;
+    let sticks = "";
+    for (let i = 0; i < count; i++) {
+      const x = 18 + i * 44;
+      sticks += `<g transform="translate(${x}, 18)"><line x1="0" y1="68" x2="0" y2="14" stroke="#d97706" stroke-width="6" stroke-linecap="round"/><ellipse cx="0" cy="11" rx="6" ry="8" fill="#dc2626"/></g>`;
+    }
+    const w = Math.max(220, 26 + count * 44);
+    return `<div class="visual-box"><svg width="${w}" height="100" viewBox="0 0 ${w} 100">${sticks}</svg></div>`;
+  }
+  if (q.visualType === "angle_obtuse") {
+    return `<div class="visual-box"><svg width="240" height="125" viewBox="0 0 240 125"><line x1="60" y1="100" x2="210" y2="100" stroke="#1e293b" stroke-width="3"/><line x1="60" y1="100" x2="22" y2="28" stroke="#1e293b" stroke-width="3"/><path d="M 92 100 A 32 32 0 0 0 46 72" fill="none" stroke="#2563eb" stroke-width="2.5"/><circle cx="60" cy="100" r="4" fill="#dc2626"/><text x="52" y="118" font-size="13" font-weight="700">O</text><text x="195" y="118" font-size="13" font-weight="700">x</text><text x="12" y="24" font-size="13" font-weight="700">y</text></svg></div>`;
+  }
+  if (q.visualType === "pie_fraction") {
+    const total = q.pieTotal || 4, shaded = q.pieShaded || 3, cx = 65, cy = 65, r = 48;
+    let paths = "";
+    for (let i = 0; i < total; i++) {
+      const a1 = (-90 + i * (360 / total)) * Math.PI / 180;
+      const a2 = (-90 + (i + 1) * (360 / total)) * Math.PI / 180;
+      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+      const largeArc = (360 / total) > 180 ? 1 : 0;
+      const fill = i < shaded ? "#3b82f6" : "#e2e8f0";
+      paths += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${fill}" stroke="#1e293b" stroke-width="2"/>`;
+    }
+    return `<div class="visual-box"><svg width="130" height="130" viewBox="0 0 130 130">${paths}</svg></div>`;
+  }
+  return "";
+}
+
+function escapeAttr(v) { return String(v ?? "").replace(/"/g, "&quot;"); }
+function getDraft(key) { return state.draftAnswers[key] || {}; }
+function setDraftField(key, field, value, idx = null) {
+  if (!state.draftAnswers[key]) state.draftAnswers[key] = {};
+  if (idx !== null) {
+    if (!Array.isArray(state.draftAnswers[key][field])) state.draftAnswers[key][field] = [];
+    state.draftAnswers[key][field][idx] = value;
+  } else state.draftAnswers[key][field] = value;
+  saveState();
+}
+
+function renderInputControl(q, key, cur, onChangeExpr) {
+  if (q.type === "choice") {
+    return `<div class="choice-group">${q.choices.map(c => `
+      <label class="choice-item">
+        <input type="radio" name="${key}_choice" value="${c.key}" ${cur.choice === c.key ? "checked" : ""} onchange="${onChangeExpr('choice', `'${c.key}'`)}" />
+        <span><strong>${c.key}.</strong> ${c.label}</span>
+      </label>`).join("")}</div>`;
+  }
+  let html = "";
+  if (q.requireSteps) {
+    html += `<div class="steps-box"><label>Các bước làm của em:</label><textarea class="steps-input" oninput="${onChangeExpr('steps', 'this.value')}">${cur.steps ? escapeAttr(cur.steps) : ""}</textarea></div>`;
+  }
+  if (q.type === "number" || q.type === "matchstick") {
+    html += `<div class="answer-line"><span class="ans-label">Đáp án:</span><input type="text" class="ans-input" value="${escapeAttr(cur.number ?? "")}" oninput="${onChangeExpr('number', 'this.value')}" />${q.unit ? `<span class="unit-tag">${q.unit}</span>` : ""}</div>`;
+  } else if (q.type === "sequence") {
+    const seq = cur.sequence || [];
+    const inputs = q.answers.map((_, idx) => `<input type="text" class="seq-input" value="${escapeAttr(seq[idx] ?? "")}" oninput="${onChangeExpr('sequence', 'this.value', idx)}" />`).join(" ; ");
+    html += `<div class="answer-line"><span class="ans-label">Dãy số:</span><span>${q.sequencePrefix || ""}</span>${inputs}<span>${q.sequenceSuffix || ""}</span></div>`;
+  } else if (q.type === "fraction") {
+    html += `<div class="answer-line"><span class="ans-label">Phân số:</span><div class="frac-input-box"><input type="text" value="${escapeAttr(cur.num ?? "")}" placeholder="Tử" oninput="${onChangeExpr('num', 'this.value')}" /><div class="frac-bar"></div><input type="text" value="${escapeAttr(cur.den ?? "")}" placeholder="Mẫu" oninput="${onChangeExpr('den', 'this.value')}" /></div></div>`;
+  }
+  return html;
+}
+
+function getCurrentTermData() { return CURRICULUM[state.term] || CURRICULUM.ky1; }
+function findWeek(weekId) {
+  for (const t of Object.keys(CURRICULUM)) {
+    const w = CURRICULUM[t].weeks.find(x => x.id === weekId);
+    if (w) return w;
+  }
+  return getCurrentTermData().weeks[0];
+}
+function switchTerm(t) { state.term = t; state.selectedWeekId = CURRICULUM[t].weeks[0].id; state.view = "review"; saveState(); render(); }
+function setView(v) { state.view = v; saveState(); render(); }
+function openWeek(id) { state.selectedWeekId = id; state.view = "week_detail"; saveState(); render(); }
+
+function addToRelearn(week, q) {
+  const rid = `${week.id}__${q.id}`;
+  if (!state.relearn.some(x => x.relearnId === rid)) {
+    state.relearn.push({ relearnId: rid, weekLabel: week.weekLabel, question: q });
+  }
+}
+
+function gradeCurrentWeek(weekId) {
+  const week = findWeek(weekId);
+  let correct = 0;
+  const results = {};
+  week.questions.forEach(q => {
+    const ok = evaluateQuestion(q, getDraft(`${week.id}__${q.id}`));
+    results[q.id] = ok;
+    if (ok) correct++;
+    else addToRelearn(week, q);
+  });
+  state.completedWeeks[week.id] = true;
+  state.weekScores[week.id] = { correct, total: week.questions.length, results };
+  saveState();
+  render();
+}
+
+function onRelearnInput(rid, field, val, idx = null) {
+  if (!state.relearnDrafts[rid]) state.relearnDrafts[rid] = {};
+  if (idx !== null) {
+    if (!Array.isArray(state.relearnDrafts[rid][field])) state.relearnDrafts[rid][field] = [];
+    state.relearnDrafts[rid][field][idx] = val;
+  } else state.relearnDrafts[rid][field] = val;
+  saveState();
+}
+
+function checkRelearnItem(rid) {
+  const item = state.relearn.find(x => x.relearnId === rid);
+  if (!item) return;
+  const ok = evaluateQuestion(item.question, state.relearnDrafts[rid] || {});
+  state.relearnCheckedCorrect[rid] = ok;
+  if (!ok) delete state.relearnMarkedRemove[rid];
+  saveState();
+  render();
+}
+
+function toggleRemoveCheckbox(rid, checked) {
+  if (!state.relearnCheckedCorrect[rid]) return;
+  state.relearnMarkedRemove[rid] = checked;
+  saveState();
+}
+
+function saveRelearnRemovals() {
+  const ids = Object.keys(state.relearnMarkedRemove).filter(id => state.relearnCheckedCorrect[id] && state.relearnMarkedRemove[id]);
+  if (!ids.length) return;
+  state.relearn = state.relearn.filter(x => !ids.includes(x.relearnId));
+  ids.forEach(id => {
+    delete state.relearnDrafts[id];
+    delete state.relearnCheckedCorrect[id];
+    delete state.relearnMarkedRemove[id];
+  });
+  saveState();
+  render();
+}
+
+function render() {
+  const termObj = getCurrentTermData();
+  document.getElementById("appTitle").textContent = termObj.title;
+  document.getElementById("btnKy1").classList.toggle("active", state.term === "ky1");
+  document.getElementById("btnKy2").classList.toggle("active", state.term === "ky2");
+  document.getElementById("navReview").classList.toggle("active", state.view !== "relearn");
+  document.getElementById("navRelearn").classList.toggle("active", state.view === "relearn");
+  document.getElementById("weekCountBadge").textContent = `${termObj.weeks.length} tuần mẫu`;
+  document.getElementById("relearnCountBadge").textContent = `${state.relearn.length} câu`;
+
+  const el = document.getElementById("appContent");
+  if (state.view === "relearn") {
+    if (!state.relearn.length) {
+      el.innerHTML = `<h2 style="margin:0 0 6px;">HỌC LẠI</h2><p class="muted">Chưa có câu làm sai nào. Làm bài ở Ôn tập tuần và bấm Chấm bài, câu sai sẽ tự lưu vào đây.</p>`;
+      return;
+    }
+    el.innerHTML = `<h2 style="margin:0 0 4px;">HỌC LẠI (${state.relearn.length} câu)</h2><div class="muted">Làm đúng mới hiện nút tích bỏ riêng câu đó, sau đó bấm Lưu.</div>` +
+      state.relearn.map(item => {
+        const rid = item.relearnId, q = item.question;
+        const checked = state.relearnCheckedCorrect[rid];
+        const okNow = checked === true, badNow = checked === false;
+        const fn = (f, e, idx = null) => idx !== null ? `onRelearnInput('${rid}','${f}',${e},${idx})` : `onRelearnInput('${rid}','${f}',${e})`;
+        return `<div class="q-card ${okNow ? "q-correct" : badNow ? "q-wrong" : ""}">
+          <div class="q-head"><span class="q-num">${item.weekLabel} · ${q.number}</span>${checked !== undefined ? `<span class="verdict-tag ${okNow ? "verdict-ok" : "verdict-bad"}">${okNow ? "ĐÚNG" : "CHƯA ĐÚNG"}</span>` : ""}</div>
+          <div class="q-prompt">${q.prompt}</div>
+          ${renderVisual(q)}
+          ${renderInputControl(q, rid, state.relearnDrafts[rid] || {}, fn)}
+          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="checkRelearnItem('${rid}')">Kiểm tra câu này</button></div>
+          ${badNow ? `<div class="solution-box"><strong>Cách làm từng bước:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
+          ${okNow ? `<div class="relearn-remove-box"><label style="display:flex;align-items:center;gap:8px;font-weight:700;color:#065f46;cursor:pointer;"><input type="checkbox" ${state.relearnMarkedRemove[rid] ? "checked" : ""} onchange="toggleRemoveCheckbox('${rid}', this.checked)"/><span>Tích bỏ học lại câu này</span></label><button class="btn btn-success" onclick="saveRelearnRemovals()">Lưu</button></div>` : ""}
+        </div>`;
+      }).join("");
+    return;
+  }
+
+  if (state.view === "week_detail") {
+    const week = findWeek(state.selectedWeekId);
+    const sc = state.weekScores[week.id];
+    const done = !!state.completedWeeks[week.id];
+    el.innerHTML = `
+      <div class="top-actions">
+        <button class="btn btn-secondary" onclick="setView('review')">← Danh sách tuần</button>
+        <span class="status-bar ${done ? "status-done" : "status-undone"}">${done ? "● Đã học" : "○ Chưa học"}</span>
+      </div>
+      <h2 style="margin:6px 0 2px;">${week.weekLabel}: ${week.topic}</h2>
+      ${week.questions.map(q => {
+        const key = `${week.id}__${q.id}`;
+        const hasRes = sc && Object.prototype.hasOwnProperty.call(sc.results, q.id);
+        const ok = hasRes ? sc.results[q.id] : null;
+        const fn = (f, e, idx = null) => idx !== null ? `setDraftField('${key}','${f}',${e},${idx})` : `setDraftField('${key}','${f}',${e})`;
+        return `<div class="q-card ${hasRes ? (ok ? "q-correct" : "q-wrong") : ""}">
+          <div class="q-head"><span class="q-num">${q.number}</span>${hasRes ? `<span class="verdict-tag ${ok ? "verdict-ok" : "verdict-bad"}">${ok ? "ĐÚNG" : "SAI"}</span>` : ""}</div>
+          <div class="q-prompt">${q.prompt}</div>
+          ${renderVisual(q)}
+          ${renderInputControl(q, key, getDraft(key), fn)}
+          ${hasRes && !ok ? `<div class="solution-box"><strong>Cách làm từng bước:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
+        </div>`;
+      }).join("")}
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;"><button class="btn btn-primary" style="padding:12px 22px;" onclick="gradeCurrentWeek('${week.id}')">Chấm bài</button></div>
+      ${sc ? `<div class="grade-banner"><div><strong>Kết quả ${week.weekLabel}</strong><div class="muted">Câu sai tự lưu vào HỌC LẠI.</div></div><div class="grade-score">Điểm: ${sc.correct}/${sc.total}</div></div>` : ""}`;
+    return;
+  }
+
+  el.innerHTML = `<h2 style="margin:0 0 4px;">ÔN TẬP TUẦN – ${termObj.title}</h2><div class="muted">Chọn từng tuần theo trình tự để làm bài.</div><div class="week-list">` +
+    termObj.weeks.map(w => {
+      const done = !!state.completedWeeks[w.id], sc = state.weekScores[w.id];
+      return `<div class="week-card" onclick="openWeek('${w.id}')">
+        <div><div class="week-title">${w.weekLabel}</div><div class="week-topic">${w.topic}</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="status-bar ${done ? "status-done" : "status-undone"}">${done ? "● Đã học" : "○ Chưa học"}</span>
+          ${sc ? `<span class="score-pill">Điểm: ${sc.correct}/${sc.total}</span>` : `<span class="muted">${w.questions.length} câu</span>`}
+        </div>
+      </div>`;
+    }).join("") + `</div>`;
+}
+
+render();
+</script>
+</body>
+</html>
