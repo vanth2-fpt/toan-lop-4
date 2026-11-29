@@ -1,239 +1,1082 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Chủ - Dark Mode</title>
-    <style>
-        /* Reset CSS cơ bản */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOÁN HỌC KỲ 1 - Vở Bài Tập Toán 4</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
 
-        /* Biến màu cho giao diện nền đen */
-        :root {
-            --bg-primary: #0a0a0a;      /* Đen sâu làm nền chính */
-            --bg-secondary: #161616;    /* Đen nhạt hơn cho card/header */
-            --text-primary: #f5f5f5;    /* Chữ trắng sáng */
-            --text-secondary: #a3a3a3;  /* Chữ xám phụ */
-            --accent-color: #3b82f6;    /* Màu nhấn xanh dương */
-            --accent-hover: #2563eb;
-            --border-color: #262626;
-        }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
 
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    header .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      margin-top: 2px;
+      font-weight: 600;
+    }
 
-        /* Thanh điều hướng (Header) */
-        header {
-            background-color: rgba(22, 22, 22, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-btn {
+      padding: 11px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      color: var(--primary);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+    }
+    .badge-count {
+      background: var(--danger);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+    }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+    .container {
+      max-width: 960px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
 
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 70px;
-        }
+    /* Danh sách Tuần / Bài */
+    .week-card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .week-header {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      border-bottom: 1px solid #bfdbfe;
+    }
+    .lesson-list {
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lesson-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      transition: 0.15s;
+    }
+    .lesson-item:hover {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .lesson-info {
+      cursor: pointer;
+      flex: 1;
+      min-width: 240px;
+    }
+    .lesson-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+    .lesson-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
+    /* Thanh trạng thái Đã học / Chưa học */
+    .status-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      user-select: none;
+      transition: 0.2s;
+    }
+    .status-pill.learned {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+    .status-pill.unlearned {
+      background: #e2e8f0;
+      color: #334155;
+    }
 
-        .logo span {
-            color: var(--accent-color);
-        }
+    .btn-open {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 25px;
-        }
+    /* Khu vực làm bài */
+    .topbar-lesson {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .btn-back {
+      background: #e2e8f0;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
 
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
+    .tiet-banner {
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--text-primary);
-        }
+    .q-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      transition: 0.2s;
+    }
+    .q-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .q-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+    .q-page-tag {
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
 
-        /* Khu vực Hero Banner */
-        .hero {
-            padding: 100px 0 80px;
-            text-align: center;
-        }
+    .svg-box {
+      margin: 12px 0;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      overflow-x: auto;
+      text-align: center;
+    }
 
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            background: linear-gradient(to right, #ffffff, #a3a3a3);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    /* Bảng trong đề bài */
+    table.book-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      background: #fff;
+    }
+    table.book-table th, table.book-table td {
+      border: 1px solid #64748b;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    table.book-table th {
+      background: #e2e8f0;
+      font-weight: 700;
+    }
+    .sample-row {
+      background: #fef9c3;
+      font-style: italic;
+    }
 
-        .hero p {
-            color: var(--text-secondary);
-            font-size: 1.15rem;
-            max-width: 600px;
-            margin: 0 auto 35px;
-        }
+    /* Các kiểu ô nhập liệu */
+    .sub-item {
+      margin: 10px 0;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .inline-input {
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      min-width: 90px;
+      max-width: 100%;
+      background: #fff;
+      color: #0f172a;
+      margin: 2px 4px;
+    }
+    .inline-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .digit-box {
+      width: 42px;
+      min-width: 42px;
+      text-align: center;
+      padding: 5px 2px;
+      font-size: 1.1rem;
+    }
+    .unit-label {
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 8px;
+    }
 
-        .btn {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: #fff;
-            padding: 12px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background-color 0.3s, transform 0.2s;
-            border: none;
-            cursor: pointer;
-        }
+    /* Trắc nghiệm */
+    .mcq-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .mcq-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mcq-label:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
 
-        .btn:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-        }
+    /* Bài giải có lời văn */
+    .word-problem-box {
+      margin-top: 8px;
+    }
+    .steps-textarea {
+      width: 100%;
+      min-height: 95px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      resize: vertical;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+    .final-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
 
-        /* Khu vực Card nội dung */
-        .features {
-            padding: 60px 0;
-            flex: 1;
-        }
+    /* Hướng dẫn giải khi sai */
+    .explanation-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      border-left: 5px solid var(--danger);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #7f1d1d;
+    }
+    .explanation-box strong {
+      color: #991b1b;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
+    .submit-area {
+      margin-top: 24px;
+      text-align: center;
+    }
+    .btn-grade {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+      text-transform: uppercase;
+    }
+    .btn-grade:hover {
+      background: #15803d;
+    }
 
-        .card {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 30px;
-            transition: border-color 0.3s, transform 0.3s;
-        }
+    .score-banner {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #1e293b;
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+    }
 
-        .card:hover {
-            border-color: #404040;
-            transform: translateY(-5px);
-        }
+    /* Khu vực Học lại */
+    .retry-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .remove-check-row {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #dcfce7;
+      border: 1.5px solid #16a34a;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #14532d;
+    }
+    .btn-save-retry {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
 
-        .card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
-            color: var(--text-primary);
-        }
-
-        .card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* Chân trang (Footer) */
-        footer {
-            background-color: var(--bg-secondary);
-            border-top: 1px solid var(--border-color);
-            padding: 25px 0;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        /* Responsive cho điện thoại */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .nav-links { display: none; }
-        }
-    </style>
+    /* Đặt tính dọc */
+    .vertical-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .v-calc-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      text-align: center;
+    }
+    .v-calc-expr {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="container navbar">
-            <a href="#" class="logo">My<span>Brand</span></a>
-            <ul class="nav-links">
-                <li><a href="#" class="active">Trang chủ</a></li>
-                <li><a href="#features">Tính năng</a></li>
-                <li><a href="#about">Giới thiệu</a></li>
-                <li><a href="#contact">Liên hệ</a></li>
-            </ul>
-        </div>
-    </header>
+<header>
+  <h1>TOÁN HỌC</h1>
+  <div class="subtitle">KỲ 1 — VỞ BÀI TẬP TOÁN 4 (KẾT NỐI TRI THỨC VỚI CUỘC SỐNG)</div>
+</header>
 
-    <!-- Nội dung chính -->
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h1>Thiết kế tối giản trên nền đen</h1>
-                <p>Giao diện Dark Mode hiện đại, tối ưu trải nghiệm thị giác, tốc độ tải nhanh và tương thích trên mọi thiết bị.</p>
-                <button class="btn" onclick="handleAction()">Bắt đầu ngay</button>
+<div class="nav-bar">
+  <button id="btnTabReview" class="nav-btn active" onclick="switchTab('review')">
+    📘 ÔN TẬP TUẦN
+  </button>
+  <button id="btnTabRetry" class="nav-btn" onclick="switchTab('retry')">
+    🔄 HỌC LẠI <span id="retryBadge" class="badge-count">0</span>
+  </button>
+</div>
+
+<div class="container">
+  <!-- VIEW 1: DANH SÁCH TUẦN & BÀI -->
+  <div id="viewReviewList"></div>
+
+  <!-- VIEW 2: CHI TIẾT LÀM BÀI -->
+  <div id="viewLessonDetail" style="display:none;"></div>
+
+  <!-- VIEW 3: HỌC LẠI -->
+  <div id="viewRetry" style="display:none;"></div>
+</div>
+
+<!-- Nạp dữ liệu Bài 1 - Bài 8 -->
+<script src="batch-1.js"></script>
+
+<script>
+  // =========================================================================
+  // 1. QUẢN LÝ TRẠNG THÁI (LOCAL STORAGE)
+  // =========================================================================
+  const STORAGE_LEARNED = 'toan4_k1_learned_v1';
+  const STORAGE_RETRY = 'toan4_k1_retry_v1';
+
+  let learnedMap = JSON.parse(localStorage.getItem(STORAGE_LEARNED) || '{}');
+  let retryMap = JSON.parse(localStorage.getItem(STORAGE_RETRY) || '{}'); // { questionId: { lessonId, questionId, savedAt } }
+
+  let currentTab = 'review';
+  let activeLessonId = null;
+
+  function saveState() {
+    localStorage.setItem(STORAGE_LEARNED, JSON.stringify(learnedMap));
+    localStorage.setItem(STORAGE_RETRY, JSON.stringify(retryMap));
+    updateRetryBadge();
+  }
+
+  function updateRetryBadge() {
+    const count = Object.keys(retryMap).length;
+    document.getElementById('retryBadge').textContent = count;
+  }
+
+  function toggleLearned(lessonId, event) {
+    if (event) event.stopPropagation();
+    learnedMap[lessonId] = !learnedMap[lessonId];
+    saveState();
+    if (activeLessonId === lessonId) {
+      renderLessonDetail(lessonId);
+    } else {
+      renderReviewList();
+    }
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById('btnTabReview').classList.toggle('active', tab === 'review');
+    document.getElementById('btnTabRetry').classList.toggle('active', tab === 'retry');
+
+    if (tab === 'review') {
+      document.getElementById('viewRetry').style.display = 'none';
+      if (activeLessonId) {
+        document.getElementById('viewReviewList').style.display = 'none';
+        document.getElementById('viewLessonDetail').style.display = 'block';
+        renderLessonDetail(activeLessonId);
+      } else {
+        document.getElementById('viewLessonDetail').style.display = 'none';
+        document.getElementById('viewReviewList').style.display = 'block';
+        renderReviewList();
+      }
+    } else {
+      document.getElementById('viewReviewList').style.display = 'none';
+      document.getElementById('viewLessonDetail').style.display = 'none';
+      document.getElementById('viewRetry').style.display = 'block';
+      renderRetryView();
+    }
+  }
+
+  function backToWeeks() {
+    activeLessonId = null;
+    document.getElementById('viewLessonDetail').style.display = 'none';
+    document.getElementById('viewReviewList').style.display = 'block';
+    renderReviewList();
+  }
+
+  // =========================================================================
+  // 2. BỘ CHẤM ĐÁP ÁN THÔNG MINH (KHÔNG CHẤM OAN)
+  // =========================================================================
+  function normalizeNumberStr(str) {
+    if (str === null || str === undefined) return '';
+    // Bỏ toàn bộ khoảng trắng giữa các chữ số (vd: "5 000", "5 0 00", "5000" -> "5000")
+    return String(str).trim().replace(/\s+/g, '').replace(/,/g, '.').toLowerCase();
+  }
+
+  function normalizeTextStr(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .replace(/[.;,]+$/g, '');
+  }
+
+  // So sánh danh sách không phân biệt thứ tự (dùng cho liệt kê dãy số, tên các góc, tên hình...)
+  function compareSetItems(userRaw, expectedArr) {
+    const cleanTokens = (s) =>
+      String(s)
+        .split(/[,;]+|\s+và\s+/i)
+        .map(t => normalizeNumberStr(t).replace(/°|độ/g, ''))
+        .filter(Boolean);
+
+    const userTokens = cleanTokens(userRaw);
+    if (userTokens.length !== expectedArr.length) return false;
+
+    const expNorm = expectedArr.map(x => normalizeNumberStr(x).replace(/°|độ/g, '')).sort();
+    const usrNorm = [...userTokens].sort();
+    return expNorm.every((val, idx) => val === usrNorm[idx]);
+  }
+
+  function checkSingleField(userVal, rule) {
+    if (!rule) return true;
+    const raw = (userVal || '').trim();
+    if (!raw && rule.type !== 'optional') return false;
+
+    switch (rule.type) {
+      case 'number': {
+        const u = normalizeNumberStr(raw).replace(/°|độ/g, '');
+        const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
+        return accepted.some(ans => normalizeNumberStr(ans).replace(/°|độ/g, '') === u);
+      }
+      case 'text': {
+        const u = normalizeTextStr(raw);
+        const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
+        return accepted.some(ans => normalizeTextStr(ans) === u);
+      }
+      case 'set': {
+        return compareSetItems(raw, rule.answer);
+      }
+      case 'ordered_list': {
+        const uList = raw
+          .split(/[,;]+/)
+          .map(t => normalizeNumberStr(t))
+          .filter(Boolean);
+        const eList = rule.answer.map(t => normalizeNumberStr(t));
+        if (uList.length !== eList.length) return false;
+        return eList.every((v, i) => v === uList[i]);
+      }
+      case 'any_valid_angle_desc': {
+        // Dành cho câu tìm 1 góc trong hình (ví dụ Bài 8 Tiết 3 Câu 1)
+        const u = normalizeTextStr(raw).replace(/\s+/g, '');
+        return rule.validPatterns.some(pat => u.includes(pat));
+      }
+      case 'drawing_confirm': {
+        // Dành cho câu yêu cầu vẽ đoạn thẳng/góc trực tiếp trên hình tương tác hoặc xác nhận
+        return raw === 'done' || raw.length >= 2;
+      }
+      default:
+        return normalizeTextStr(raw) === normalizeTextStr(rule.answer);
+    }
+  }
+
+  function evaluateQuestion(q, prefix = 'ans_') {
+    let allCorrect = true;
+    for (let i = 0; i < q.inputs.length; i++) {
+      const inp = q.inputs[i];
+      const fieldId = `${prefix}${q.id}_${i}`;
+      let userVal = '';
+
+      if (q.kind === 'mcq') {
+        const checked = document.querySelector(`input[name="${fieldId}"]:checked`);
+        userVal = checked ? checked.value : '';
+      } else if (inp.control === 'select') {
+        const el = document.getElementById(fieldId);
+        userVal = el ? el.value : '';
+      } else if (inp.control === 'interactive_svg') {
+        const el = document.getElementById(fieldId);
+        userVal = el ? el.value : '';
+      } else {
+        const el = document.getElementById(fieldId);
+        userVal = el ? el.value : '';
+      }
+
+      if (!checkSingleField(userVal, inp.rule)) {
+        allCorrect = false;
+      }
+    }
+    return allCorrect;
+  }
+
+  // =========================================================================
+  // 3. RENDER DANH SÁCH TUẦN & BÀI (ÔN TẬP TUẦN)
+  // =========================================================================
+  function renderReviewList() {
+    const container = document.getElementById('viewReviewList');
+    const data = window.BATCH_1_DATA || [];
+
+    // Nhóm theo Tuần
+    const weeksMap = {};
+    data.forEach(lesson => {
+      if (!weeksMap[lesson.week]) weeksMap[lesson.week] = [];
+      weeksMap[lesson.week].push(lesson);
+    });
+
+    let html = '';
+    Object.keys(weeksMap).forEach(weekTitle => {
+      html += `<div class="week-card">
+        <div class="week-header">${weekTitle}</div>
+        <div class="lesson-list">`;
+
+      weeksMap[weekTitle].forEach(lesson => {
+        const isLearned = !!learnedMap[lesson.id];
+        const totalQ = lesson.sections.reduce((acc, s) => acc + s.questions.length, 0);
+        html += `
+          <div class="lesson-item">
+            <div class="lesson-info" onclick="openLesson('${lesson.id}')">
+              <div class="lesson-title">${lesson.title}</div>
+              <div class="lesson-meta">Trang ${lesson.pages} • ${lesson.sections.length} tiết • ${totalQ} câu hỏi</div>
             </div>
-        </section>
-
-        <section id="features" class="features">
-            <div class="container">
-                <div class="grid">
-                    <div class="card">
-                        <h3>Tối ưu hiệu năng</h3>
-                        <p>Mã nguồn thuần HTML/CSS/JS sạch sẽ, không phụ thuộc thư viện nặng giúp trang web phản hồi tức thì.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Giao diện Dark Mode</h3>
-                        <p>Sử dụng tông màu đen dịu mắt (#0a0a0a) kết hợp độ tương phản chuẩn giúp đọc nội dung thoải mái vào ban đêm.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Dễ dàng tùy biến</h3>
-                        <p>Cấu trúc sử dụng biến CSS (:root) cho phép bạn đổi màu chủ đạo chỉ với một dòng mã duy nhất.</p>
-                    </div>
-                </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="status-pill ${isLearned ? 'learned' : 'unlearned'}"
+                      onclick="toggleLearned('${lesson.id}', event)">
+                ${isLearned ? '✔ Đã học' : '○ Chưa học'}
+              </button>
+              <button class="btn-open" onclick="openLesson('${lesson.id}')">Làm bài →</button>
             </div>
-        </section>
-    </main>
+          </div>`;
+      });
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 MyBrand. Bảo lưu mọi quyền.</p>
+      html += `</div></div>`;
+    });
+
+    container.innerHTML = html;
+  }
+
+  function openLesson(lessonId) {
+    activeLessonId = lessonId;
+    document.getElementById('viewReviewList').style.display = 'none';
+    document.getElementById('viewLessonDetail').style.display = 'block';
+    renderLessonDetail(lessonId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================================
+  // 4. RENDER CHI TIẾT CÂU HỎI TỪNG BÀI
+  // =========================================================================
+  function renderQuestionHTML(q, prefix = 'ans_', isRetryMode = false) {
+    let bodyHtml = '';
+
+    // Hình vẽ SVG nếu có
+    if (q.svg) {
+      bodyHtml += `<div class="svg-box">${q.svg}</div>`;
+    }
+
+    // Bảng dữ liệu / đề bài nếu có
+    if (q.tableHtml) {
+      bodyHtml += q.tableHtml;
+    }
+
+    // Nội dung tương tác nhập liệu
+    if (q.kind === 'mcq') {
+      const fieldId = `${prefix}${q.id}_0`;
+      bodyHtml += `<div class="mcq-options">`;
+      q.options.forEach(opt => {
+        bodyHtml += `
+          <label class="mcq-label">
+            <input type="radio" name="${fieldId}" value="${opt.value}" />
+            <span>${opt.label}</span>
+          </label>`;
+      });
+      bodyHtml += `</div>`;
+    } else if (q.kind === 'word_problem') {
+      bodyHtml += `<div class="word-problem-box">
+        <div style="font-weight:600; margin-bottom:4px; color:#334155;">Bài giải (Các bước làm):</div>
+        <textarea class="steps-textarea" id="steps_${prefix}${q.id}" placeholder="Viết lời giải và phép tính của em vào đây..."></textarea>
+        <div class="final-answer-row">
+          <strong>Đáp số / Kết quả:</strong>`;
+      q.inputs.forEach((inp, idx) => {
+        const fieldId = `${prefix}${q.id}_${idx}`;
+        bodyHtml += `
+          <span>${inp.prefix || ''}</span>
+          <input type="text" class="inline-input" id="${fieldId}" placeholder="${inp.placeholder || ''}" />
+          <span class="unit-label">${inp.unit || ''}</span>`;
+      });
+      bodyHtml += `</div></div>`;
+    } else {
+      // Dạng điền khuyết, bảng, nối, Đ/S, tính nhẩm, đặt tính, vẽ tương tác...
+      bodyHtml += renderStructuredInputs(q, prefix);
+    }
+
+    return `
+      <div class="q-card" id="card_${prefix}${q.id}">
+        <div class="q-header">
+          <div class="q-title">${q.title}</div>
+          <span class="q-page-tag">Trang ${q.page}</span>
         </div>
-    </footer>
+        ${q.prompt ? `<div style="margin-bottom:8px;">${q.prompt}</div>` : ''}
+        ${bodyHtml}
+        <div class="explanation-box" id="exp_${prefix}${q.id}" style="display:none;"></div>
+        ${isRetryMode ? `<div id="chk_wrap_${prefix}${q.id}" style="display:none;"></div>` : ''}
+      </div>
+    `;
+  }
 
-    <script>
-        function handleAction() {
-            alert("Chào mừng bạn đến với giao diện Dark Mode!");
+  function renderStructuredInputs(q, prefix) {
+    if (!q.layoutHtml) {
+      // Render danh sách input mặc định theo từng dòng
+      return q.inputs.map((inp, idx) => {
+        const fieldId = `${prefix}${q.id}_${idx}`;
+        if (inp.control === 'select') {
+          const opts = inp.choices.map(c => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
+          return `<div class="sub-item">
+            <span>${inp.prefix || ''}</span>
+            <select class="inline-input" id="${fieldId}">${opts}</select>
+            <span class="unit-label">${inp.unit || ''}</span>
+          </div>`;
         }
-    </script>
+        return `<div class="sub-item">
+          <span>${inp.prefix || ''}</span>
+          <input type="text" class="inline-input ${inp.digitBox ? 'digit-box' : ''}" id="${fieldId}" placeholder="${inp.placeholder || ''}" />
+          <span class="unit-label">${inp.unit || ''}</span>
+        </div>`;
+      }).join('');
+    }
+
+    // Thay thế placeholder {{0}}, {{1}}... trong layoutHtml bằng ô input thực tế
+    let html = q.layoutHtml;
+    q.inputs.forEach((inp, idx) => {
+      const fieldId = `${prefix}${q.id}_${idx}`;
+      let controlHtml = '';
+      if (inp.control === 'select') {
+        const opts = inp.choices.map(c => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
+        controlHtml = `<select class="inline-input" id="${fieldId}">${opts}</select>`;
+      } else if (inp.control === 'interactive_svg') {
+        controlHtml = `<input type="hidden" id="${fieldId}" value="" />
+          <button type="button" class="btn-open" style="font-size:0.85rem; padding:5px 12px;"
+            onclick="markSvgDrawn('${fieldId}', this)">
+            ✏️ Xác nhận đã vẽ đúng theo yêu cầu
+          </button>`;
+      } else {
+        controlHtml = `<input type="text" class="inline-input ${inp.digitBox ? 'digit-box' : ''}"
+          style="${inp.width ? 'width:' + inp.width : ''}"
+          id="${fieldId}" placeholder="${inp.placeholder || ''}" />`;
+      }
+      html = html.replace(`{{${idx}}}`, `${controlHtml}${inp.unit ? `<span class="unit-label">${inp.unit}</span>` : ''}`);
+    });
+    return html;
+  }
+
+  function markSvgDrawn(fieldId, btn) {
+    const el = document.getElementById(fieldId);
+    if (el) {
+      el.value = 'done';
+      btn.textContent = '✔ Đã vẽ xong trên hình';
+      btn.style.background = '#16a34a';
+    }
+  }
+
+  // Hàm hỗ trợ tương tác click trên SVG (vẽ đoạn thẳng tạo góc ở Bài 8)
+  function toggleSvgRay(svgGroupId, rayIndex, hiddenInputId) {
+    const grp = document.getElementById(svgGroupId);
+    if (!grp) return;
+    const rays = grp.querySelectorAll('.ray-option');
+    rays.forEach((r, idx) => {
+      r.style.opacity = idx === rayIndex ? '1' : '0.18';
+      r.style.strokeWidth = idx === rayIndex ? '4' : '2';
+    });
+    const inp = document.getElementById(hiddenInputId);
+    if (inp) inp.value = String(rayIndex);
+  }
+
+  function renderLessonDetail(lessonId) {
+    const lesson = (window.BATCH_1_DATA || []).find(l => l.id === lessonId);
+    if (!lesson) return;
+    const isLearned = !!learnedMap[lesson.id];
+
+    let html = `
+      <div class="topbar-lesson">
+        <button class="btn-back" onclick="backToWeeks()">← Quay lại danh sách Tuần</button>
+        <div>
+          <strong style="font-size:1.1rem; color:var(--primary-dark);">${lesson.title}</strong>
+          <span style="color:var(--muted); font-size:0.9rem;"> (Trang ${lesson.pages})</span>
+        </div>
+        <button class="status-pill ${isLearned ? 'learned' : 'unlearned'}"
+                onclick="toggleLearned('${lesson.id}')">
+          ${isLearned ? '✔ Đã học' : '○ Chưa học'}
+        </button>
+      </div>
+    `;
+
+    lesson.sections.forEach(sec => {
+      html += `<div class="tiet-banner">
+        <span>${sec.title}</span>
+        <span style="font-size:0.85rem; opacity:0.85;">Trang ${sec.page}</span>
+      </div>`;
+      sec.questions.forEach(q => {
+        html += renderQuestionHTML(q, 'ans_', false);
+      });
+    });
+
+    // Tuyệt đối không có nút gợi ý làm bài hay làm lại — chỉ có nút Chấm bài ở cuối
+    html += `
+      <div class="submit-area">
+        <button class="btn-grade" onclick="gradeLesson('${lesson.id}')">✔ CHẤM BÀI</button>
+        <div id="lessonScoreBanner" class="score-banner" style="display:none;"></div>
+      </div>
+    `;
+
+    document.getElementById('viewLessonDetail').innerHTML = html;
+  }
+
+  function gradeLesson(lessonId) {
+    const lesson = (window.BATCH_1_DATA || []).find(l => l.id === lessonId);
+    if (!lesson) return;
+
+    let totalQuestions = 0;
+    let correctCount = 0;
+
+    lesson.sections.forEach(sec => {
+      sec.questions.forEach(q => {
+        totalQuestions++;
+        const isOk = evaluateQuestion(q, 'ans_');
+        const card = document.getElementById(`card_ans_${q.id}`);
+        const exp = document.getElementById(`exp_ans_${q.id}`);
+
+        if (isOk) {
+          correctCount++;
+          card.classList.remove('wrong');
+          card.classList.add('correct');
+          exp.style.display = 'none';
+        } else {
+          card.classList.remove('correct');
+          card.classList.add('wrong');
+          exp.style.display = 'block';
+          exp.innerHTML = `<strong>❌ Chưa chính xác — Hướng dẫn từng bước & Đáp án đúng:</strong><br/>${q.explanation}`;
+
+          // Tự động lưu toàn bộ câu sai vào Học lại
+          retryMap[q.id] = {
+            lessonId: lesson.id,
+            lessonTitle: lesson.title,
+            sectionTitle: sec.title,
+            questionId: q.id,
+            savedAt: Date.now()
+          };
+        }
+      });
+    });
+
+    // Tự động đánh dấu Đã học khi hoàn thành chấm bài
+    learnedMap[lesson.id] = true;
+    saveState();
+
+    const banner = document.getElementById('lessonScoreBanner');
+    banner.style.display = 'block';
+    banner.innerHTML = `KẾT QUẢ CHẤM BÀI: ${correctCount}/${totalQuestions} câu đúng` +
+      (correctCount < totalQuestions
+        ? `<div style="font-size:0.92rem; font-weight:500; margin-top:6px; color:#fca5a5;">
+             Các câu làm sai đã được tự động lưu vào mục <strong>HỌC LẠI</strong>.
+           </div>`
+        : `<div style="font-size:0.92rem; font-weight:500; margin-top:6px; color:#86efac;">
+             Xuất sắc! Em đã làm đúng toàn bộ các câu trong bài này.
+           </div>`);
+  }
+
+  // =========================================================================
+  // 5. KHU VỰC HỌC LẠI (LÀM LẠI TỪNG CÂU, CHỈ XÓA KHI ĐÚNG & TÍCH BỎ + LƯU)
+  // =========================================================================
+  function findQuestionById(qId) {
+    for (const lesson of (window.BATCH_1_DATA || [])) {
+      for (const sec of lesson.sections) {
+        for (const q of sec.questions) {
+          if (q.id === qId) return { lesson, sec, q };
+        }
+      }
+    }
+    return null;
+  }
+
+  function renderRetryView() {
+    const container = document.getElementById('viewRetry');
+    const keys = Object.keys(retryMap);
+
+    if (keys.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          🎉 Tuyệt vời! Hiện tại không có câu nào trong danh sách <strong>HỌC LẠI</strong>.
+        </div>`;
+      return;
+    }
+
+    let html = `
+      <div class="retry-toolbar">
+        <div>
+          <strong style="font-size:1.08rem; color:var(--danger);">
+            DANH SÁCH CÂU CẦN HỌC LẠI (${keys.length} câu)
+          </strong>
+          <div style="font-size:0.88rem; color:var(--muted);">
+            Làm lại từng câu và bấm <strong>Chấm bài</strong>. Chỉ câu làm đúng mới hiện ô tích bỏ từng câu.
+          </div>
+        </div>
+        <button class="btn-save-retry" onclick="saveRemovedRetryItems()">
+          💾 Lưu thay đổi xóa câu đã tích
+        </button>
+      </div>
+    `;
+
+    keys.forEach(qId => {
+      const found = findQuestionById(qId);
+      if (!found) return;
+      html += `<div style="font-size:0.85rem; font-weight:700; color:var(--primary-dark); margin:12px 0 4px;">
+        📌 ${found.lesson.title} — ${found.sec.title}
+      </div>`;
+      html += renderQuestionHTML(found.q, 'retry_', true);
+    });
+
+    html += `
+      <div class="submit-area" style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+        <button class="btn-grade" onclick="gradeRetryList()">✔ CHẤM BÀI HỌC LẠI</button>
+        <button class="btn-save-retry" style="padding:14px 24px; font-size:1.05rem;" onclick="saveRemovedRetryItems()">
+          💾 LƯU & XÓA CÁC CÂU ĐÃ TÍCH
+        </button>
+      </div>
+      <div id="retryScoreBanner" class="score-banner" style="display:none;"></div>
+    `;
+
+    container.innerHTML = html;
+  }
+
+  function gradeRetryList() {
+    const keys = Object.keys(retryMap);
+    let total = keys.length;
+    let correct = 0;
+
+    keys.forEach(qId => {
+      const found = findQuestionById(qId);
+      if (!found) return;
+      const q = found.q;
+      const isOk = evaluateQuestion(q, 'retry_');
+      const card = document.getElementById(`card_retry_${q.id}`);
+      const exp = document.getElementById(`exp_retry_${q.id}`);
+      const chkWrap = document.getElementById(`chk_wrap_retry_${q.id}`);
+
+      if (isOk) {
+        correct++;
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        exp.style.display = 'none';
+        chkWrap.style.display = 'block';
+        chkWrap.innerHTML = `
+          <label class="remove-check-row">
+            <input type="checkbox" class="retry-remove-chk" data-qid="${q.id}" />
+            <span>✅ Đã làm đúng! Tích vào ô này rồi bấm "Lưu" để xóa câu này khỏi danh sách Học lại.</span>
+          </label>`;
+      } else {
+        card.classList.remove('correct');
+        card.classList.add('wrong');
+        exp.style.display = 'block';
+        exp.innerHTML = `<strong>❌ Vẫn chưa đúng — Hướng dẫn từng bước & Đáp án đúng:</strong><br/>${q.explanation}`;
+        chkWrap.style.display = 'none';
+      }
+    });
+
+    const banner = document.getElementById('retryScoreBanner');
+    banner.style.display = 'block';
+    banner.innerHTML = `KẾT QUẢ HỌC LẠI: ${correct}/${total} câu đúng`;
+  }
+
+  function saveRemovedRetryItems() {
+    const checkboxes = document.querySelectorAll('.retry-remove-chk:checked');
+    if (checkboxes.length === 0) {
+      alert('Em chưa tích chọn câu nào để xóa khỏi danh sách Học lại (chỉ câu làm đúng mới có ô tích).');
+      return;
+    }
+    checkboxes.forEach(cb => {
+      const qId = cb.getAttribute('data-qid');
+      delete retryMap[qId];
+    });
+    saveState();
+    renderRetryView();
+  }
+
+  // Khởi chạy ứng dụng
+  updateRetryBadge();
+  renderReviewList();
+</script>
 </body>
 </html>
