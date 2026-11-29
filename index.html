@@ -20,9 +20,7 @@
       --err-text: #991b1b;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -33,8 +31,8 @@
     }
 
     .container {
-      max-width: 1040px;
-      margin: 20px auto 48px;
+      max-width: 1060px;
+      margin: 20px auto 52px;
       padding: 0 16px;
     }
 
@@ -51,22 +49,10 @@
       box-shadow: 0 6px 20px rgba(15, 118, 110, 0.18);
     }
 
-    .hero h1 {
-      margin: 0 0 4px;
-      font-size: 22px;
-      letter-spacing: 0.3px;
-    }
+    .hero h1 { margin: 0 0 4px; font-size: 22px; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 14px; }
 
-    .hero p {
-      margin: 0;
-      opacity: 0.92;
-      font-size: 14px;
-    }
-
-    .term-switch {
-      display: flex;
-      gap: 8px;
-    }
+    .term-switch { display: flex; gap: 8px; }
 
     .term-btn {
       border: 1px solid rgba(255, 255, 255, 0.45);
@@ -86,7 +72,7 @@
 
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
       margin-top: 16px;
     }
@@ -99,19 +85,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
-    .stat-card h2 {
-      margin: 0 0 4px;
-      font-size: 15px;
-      color: var(--accent);
-    }
-
-    .stat-card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .stat-card h2 { margin: 0 0 4px; font-size: 15px; color: var(--accent); }
+    .stat-card p { margin: 0; font-size: 13px; color: var(--muted); }
 
     .badge {
       border-radius: 999px;
@@ -121,15 +99,8 @@
       white-space: nowrap;
     }
 
-    .badge.blue {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .badge.red {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
+    .badge.blue { background: #dbeafe; color: #1d4ed8; }
+    .badge.red { background: #fee2e2; color: #b91c1c; }
 
     .panel {
       background: var(--card);
@@ -148,14 +119,11 @@
       margin-bottom: 14px;
     }
 
-    .panel-header h2 {
-      margin: 0;
-      font-size: 17px;
-    }
+    .panel-header h2 { margin: 0; font-size: 17px; }
 
     .lesson-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 12px;
     }
 
@@ -166,40 +134,19 @@
       border-radius: 12px;
       padding: 12px 14px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .lesson-btn:hover {
-      border-color: var(--primary);
-      background: #f0fdfa;
-    }
-
+    .lesson-btn:hover { border-color: var(--primary); background: #f0fdfa; }
     .lesson-btn.active {
       border-color: var(--primary);
       background: #ccfbf1;
       box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
     }
 
-    .lesson-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      text-transform: uppercase;
-    }
+    .lesson-num { font-size: 12px; font-weight: 700; color: var(--primary-dark); }
+    .lesson-name { font-size: 14px; font-weight: 600; margin-top: 2px; }
 
-    .lesson-name {
-      font-size: 14px;
-      font-weight: 600;
-      margin-top: 2px;
-      color: var(--text);
-    }
-
-    .session-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .session-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 
     .session-tab {
       border: 1px solid var(--border);
@@ -222,14 +169,10 @@
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 14px;
-      background: #ffffff;
+      background: #fff;
     }
 
-    .ex-title {
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--primary-dark);
-    }
+    .ex-title { font-weight: 700; margin-bottom: 6px; color: var(--primary-dark); }
 
     .item-row {
       display: flex;
@@ -239,17 +182,9 @@
       margin: 10px 0;
     }
 
-    .item-label {
-      min-width: 220px;
-      font-size: 14px;
-    }
+    .item-label { min-width: 240px; font-size: 14px; }
 
-    .seq-inputs {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .seq-inputs { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 
     input.ans-input {
       border: 1px solid #cbd5e1;
@@ -257,12 +192,6 @@
       padding: 6px 10px;
       font-size: 14px;
       min-width: 110px;
-    }
-
-    input.ans-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
     }
 
     .unit-tag {
@@ -274,12 +203,7 @@
       font-size: 13px;
     }
 
-    .mcq-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-    }
+    .mcq-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 
     .mcq-label {
       display: inline-flex;
@@ -301,12 +225,7 @@
       margin: 10px 0;
     }
 
-    .matchstick-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
+    .matchstick-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
     .stick-visual {
       display: inline-flex;
@@ -314,44 +233,38 @@
       gap: 6px;
       background: #fff;
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-weight: 600;
+      font-size: 13px;
     }
 
     .stick-bar {
       display: inline-block;
-      width: 28px;
+      width: 24px;
       height: 6px;
       border-radius: 4px;
-      background: linear-gradient(90deg, #dc2626 0 7px, #f59e0b 7px 100%);
+      background: linear-gradient(90deg, #dc2626 0 6px, #f59e0b 6px 100%);
     }
 
     table.data-table {
       border-collapse: collapse;
       margin-top: 8px;
       width: 100%;
-      max-width: 560px;
+      max-width: 720px;
     }
 
     table.data-table th,
     table.data-table td {
       border: 1px solid #cbd5e1;
-      padding: 8px 10px;
+      padding: 7px 9px;
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    table.data-table th {
-      background: #f1f5f9;
-    }
+    table.data-table th { background: #f1f5f9; }
 
-    .actions-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
+    .actions-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 
     .btn-primary {
       background: var(--primary);
@@ -361,10 +274,6 @@
       padding: 10px 18px;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
     }
 
     .btn-secondary {
@@ -384,20 +293,9 @@
       font-size: 13px;
     }
 
-    .result-ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-    }
-
-    .result-err {
-      background: var(--err-bg);
-      color: var(--err-text);
-    }
-
-    .empty-msg {
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .result-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .result-err { background: var(--err-bg); color: var(--err-text); }
+    .empty-msg { color: var(--muted); font-size: 14px; }
   </style>
 </head>
 <body>
@@ -465,9 +363,9 @@
       let currentTerm = 1;
       let activeLessonId = null;
       let activeSessionIdx = 0;
-      const userAnswers = {}; // { [exerciseId]: value }
-      const exerciseResults = {}; // { [exerciseId]: gradeResult }
-      const reviewItems = new Map(); // { [exerciseId]: exerciseObj }
+      const userAnswers = {};
+      const exerciseResults = {};
+      const reviewItems = new Map();
 
       const elLessonList = document.getElementById("lesson-list");
       const elLessonCount = document.getElementById("badge-lesson-count");
@@ -496,7 +394,7 @@
 
         if (!list.length) {
           elLessonList.innerHTML =
-            '<p class="empty-msg">Chưa có dữ liệu bài cho Kỳ này. Hãy kiểm tra file batch tương ứng.</p>';
+            '<p class="empty-msg">Chưa có dữ liệu bài cho Kỳ này.</p>';
           return;
         }
 
@@ -505,7 +403,7 @@
           btn.type = "button";
           btn.className = "lesson-btn" + (lesson.lessonId === activeLessonId ? " active" : "");
           btn.innerHTML =
-            '<div class="lesson-num">Bài ' +
+            '<div class="lesson-num">BÀI ' +
             lesson.lessonNumber +
             "</div>" +
             '<div class="lesson-name">' +
@@ -562,27 +460,20 @@
           const digits = Array.isArray(v.digitsShown) ? v.digitsShown : [];
           const sticksArr = Array.isArray(v.sticksPerDigit) ? v.sticksPerDigit : [];
           let html = '<div class="visual-box"><div class="matchstick-row">';
-          if (digits.length > 0) {
-            digits.forEach((d, idx) => {
-              const sCount = sticksArr[idx] || 0;
-              html +=
-                '<div class="stick-visual"><span class="stick-bar"></span><span>Chữ số ' +
-                d +
-                " (" +
-                sCount +
-                " que)</span></div>";
-            });
-          } else {
+          digits.forEach((d, idx) => {
+            const sCount = sticksArr[idx] || 0;
+            const bars = '<span class="stick-bar"></span>'.repeat(Math.min(sCount, 7));
             html +=
-              '<div class="stick-visual"><span class="stick-bar"></span><span>Tổng: ' +
-              (v.totalSticks || v.sticksCount || "") +
-              " que diêm</span></div>";
-          }
-          if (v.formation) {
-            html += '<span class="unit-tag">' + escapeHtml(v.formation) + "</span>";
-          }
-          if (v.stickLengthCm) {
-            html += '<span class="unit-tag">Mỗi que dài ' + v.stickLengthCm + " cm</span>";
+              '<div class="stick-visual">' +
+              bars +
+              "<span>Số " +
+              d +
+              " (" +
+              sCount +
+              " que)</span></div>";
+          });
+          if (v.note) {
+            html += '<span class="unit-tag">' + escapeHtml(v.note) + "</span>";
           }
           html += "</div></div>";
           return html;
@@ -593,73 +484,13 @@
           if (Array.isArray(v.segments)) {
             v.segments.forEach((seg) => {
               html +=
-                '<div style="margin:4px 0;">• <strong>' +
+                '<div style="margin:3px 0;">• <strong>' +
                 escapeHtml(seg.label) +
                 ":</strong> " +
-                seg.value +
-                " " +
-                escapeHtml(seg.unit || "") +
+                escapeHtml(String(seg.value)) +
+                (seg.unit ? " " + escapeHtml(seg.unit) : "") +
                 "</div>";
             });
-          }
-          if (Array.isArray(v.boxes)) {
-            v.boxes.forEach((b) => {
-              html +=
-                '<span class="unit-tag" style="margin-right:8px;">' +
-                escapeHtml(b.label) +
-                ": " +
-                b.value +
-                " " +
-                escapeHtml(b.unit || "") +
-                "</span>";
-            });
-          }
-          if (v.rulerEnd !== undefined) {
-            html +=
-              "<div>Thước chia từ <strong>" +
-              (v.rulerStart || 0) +
-              "</strong> đến <strong>" +
-              v.rulerEnd +
-              " " +
-              escapeHtml(v.unit || "") +
-              "</strong> · Đoạn thẳng kết thúc ở vạch: <strong>" +
-              v.segmentEnd +
-              " " +
-              escapeHtml(v.unit || "") +
-              "</strong></div>";
-          }
-          if (Array.isArray(v.labeledAngles)) {
-            html +=
-              "<div>Các góc trên hình: " +
-              v.labeledAngles
-                .map((a) => escapeHtml(a.name) + " = " + a.deg + "°")
-                .join(", ") +
-              "</div>";
-          }
-          if (v.shape === "rectangle" && v.sampleValues) {
-            html +=
-              "<div>Hình chữ nhật: chiều dài <strong>" +
-              escapeHtml(v.lengthVar) +
-              "</strong> = " +
-              v.sampleValues.a +
-              " " +
-              escapeHtml(v.sampleValues.unit) +
-              ", chiều rộng <strong>" +
-              escapeHtml(v.widthVar) +
-              "</strong> = " +
-              v.sampleValues.b +
-              " " +
-              escapeHtml(v.sampleValues.unit) +
-              "</div>";
-          }
-          if (v.rays) {
-            html +=
-              "<div>Tia " +
-              v.rays.map((r) => r.name + " (" + r.angle + "°)").join(" và ") +
-              "</div>";
-          }
-          if (v.rayAngleDeg !== undefined) {
-            html += "<div>Vạch chỉ góc: <strong>" + v.rayAngleDeg + "°</strong></div>";
           }
           html += "</div>";
           return html;
@@ -678,7 +509,6 @@
         exercises.forEach((ex) => {
           const card = document.createElement("div");
           card.className = "ex-card";
-          card.dataset.exId = ex.id;
 
           if (!userAnswers[ex.id]) {
             userAnswers[ex.id] = ex.rendererType === "mcq" ? "" : {};
@@ -711,28 +541,32 @@
             });
             inner += "</div>";
           } else if (ex.rendererType === "table" && Array.isArray(ex.headers)) {
+            const rows = ex.rows || [];
             inner += '<table class="data-table"><thead><tr>';
             ex.headers.forEach((h) => {
               inner += "<th>" + escapeHtml(h) + "</th>";
             });
-            inner += "</tr></thead><tbody><tr>";
-            ex.headers.forEach((h, idx) => {
-              if (idx === 0) {
-                inner += "<td><strong>" + escapeHtml(ex.rows && ex.rows[0] ? ex.rows[0].label : "Giá trị") + "</strong></td>";
-              } else {
-                const key = "col_" + (idx - 1);
+            inner += "</tr></thead><tbody>";
+
+            rows.forEach((row, rIdx) => {
+              inner += "<tr><td><strong>" + escapeHtml(row.label) + "</strong></td>";
+              const inputCols = ex.headers.length - 1;
+              for (let c = 0; c < inputCols; c++) {
+                const key = rows.length === 1 ? "col_" + c : "r" + rIdx + "_c" + c;
                 const val = userAnswers[ex.id][key] || "";
                 inner +=
-                  '<td><input class="ans-input" data-ex="' +
+                  '<td><input class="ans-input" style="min-width:75px;" data-ex="' +
                   ex.id +
                   '" data-key="' +
                   key +
                   '" value="' +
                   escapeAttr(val) +
-                  '" placeholder="Nhập số" /></td>';
+                  '" placeholder="Điền" /></td>';
               }
+              inner += "</tr>";
             });
-            inner += "</tr></tbody></table>";
+
+            inner += "</tbody></table>";
           } else if (Array.isArray(ex.items)) {
             ex.items.forEach((item) => {
               inner += '<div class="item-row">';
@@ -857,11 +691,7 @@
       }
 
       function handleGradeAll() {
-        if (!grader) {
-          elOverallResult.innerHTML =
-            '<div class="result-box result-err">Không tìm thấy bộ chấm SMART_GRADER.</div>';
-          return;
-        }
+        if (!grader) return;
         const list = getCurrentLessons();
         const lesson = list.find((l) => l.lessonId === activeLessonId);
         if (!lesson) return;
