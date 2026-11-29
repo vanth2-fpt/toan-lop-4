@@ -2,7 +2,7 @@
  * batch-1.js
  * Dữ liệu đầy đủ Vở bài tập Toán 4 - Tập 1 (Kết nối tri thức với cuộc sống)
  * Phạm vi: Bài 1 đến Bài 8
- * Tương thích cả <script src="batch-1.js"> thường và ES Module.
+ * Phiên bản nạp qua <script src="batch-1.js"></script> (không dùng từ khóa export)
  */
 
 (function (globalScope) {
@@ -1190,12 +1190,10 @@
     }
   ];
 
-  // Gắn lên globalScope (window / globalThis) để script thường luôn truy cập được
   globalScope.DISPLAY_CAPABILITIES = DISPLAY_CAPABILITIES;
   globalScope.SMART_GRADER = SMART_GRADER;
   globalScope.BATCH_1_LESSONS = BATCH_1_LESSONS;
 
-  // Hỗ trợ CommonJS nếu chạy trong Node
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       DISPLAY_CAPABILITIES,
@@ -1205,6 +1203,3 @@
     };
   }
 })(typeof globalThis !== "undefined" ? globalThis : window);
-
-export { DISPLAY_CAPABILITIES, SMART_GRADER, BATCH_1_LESSONS };
-export default BATCH_1_LESSONS;
