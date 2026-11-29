@@ -67,7 +67,7 @@
   .ans-label { font-weight: 700; font-size: 14px; }
   input.ans-input, input.seq-input { border: 1.5px solid #94a3b8; border-radius: 9px; padding: 8px 11px; font-size: 15px; font-weight: 700; background: #fff; }
   input.ans-input { width: 170px; }
-  input.seq-input { width: 96px; text-align: center; }
+  input.seq-input { width: 104px; text-align: center; }
   .unit-tag { font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 6px 10px; border-radius: 8px; font-size: 14px; }
   .frac-input-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px; border: 1.5px dashed #64748b; border-radius: 12px; background: #f8fafc; }
   .frac-input-box input { width: 82px; text-align: center; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 6px 8px; font-size: 15px; font-weight: 700; background: #fff; }
@@ -91,7 +91,7 @@
   <header class="hero">
     <div>
       <h1 class="hero-title" id="appTitle">TOÁN HỌC – KỲ 1</h1>
-      <p class="hero-sub">Khung app mẫu: Phân số · Que diêm · Hình vẽ · Chấm thông minh · Học lại</p>
+      <p class="hero-sub">Vở bài tập Toán 4 (Kết nối tri thức với cuộc sống) · Chấm thông minh · Học lại</p>
     </div>
     <div class="term-switch">
       <button class="term-btn active" id="btnKy1" onclick="switchTerm('ky1')">KỲ 1 (Tập 1)</button>
@@ -120,7 +120,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "toan_lop4_step_v3";
+const STORAGE_KEY = "toan_lop4_kntt_v1";
 
 const CURRICULUM = {
   ky1: {
@@ -129,59 +129,218 @@ const CURRICULUM = {
       {
         id: "ky1-tuan-01",
         weekLabel: "Tuần 1",
-        topic: "Số có nhiều chữ số, dãy số, que diêm & đơn vị",
+        topic: "Bài 1: Ôn tập các số đến 100 000 (Tiết 1 & Tiết 2)",
         questions: [
           {
-            id: "q1-1",
-            number: "Câu 1",
+            id: "q1-1a",
+            number: "Câu 1a (Tiết 1)",
             type: "number",
-            prompt: "Viết số gồm 5 nghìn, 0 trăm, 2 chục, 8 đơn vị (thử gõ 5028 hoặc 5 028):",
+            prompt: "Viết số gồm: 5 chục nghìn, 3 nghìn, 0 trăm, 1 chục, 4 đơn vị (đọc là: năm mươi ba nghìn không trăm mười bốn):",
             requireSteps: false,
             unit: "",
-            answer: 5028,
-            steps: ["5 nghìn = 5 000; 2 chục = 20; 8 đơn vị = 8.", "Cộng lại được 5 028."],
-            answerText: "5 028"
+            answer: 53014,
+            steps: [
+              "Hàng chục nghìn là 5 (50 000), hàng nghìn là 3 (3 000), hàng trăm là 0, hàng chục là 1 (10), hàng đơn vị là 4.",
+              "Ghép lại được số 53 014."
+            ],
+            answerText: "53 014"
           },
           {
-            id: "q1-2",
-            number: "Câu 2",
-            type: "sequence",
-            prompt: "Điền các số thích hợp vào dãy số cách đều:",
-            sequencePrefix: "1 200 ; 1 400 ;",
-            sequenceSuffix: "; 2 000",
-            answers: [1600, 1800],
-            steps: ["Mỗi số cách nhau 200 đơn vị.", "Điền 1 600 và 1 800."],
-            answerText: "1 600 ; 1 800"
+            id: "q1-1b",
+            number: "Câu 1b (Tiết 1)",
+            type: "number",
+            prompt: "Viết số gồm: 9 chục nghìn, 6 nghìn, 3 trăm, 7 chục, 5 đơn vị (đọc là: chín mươi sáu nghìn ba trăm bảy mươi lăm):",
+            requireSteps: false,
+            unit: "",
+            answer: 96375,
+            steps: [
+              "Hàng chục nghìn là 9, hàng nghìn là 6, hàng trăm là 3, hàng chục là 7, hàng đơn vị là 5.",
+              "Viết được số 96 375."
+            ],
+            answerText: "96 375"
+          },
+          {
+            id: "q1-1c",
+            number: "Câu 1c (Tiết 1)",
+            type: "number",
+            prompt: "Viết số gồm: 0 chục nghìn, 9 nghìn, 3 trăm, 0 chục, 9 đơn vị (đọc là: chín nghìn ba trăm linh chín):",
+            requireSteps: false,
+            unit: "",
+            answer: 9309,
+            steps: [
+              "Số có hàng nghìn là 9, hàng trăm là 3, hàng chục là 0, hàng đơn vị là 9.",
+              "Viết được số 9 309."
+            ],
+            answerText: "9 309"
           },
           {
             id: "q1-3",
-            number: "Câu 3",
-            type: "matchstick",
-            prompt: "Quan sát hình xếp que diêm dưới đây. Có tất cả bao nhiêu que diêm?",
-            visualType: "matchsticks_row",
-            matchCount: 7,
-            unit: "que diêm",
-            answer: 7,
-            steps: ["Đếm lần lượt từ trái sang phải có 7 que diêm."],
-            answerText: "7 que diêm"
+            number: "Câu 3 (Tiết 1)",
+            type: "sequence",
+            prompt: "Viết số thích hợp vào chỗ chấm: (1) 8 741 = 8 000 + 700 + 40 + [...]; (2) 54 283 = 50 000 + 4 000 + [...] + 80 + 3; (3) 69 240 = 60 000 + 9 000 + 200 + [...]; (4) 95 602 = 90 000 + 5 000 + [...] + 2:",
+            sequencePrefix: "",
+            sequenceSuffix: "",
+            answers: [1, 200, 40, 600],
+            steps: [
+              "8 741 = 8 000 + 700 + 40 + 1.",
+              "54 283 = 50 000 + 4 000 + 200 + 80 + 3.",
+              "69 240 = 60 000 + 9 000 + 200 + 40.",
+              "95 602 = 90 000 + 5 000 + 600 + 2."
+            ],
+            answerText: "1 ; 200 ; 40 ; 600"
           },
           {
-            id: "q1-4",
-            number: "Câu 4",
+            id: "q1-4a",
+            number: "Câu 4a (Tiết 1)",
+            type: "sequence",
+            prompt: "Điền số còn thiếu vào dãy số: 23 156 ; 23 157 ; [...] ; 23 159 ; [...] ; 23 161 ; [...] ; 23 163:",
+            sequencePrefix: "23 156 ; 23 157 ;",
+            sequenceSuffix: "; 23 163",
+            answers: [23158, 23160, 23162],
+            steps: [
+              "Đây là dãy số tự nhiên liên tiếp tăng dần thêm 1 đơn vị.",
+              "Điền lần lượt 23 158 ; 23 160 ; 23 162."
+            ],
+            answerText: "23 158 ; 23 160 ; 23 162"
+          },
+          {
+            id: "q1-4b",
+            number: "Câu 4b (Tiết 1)",
+            type: "sequence",
+            prompt: "Điền số còn thiếu vào dãy số cách đều: 80 100 ; [...] ; 80 300 ; 80 400 ; 80 500:",
+            sequencePrefix: "80 100 ;",
+            sequenceSuffix: "; 80 300 ; 80 400 ; 80 500",
+            answers: [80200],
+            steps: [
+              "Mỗi số liên tiếp hơn kém nhau 100 đơn vị.",
+              "Số giữa 80 100 và 80 300 là 80 200."
+            ],
+            answerText: "80 200"
+          },
+          {
+            id: "q1-5",
+            number: "Câu 5 (Tiết 1)",
+            type: "sequence",
+            prompt: "Điền số thích hợp: (1) Số liền sau của 40 318; (2) Số liền trước của 21 420; (3) Số liền trước và số liền sau của 59 001; (4) Số liền trước và số liền sau của 87 500:",
+            sequencePrefix: "",
+            sequenceSuffix: "",
+            answers: [40319, 21419, 59000, 59002, 87499, 87501],
+            steps: [
+              "Số liền trước bằng số đã cho trừ 1; số liền sau bằng số đã cho cộng 1.",
+              "Lần lượt là: 40 319 ; 21 419 ; 59 000 ; 59 002 ; 87 499 ; 87 501."
+            ],
+            answerText: "40 319 ; 21 419 ; 59 000 ; 59 002 ; 87 499 ; 87 501"
+          },
+          {
+            id: "q1-2a",
+            number: "Câu 2a (Tiết 2)",
+            type: "choice",
+            prompt: "Trong các số 41 678, 40 768, 39 999, 50 000. Số bé nhất là:",
+            choices: [
+              { key: "A", label: "41 678" },
+              { key: "B", label: "40 768" },
+              { key: "C", label: "39 999" },
+              { key: "D", label: "50 000" }
+            ],
+            answerChoice: "C",
+            steps: [
+              "So sánh chữ số hàng chục nghìn của các số: 3 < 4 < 5.",
+              "39 999 có chữ số hàng chục nghìn là 3 nên là số bé nhất."
+            ],
+            answerText: "C (39 999)"
+          },
+          {
+            id: "q1-2b",
+            number: "Câu 2b (Tiết 2)",
+            type: "choice",
+            prompt: "Số nào dưới đây có chữ số hàng nghìn là 5?",
+            choices: [
+              { key: "A", label: "62 597" },
+              { key: "B", label: "85 468" },
+              { key: "C", label: "51 490" },
+              { key: "D", label: "70 259" }
+            ],
+            answerChoice: "B",
+            steps: [
+              "62 597 có chữ số 5 ở hàng trăm; 85 468 có chữ số 5 ở hàng nghìn; 51 490 ở hàng chục nghìn; 70 259 ở hàng chục.",
+              "Đáp án đúng là B (85 468)."
+            ],
+            answerText: "B (85 468)"
+          },
+          {
+            id: "q1-2c",
+            number: "Câu 2c (Tiết 2)",
             type: "number",
-            prompt: "Một bao gạo nặng 10 kg. Hỏi 3 bao gạo như vậy nặng bao nhiêu ki-lô-gam?",
-            requireSteps: true,
-            unit: "kg",
-            answer: 30,
-            steps: ["Cân nặng 3 bao gạo là: 10 × 3 = 30 (kg)."],
-            answerText: "30 kg"
+            prompt: "Số dân của một phường là 16 469 người. Làm tròn số dân đó đến hàng trăm ta được bao nhiêu người?",
+            requireSteps: false,
+            unit: "người",
+            answer: 16500,
+            steps: [
+              "Chữ số hàng trăm của 16 469 là 4, chữ số ngay sau ở hàng chục là 6 (≥ 5).",
+              "Làm tròn lên hàng trăm được 16 500 người."
+            ],
+            answerText: "16 500 người"
+          },
+          {
+            id: "q1-4-max",
+            number: "Câu 4a (Tiết 2)",
+            type: "number",
+            prompt: "Số liều vắc-xin Sởi tiêm được trong 4 ngày: Thứ Năm: 29 650; Thứ Sáu: 26 986; Thứ Bảy: 31 875; Chủ nhật: 32 008. Số liều vắc-xin nhiều nhất trong 4 ngày đó là:",
+            requireSteps: false,
+            unit: "liều",
+            answer: 32008,
+            steps: [
+              "So sánh các số: 26 986 < 29 650 < 31 875 < 32 008.",
+              "Số lớn nhất là 32 008 (vào Chủ nhật)."
+            ],
+            answerText: "32 008 liều"
+          },
+          {
+            id: "q1-4-min",
+            number: "Câu 4b (Tiết 2)",
+            type: "number",
+            prompt: "Theo số liệu tiêm vắc-xin Sởi ở trên (29 650; 26 986; 31 875; 32 008), số liều vắc-xin ít nhất trong 4 ngày đó là:",
+            requireSteps: false,
+            unit: "liều",
+            answer: 26986,
+            steps: [
+              "Số bé nhất trong các số 29 650, 26 986, 31 875, 32 008 là 26 986 (vào Thứ Sáu)."
+            ],
+            answerText: "26 986 liều"
+          },
+          {
+            id: "q1-5-stick-max",
+            number: "Câu 5a (Tiết 2)",
+            type: "number",
+            prompt: "Từ các que tính xếp số 39 458, chuyển chỗ 1 que tính để xếp được số lớn nhất có thể. Số đó là:",
+            requireSteps: false,
+            unit: "",
+            answer: 39958,
+            steps: [
+              "Chuyển 1 que tính phù hợp để tăng giá trị hàng lớn nhất có thể.",
+              "Số lớn nhất xếp được từ 39 458 khi chuyển 1 que tính là 39 958."
+            ],
+            answerText: "39 958"
+          },
+          {
+            id: "q1-5-stick-min",
+            number: "Câu 5b (Tiết 2)",
+            type: "number",
+            prompt: "Từ các que tính xếp số 39 458, chuyển chỗ 2 que tính để xếp được số bé nhất có thể. Số đó là:",
+            requireSteps: false,
+            unit: "",
+            answer: 35458,
+            steps: [
+              "Chuyển 2 que tính để giảm giá trị chữ số ở hàng lớn nhất có thể, thu được số 35 458."
+            ],
+            answerText: "35 458"
           }
         ]
       },
       {
         id: "ky1-tuan-02",
-        weekLabel: "Tuần 2",
-        topic: "Góc & hình vẽ trực quan",
+        weekLabel: "Tuần 2 (Mẫu)",
+        topic: "Góc & hình vẽ trực quan (khung mẫu)",
         questions: [
           {
             id: "q2-1",
@@ -203,8 +362,8 @@ const CURRICULUM = {
       },
       {
         id: "ky1-tuan-03",
-        weekLabel: "Tuần 3",
-        topic: "Đo góc, đơn vị đo góc & tính toán số lớn",
+        weekLabel: "Tuần 3 (Mẫu)",
+        topic: "Đo góc, đơn vị đo góc & tính toán số lớn (khung mẫu)",
         questions: [
           {
             id: "q3-1",
@@ -215,54 +374,10 @@ const CURRICULUM = {
             unit: "kg",
             answer: 23000,
             steps: [
-              "Viết các bước giải: Tính tổng số ki-lô-gam gạo tẻ và gạo nếp.",
+              "Tính tổng số ki-lô-gam gạo tẻ và gạo nếp.",
               "Thực hiện phép cộng: 14 500 + 8 500 = 23 000 (kg)."
             ],
             answerText: "23 000 kg"
-          },
-          {
-            id: "q3-2",
-            number: "Câu 2",
-            type: "sequence",
-            prompt: "Điền các số còn thiếu vào dãy số sau:",
-            sequencePrefix: "10 000 ; 20 000 ;",
-            sequenceSuffix: "; 50 000",
-            answers: [30000, 40000],
-            steps: [
-              "Các số tăng dần đều thêm 10 000 mỗi bước.",
-              "Điền lần lượt 30 000 và 40 000."
-            ],
-            answerText: "30 000 ; 40 000"
-          },
-          {
-            id: "q3-3",
-            number: "Câu 3",
-            type: "choice",
-            prompt: "Góc vuông có số đo là:",
-            choices: [
-              { key: "A", label: "60°" },
-              { key: "B", label: "90°" },
-              { key: "C", label: "120°" },
-              { key: "D", label: "180°" }
-            ],
-            answerChoice: "B",
-            steps: ["Theo kiến thức hình học lớp 4, góc vuông có số đo bằng 90°."],
-            answerText: "B (90°)"
-          },
-          {
-            id: "q3-4",
-            number: "Câu 4",
-            type: "fraction",
-            prompt: "Viết phân số chỉ phần đã tô màu: chia một băng giấy thành 5 phần bằng nhau, tô màu 2 phần.",
-            visualType: "pie_fraction",
-            pieTotal: 5,
-            pieShaded: 2,
-            unit: "",
-            numerator: 2,
-            denominator: 5,
-            allowEquivalent: false,
-            steps: ["Băng giấy chia 5 phần bằng nhau nên mẫu số là 5.", "Tô màu 2 phần nên tử số là 2 -> phân số 2/5."],
-            answerText: "2/5"
           }
         ]
       }
@@ -290,18 +405,6 @@ const CURRICULUM = {
             allowEquivalent: false,
             steps: ["Chia 4 phần bằng nhau nên mẫu số là 4.", "Tô màu 3 phần nên tử số là 3 -> phân số 3/4."],
             answerText: "3/4"
-          },
-          {
-            id: "q2-102",
-            number: "Câu 2",
-            type: "fraction",
-            prompt: "Viết phân số bằng với phân số 1/2:",
-            unit: "",
-            numerator: 1,
-            denominator: 2,
-            allowEquivalent: true,
-            steps: ["Nhân cả tử và mẫu của 1/2 với cùng một số khác 0 (ví dụ 2/4)."],
-            answerText: "1/2 (hoặc phân số bằng 1/2 như 2/4)"
           }
         ]
       }
@@ -425,7 +528,7 @@ function renderInputControl(q, key, cur, onChangeExpr) {
   } else if (q.type === "sequence") {
     const seq = cur.sequence || [];
     const inputs = q.answers.map((_, idx) => `<input type="text" class="seq-input" value="${escapeAttr(seq[idx] ?? "")}" oninput="${onChangeExpr('sequence', 'this.value', idx)}" />`).join(" ; ");
-    html += `<div class="answer-line"><span class="ans-label">Dãy số:</span><span>${q.sequencePrefix || ""}</span>${inputs}<span>${q.sequenceSuffix || ""}</span></div>`;
+    html += `<div class="answer-line"><span class="ans-label">Điền số:</span><span>${q.sequencePrefix || ""}</span>${inputs}<span>${q.sequenceSuffix || ""}</span></div>`;
   } else if (q.type === "fraction") {
     html += `<div class="answer-line"><span class="ans-label">Phân số:</span><div class="frac-input-box"><input type="text" value="${escapeAttr(cur.num ?? "")}" placeholder="Tử" oninput="${onChangeExpr('num', 'this.value')}" /><div class="frac-bar"></div><input type="text" value="${escapeAttr(cur.den ?? "")}" placeholder="Mẫu" oninput="${onChangeExpr('den', 'this.value')}" /></div></div>`;
   }
