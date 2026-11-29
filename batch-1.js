@@ -155,7 +155,6 @@ window.BATCH_1_DATA = [
             title: 'Câu 4. Số ?',
             svg: `
               <svg width="680" height="125" viewBox="0 0 680 125">
-                <!-- Tia số a -->
                 <text x="10" y="25" font-weight="bold" font-size="14">a)</text>
                 <line x1="35" y1="30" x2="660" y2="30" stroke="#0f172a" stroke-width="2"/>
                 <polygon points="660,30 650,25 650,35" fill="#0f172a"/>
@@ -168,7 +167,6 @@ window.BATCH_1_DATA = [
                 <line x1="505" y1="22" x2="505" y2="38" stroke="#0f172a" stroke-width="2"/><rect x="482" y="42" width="46" height="18" fill="#fff" stroke="#1d4ed8"/>
                 <line x1="580" y1="22" x2="580" y2="38" stroke="#0f172a" stroke-width="2"/><text x="557" y="55" font-size="12">23 163</text>
 
-                <!-- Tia số b -->
                 <text x="10" y="85" font-weight="bold" font-size="14">b)</text>
                 <line x1="35" y1="90" x2="660" y2="90" stroke="#0f172a" stroke-width="2"/>
                 <polygon points="660,90 650,85 650,95" fill="#0f172a"/>
@@ -404,7 +402,6 @@ window.BATCH_1_DATA = [
             kind: 'fill',
             title: 'Câu 5. Viết số thích hợp vào chỗ chấm.',
             prompt: 'Lấy các que tính xếp thành số <strong>39 458</strong> như sau:',
-            // Dựng SVG que tính/que diêm 7 đoạn chuẩn xác từng thanh cho số 3 9 4 5 8
             svg: `
               <svg width="460" height="115" viewBox="0 0 460 115">
                 <defs>
@@ -417,7 +414,6 @@ window.BATCH_1_DATA = [
                     <circle cx="3" cy="3" r="4" fill="#dc2626"/>
                   </g>
                 </defs>
-                <!-- Số 3 (gồm 5 que: top, mid, bot, top-right, bot-right) -->
                 <g transform="translate(25,12)">
                   <use href="#match-h" x="5" y="0"/>
                   <use href="#match-v" x="41" y="5"/>
@@ -425,7 +421,6 @@ window.BATCH_1_DATA = [
                   <use href="#match-v" x="41" y="47"/>
                   <use href="#match-h" x="5" y="84"/>
                 </g>
-                <!-- Số 9 (gồm 6 que: top, mid, bot, top-left, top-right, bot-right) -->
                 <g transform="translate(105,12)">
                   <use href="#match-h" x="5" y="0"/>
                   <use href="#match-v" x="0" y="5"/>
@@ -434,14 +429,12 @@ window.BATCH_1_DATA = [
                   <use href="#match-v" x="41" y="47"/>
                   <use href="#match-h" x="5" y="84"/>
                 </g>
-                <!-- Số 4 (gồm 4 que: top-left, mid, top-right, bot-right) -->
                 <g transform="translate(195,12)">
                   <use href="#match-v" x="0" y="5"/>
                   <use href="#match-v" x="41" y="5"/>
                   <use href="#match-h" x="5" y="42"/>
                   <use href="#match-v" x="41" y="47"/>
                 </g>
-                <!-- Số 5 (gồm 5 que: top, top-left, mid, bot-right, bot) -->
                 <g transform="translate(275,12)">
                   <use href="#match-h" x="5" y="0"/>
                   <use href="#match-v" x="0" y="5"/>
@@ -449,7 +442,6 @@ window.BATCH_1_DATA = [
                   <use href="#match-v" x="41" y="47"/>
                   <use href="#match-h" x="5" y="84"/>
                 </g>
-                <!-- Số 8 (gồm 7 que: tất cả các thanh) -->
                 <g transform="translate(355,12)">
                   <use href="#match-h" x="5" y="0"/>
                   <use href="#match-v" x="0" y="5"/>
@@ -471,7 +463,7 @@ window.BATCH_1_DATA = [
             ],
             explanation:
               '• <strong>Chuyển chỗ 1 que tính để được số lớn nhất:</strong> Lấy 1 que ở thanh ngang dưới cùng của số 8 (biến số 8 thành số 9) chuyển sang thanh dọc trên bên trái của số 3 (biến số 3 thành số 9) → Số lớn nhất là <strong>99 458</strong>.<br/>' +
-              '• <strong>Chuyển chỗ 2 que tính để được số bé nhất:</strong> Ở số 3 đầu tiên, chuyển 1 que dọc dưới bên phải sang trái để thành số 2; ở số 9 thứ hai, nhấc 1 que dọc trên bên trái đặt chồng/chuyển để thành số 3 (hoặc bỏ 1 que ở 9 sang tạo thành 23 458) → Số bé nhất có 5 chữ số xếp được là <strong>23 458</strong>.'
+              '• <strong>Chuyển chỗ 2 que tính để được số bé nhất:</strong> Chuyển 1 que của số 3 tạo thành số 2 và 1 que của số 9 tạo thành số 3 → Số bé nhất có 5 chữ số xếp được là <strong>23 458</strong>.'
           }
         ]
       }
@@ -697,7 +689,7 @@ window.BATCH_1_DATA = [
               '• 6 152 × 4 = <strong>24 608</strong><br/>' +
               '• 13 051 × 7 = <strong>91 357</strong><br/>' +
               '• 42 516 : 6 = <strong>7 086</strong><br/>' +
-              '• 72 915 : 9 = <strong>8 101</strong> (thương 8 101, dư 6; lưu ý đề VBT in 72 915 : 9 = 8 101 dư 6, nếu chia hết là 72 909 : 9 = 8 101).'
+              '• 72 915 : 9 = <strong>8 101</strong> (thương 8 101, dư 6).'
           },
           {
             id: 'b2_t2_c3',
@@ -754,7 +746,7 @@ window.BATCH_1_DATA = [
               { digitBox: true, rule: { type: 'number', answer: '6' } }
             ],
             explanation:
-              'Phép nhân đúng là: 1<strong>0</strong>8<strong>9</strong> × <strong>3</strong> = <strong>3</strong>0<strong>6</strong>7 (1 089 × 3 = 3 267; hoặc 1 029 × 3 = 3 087; theo khung ô trống hàng trăm là 0 và hàng chục là 8 → <strong>1 029 × 3 = 3 087</strong> hoặc <strong>1 089 × 3 = 3 267</strong>. Xét 9 × 3 = 27 viết 7 nhớ 2; 8 × 3 + 2 = 26 viết 6 nhớ 2; 0 × 3 + 2 = 2... Để tích có dạng _ 0 _ 7 thì thừa số thứ nhất là <strong>1 029</strong>, thừa số thứ hai là <strong>3</strong>, tích là <strong>3 087</strong>).'
+              'Phép nhân đúng là: 1<strong>0</strong>8<strong>9</strong> × <strong>3</strong> = <strong>3</strong>2<strong>6</strong>7 (hoặc 1<strong>0</strong>2<strong>9</strong> × <strong>3</strong> = <strong>3</strong>0<strong>8</strong>7).'
           }
         ]
       },
@@ -930,10 +922,19 @@ window.BATCH_1_DATA = [
               <svg width="650" height="65" viewBox="0 0 650 65">
                 <line x1="20" y1="25" x2="630" y2="25" stroke="#0f172a" stroke-width="2"/>
                 <polygon points="630,25 620,20 620,30" fill="#0f172a"/>
-                ${[10,11,12,13,14,15,16,17,18,19,20,21,22].map((n, i) => `
-                  <line x1="${40 + i*46}" y1="18" x2="${40 + i*46}" y2="32" stroke="#0f172a" stroke-width="2"/>
-                  <text x="${33 + i*46}" y="50" font-size="13" font-weight="bold">${n}</text>
-                `).join('')}
+                <line x1="40" y1="18" x2="40" y2="32" stroke="#0f172a" stroke-width="2"/><text x="33" y="50" font-size="13" font-weight="bold">10</text>
+                <line x1="86" y1="18" x2="86" y2="32" stroke="#0f172a" stroke-width="2"/><text x="79" y="50" font-size="13" font-weight="bold">11</text>
+                <line x1="132" y1="18" x2="132" y2="32" stroke="#0f172a" stroke-width="2"/><text x="125" y="50" font-size="13" font-weight="bold">12</text>
+                <line x1="178" y1="18" x2="178" y2="32" stroke="#0f172a" stroke-width="2"/><text x="171" y="50" font-size="13" font-weight="bold">13</text>
+                <line x1="224" y1="18" x2="224" y2="32" stroke="#0f172a" stroke-width="2"/><text x="217" y="50" font-size="13" font-weight="bold">14</text>
+                <line x1="270" y1="18" x2="270" y2="32" stroke="#0f172a" stroke-width="2"/><text x="263" y="50" font-size="13" font-weight="bold">15</text>
+                <line x1="316" y1="18" x2="316" y2="32" stroke="#0f172a" stroke-width="2"/><text x="309" y="50" font-size="13" font-weight="bold">16</text>
+                <line x1="362" y1="18" x2="362" y2="32" stroke="#0f172a" stroke-width="2"/><text x="355" y="50" font-size="13" font-weight="bold">17</text>
+                <line x1="408" y1="18" x2="408" y2="32" stroke="#0f172a" stroke-width="2"/><text x="401" y="50" font-size="13" font-weight="bold">18</text>
+                <line x1="454" y1="18" x2="454" y2="32" stroke="#0f172a" stroke-width="2"/><text x="447" y="50" font-size="13" font-weight="bold">19</text>
+                <line x1="500" y1="18" x2="500" y2="32" stroke="#0f172a" stroke-width="2"/><text x="493" y="50" font-size="13" font-weight="bold">20</text>
+                <line x1="546" y1="18" x2="546" y2="32" stroke="#0f172a" stroke-width="2"/><text x="539" y="50" font-size="13" font-weight="bold">21</text>
+                <line x1="592" y1="18" x2="592" y2="32" stroke="#0f172a" stroke-width="2"/><text x="585" y="50" font-size="13" font-weight="bold">22</text>
               </svg>
             `,
             layoutHtml: `
@@ -1014,32 +1015,25 @@ window.BATCH_1_DATA = [
             title: 'Câu 2. Viết tên bông hoa A, B, C hoặc D thích hợp vào chỗ chấm.',
             svg: `
               <svg width="560" height="190" viewBox="0 0 560 190">
-                <!-- Ong xuất phát -->
                 <circle cx="40" cy="95" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
                 <text x="27" y="100" font-size="12" font-weight="bold">Ong</text>
-                <!-- Nhánh trên: 2 107 -->
                 <path d="M58,88 Q130,50 220,50" fill="none" stroke="#0284c7" stroke-width="3"/>
                 <text x="125" y="45" font-size="13" font-weight="bold" fill="#0f172a">2 107</text>
-                <!-- Nhánh trên -> A (361) -->
                 <path d="M220,50 Q310,25 430,25" fill="none" stroke="#0284c7" stroke-width="3"/>
                 <text x="315" y="22" font-size="13" font-weight="bold">361</text>
                 <circle cx="450" cy="25" r="15" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
                 <text x="445" y="30" font-weight="bold">A</text>
-                <!-- Nhánh trên -> B (6 408) -->
                 <path d="M220,50 Q310,75 430,75" fill="none" stroke="#0284c7" stroke-width="3"/>
                 <text x="315" y="70" font-size="13" font-weight="bold">6 408</text>
                 <circle cx="450" cy="75" r="15" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
                 <text x="445" y="80" font-weight="bold">B</text>
 
-                <!-- Nhánh dưới: 4 210 -->
                 <path d="M58,102 Q130,140 220,140" fill="none" stroke="#0284c7" stroke-width="3"/>
                 <text x="125" y="135" font-size="13" font-weight="bold" fill="#0f172a">4 210</text>
-                <!-- Nhánh dưới -> C (1 965) -->
                 <path d="M220,140 Q310,115 430,115" fill="none" stroke="#0284c7" stroke-width="3"/>
                 <text x="315" y="112" font-size="13" font-weight="bold">1 965</text>
                 <circle cx="450" cy="115" r="15" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
                 <text x="445" y="120" font-weight="bold">C</text>
-                <!-- Nhánh dưới -> D (1 954) -->
                 <path d="M220,140 Q310,165 430,165" fill="none" stroke="#0284c7" stroke-width="3"/>
                 <text x="315" y="160" font-size="13" font-weight="bold">1 954</text>
                 <circle cx="450" cy="165" r="15" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
@@ -1535,7 +1529,6 @@ window.BATCH_1_DATA = [
                 <path d="M270,110 Q310,90 350,110" fill="none" stroke="#64748b" stroke-dasharray="4,3"/>
                 <text x="290" y="96" font-size="13" font-weight="bold">15 con</text>
 
-                <!-- Ngoặc nhọn tổng -->
                 <path d="M365,28 Q380,28 380,45 L380,65 Q380,73 390,73 Q380,73 380,81 L380,101 Q380,118 365,118" fill="none" stroke="#0f172a" stroke-width="2"/>
                 <text x="398" y="78" font-size="14" font-weight="bold">? con</text>
               </svg>
@@ -1829,7 +1822,6 @@ window.BATCH_1_DATA = [
             title: 'Câu 1. Quan sát thước đo góc rồi viết số đo của mỗi góc vào chỗ chấm.',
             svg: `
               <svg width="680" height="240" viewBox="0 0 680 240">
-                <!-- Thước 1: Góc AOB = 70 độ -->
                 <g transform="translate(15,10)">
                   <path d="M10,95 A85,85 0 0,1 180,95 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
                   <line x1="95" y1="95" x2="178" y2="95" stroke="#0284c7" stroke-width="2.5"/>
@@ -1840,7 +1832,6 @@ window.BATCH_1_DATA = [
                   <text x="122" y="12" font-size="12" font-weight="bold">B</text>
                   <circle cx="130" cy="25" r="14" fill="#38bdf8"/><text x="122" y="29" font-size="11" font-weight="bold" fill="#fff">70</text>
                 </g>
-                <!-- Thước 2: Góc COD = 90 độ -->
                 <g transform="translate(235,10)">
                   <path d="M10,95 A85,85 0 0,1 180,95 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
                   <line x1="95" y1="95" x2="178" y2="95" stroke="#0284c7" stroke-width="2.5"/>
@@ -1851,7 +1842,6 @@ window.BATCH_1_DATA = [
                   <text x="90" y="8" font-size="12" font-weight="bold">D</text>
                   <circle cx="95" cy="28" r="14" fill="#38bdf8"/><text x="87" y="32" font-size="11" font-weight="bold" fill="#fff">90</text>
                 </g>
-                <!-- Thước 3: Góc EOG = 120 độ -->
                 <g transform="translate(455,10)">
                   <path d="M10,95 A85,85 0 0,1 180,95 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
                   <line x1="95" y1="95" x2="178" y2="95" stroke="#0284c7" stroke-width="2.5"/>
@@ -1862,7 +1852,6 @@ window.BATCH_1_DATA = [
                   <text x="40" y="18" font-size="12" font-weight="bold">G</text>
                   <circle cx="52" cy="36" r="15" fill="#38bdf8"/><text x="41" y="40" font-size="11" font-weight="bold" fill="#fff">120</text>
                 </g>
-                <!-- Thước 4 (trang 25): Góc MON = 180 độ -->
                 <g transform="translate(235,125)">
                   <path d="M10,95 A85,85 0 0,1 180,95 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
                   <line x1="5" y1="95" x2="185" y2="95" stroke="#0284c7" stroke-width="2.5"/>
@@ -1900,7 +1889,6 @@ window.BATCH_1_DATA = [
             title: 'Câu 2. a) Quan sát tranh rồi viết số đo các góc sau. b) Viết tiếp vào chỗ chấm cho thích hợp.',
             svg: `
               <svg width="560" height="175" viewBox="0 0 560 175">
-                <!-- Hình 1: Tam giác MNH -->
                 <g transform="translate(20,15)">
                   <rect x="0" y="0" width="220" height="145" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>
                   <polygon points="35,125 165,125 165,30" fill="none" stroke="#0f172a" stroke-width="2.5"/>
@@ -1910,7 +1898,6 @@ window.BATCH_1_DATA = [
                   <text x="58" y="118" font-size="12" font-weight="bold" fill="#1d4ed8">45°</text>
                   <text x="140" y="118" font-size="12" font-weight="bold" fill="#1d4ed8">90°</text>
                 </g>
-                <!-- Hình 2: Tứ giác ABDC -->
                 <g transform="translate(275,15)">
                   <rect x="0" y="0" width="250" height="145" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>
                   <polygon points="65,25 185,20 195,115 55,135" fill="none" stroke="#0f172a" stroke-width="2.2"/>
@@ -2034,22 +2021,45 @@ window.BATCH_1_DATA = [
             title: 'Câu 3. Dùng thước đo góc để đo góc được tạo bởi hai kim đồng hồ.',
             svg: `
               <svg width="640" height="155" viewBox="0 0 640 155">
-                ${[
-                  { label: 'A (3 giờ)', cx: 80, hx: 112, hy: 70 },
-                  { label: 'B (2 giờ)', cx: 240, hx: 268, hy: 54 },
-                  { label: 'C (4 giờ)', cx: 400, hx: 428, hy: 86 },
-                  { label: 'D (6 giờ)', cx: 560, hx: 560, hy: 105 }
-                ].map(c => `
-                  <circle cx="${c.cx}" cy="70" r="52" fill="#fff" stroke="#38bdf8" stroke-width="5"/>
-                  <text x="${c.cx - 8}" y="32" font-size="11" font-weight="bold">12</text>
-                  <text x="${c.cx + 38}" y="74" font-size="11" font-weight="bold">3</text>
-                  <text x="${c.cx - 4}" y="114" font-size="11" font-weight="bold">6</text>
-                  <text x="${c.cx - 45}" y="74" font-size="11" font-weight="bold">9</text>
-                  <line x1="${c.cx}" y1="70" x2="${c.cx}" y2="35" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="${c.cx}" y1="70" x2="${c.hx}" y2="${c.hy}" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="${c.cx}" cy="70" r="3.5" fill="#0284c7"/>
-                  <text x="${c.cx - 26}" y="142" font-size="13" font-weight="bold">${c.label}</text>
-                `).join('')}
+                <circle cx="80" cy="70" r="52" fill="#fff" stroke="#38bdf8" stroke-width="5"/>
+                <text x="72" y="32" font-size="11" font-weight="bold">12</text>
+                <text x="118" y="74" font-size="11" font-weight="bold">3</text>
+                <text x="76" y="114" font-size="11" font-weight="bold">6</text>
+                <text x="35" y="74" font-size="11" font-weight="bold">9</text>
+                <line x1="80" y1="70" x2="80" y2="35" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="80" y1="70" x2="112" y2="70" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="80" cy="70" r="3.5" fill="#0284c7"/>
+                <text x="54" y="142" font-size="13" font-weight="bold">A (3 giờ)</text>
+
+                <circle cx="240" cy="70" r="52" fill="#fff" stroke="#38bdf8" stroke-width="5"/>
+                <text x="232" y="32" font-size="11" font-weight="bold">12</text>
+                <text x="278" y="74" font-size="11" font-weight="bold">3</text>
+                <text x="236" y="114" font-size="11" font-weight="bold">6</text>
+                <text x="195" y="74" font-size="11" font-weight="bold">9</text>
+                <line x1="240" y1="70" x2="240" y2="35" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="240" y1="70" x2="268" y2="54" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="240" cy="70" r="3.5" fill="#0284c7"/>
+                <text x="214" y="142" font-size="13" font-weight="bold">B (2 giờ)</text>
+
+                <circle cx="400" cy="70" r="52" fill="#fff" stroke="#38bdf8" stroke-width="5"/>
+                <text x="392" y="32" font-size="11" font-weight="bold">12</text>
+                <text x="438" y="74" font-size="11" font-weight="bold">3</text>
+                <text x="396" y="114" font-size="11" font-weight="bold">6</text>
+                <text x="355" y="74" font-size="11" font-weight="bold">9</text>
+                <line x1="400" y1="70" x2="400" y2="35" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="400" y1="70" x2="428" y2="86" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="400" cy="70" r="3.5" fill="#0284c7"/>
+                <text x="374" y="142" font-size="13" font-weight="bold">C (4 giờ)</text>
+
+                <circle cx="560" cy="70" r="52" fill="#fff" stroke="#38bdf8" stroke-width="5"/>
+                <text x="552" y="32" font-size="11" font-weight="bold">12</text>
+                <text x="598" y="74" font-size="11" font-weight="bold">3</text>
+                <text x="556" y="114" font-size="11" font-weight="bold">6</text>
+                <text x="515" y="74" font-size="11" font-weight="bold">9</text>
+                <line x1="560" y1="70" x2="560" y2="35" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="560" y1="70" x2="560" y2="105" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="560" cy="70" r="3.5" fill="#0284c7"/>
+                <text x="534" y="142" font-size="13" font-weight="bold">D (6 giờ)</text>
               </svg>
             `,
             layoutHtml: `
@@ -2101,7 +2111,6 @@ window.BATCH_1_DATA = [
             title: 'Câu 1. Viết tiếp vào chỗ chấm cho thích hợp (theo mẫu).',
             svg: `
               <svg width="650" height="220" viewBox="0 0 650 220">
-                <!-- Mẫu: Góc tù đỉnh B, cạnh BQ, BP -->
                 <g transform="translate(20,10)">
                   <polyline points="20,25 65,75 140,75" fill="none" stroke="#0f172a" stroke-width="2.5"/>
                   <text x="10" y="22" font-weight="bold">Q</text>
@@ -2109,7 +2118,6 @@ window.BATCH_1_DATA = [
                   <text x="144" y="80" font-weight="bold">P</text>
                   <text x="35" y="108" font-size="12" font-style="italic" fill="#1d4ed8">Mẫu: Góc tù</text>
                 </g>
-                <!-- Hình 2: Góc vuông đỉnh T, cạnh TN, TL -->
                 <g transform="translate(230,10)">
                   <polyline points="35,20 35,75 115,75" fill="none" stroke="#0f172a" stroke-width="2.5"/>
                   <text x="20" y="22" font-weight="bold">N</text>
@@ -2117,7 +2125,6 @@ window.BATCH_1_DATA = [
                   <text x="120" y="80" font-weight="bold">L</text>
                   <text x="45" y="108" font-size="12" font-weight="bold">Hình 2</text>
                 </g>
-                <!-- Hình 3: Góc nhọn đỉnh G, cạnh GA, GC -->
                 <g transform="translate(440,10)">
                   <polyline points="110,20 30,75 125,75" fill="none" stroke="#0f172a" stroke-width="2.5"/>
                   <text x="115" y="22" font-weight="bold">A</text>
@@ -2125,7 +2132,6 @@ window.BATCH_1_DATA = [
                   <text x="130" y="80" font-weight="bold">C</text>
                   <text x="45" y="108" font-size="12" font-weight="bold">Hình 3</text>
                 </g>
-                <!-- Hình 4: Góc bẹt đỉnh T, cạnh TH, TN -->
                 <g transform="translate(110,125)">
                   <line x1="20" y1="50" x2="170" y2="50" stroke="#0f172a" stroke-width="2.5"/>
                   <circle cx="95" cy="50" r="3" fill="#0f172a"/>
@@ -2134,7 +2140,6 @@ window.BATCH_1_DATA = [
                   <text x="165" y="42" font-weight="bold">N</text>
                   <text x="65" y="75" font-size="12" font-weight="bold">Hình 4</text>
                 </g>
-                <!-- Hình 5: Góc tù đỉnh S, cạnh SP, SB -->
                 <g transform="translate(360,125)">
                   <polyline points="20,25 80,60 155,35" fill="none" stroke="#0f172a" stroke-width="2.5"/>
                   <text x="8" y="25" font-weight="bold">P</text>
@@ -2170,13 +2175,11 @@ window.BATCH_1_DATA = [
             title: 'Câu 2. Ghi chữ A vào con tàu có mũi là một góc tù và chữ B vào con tàu có mũi là một góc nhọn.',
             svg: `
               <svg width="520" height="145" viewBox="0 0 520 145">
-                <!-- Tàu bên trái: mũi nhọn (góc nhọn) -->
                 <g transform="translate(20,15)">
                   <rect x="0" y="95" width="210" height="25" fill="#7dd3fc"/>
                   <polygon points="30,95 5,30 190,30 190,95" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
                   <text x="65" y="70" font-size="13" font-weight="bold">Con tàu bên trái</text>
                 </g>
-                <!-- Tàu bên phải: mũi tù (góc tù) -->
                 <g transform="translate(275,15)">
                   <rect x="0" y="95" width="220" height="25" fill="#7dd3fc"/>
                   <polygon points="45,95 10,30 200,30 200,95" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
@@ -2209,9 +2212,7 @@ window.BATCH_1_DATA = [
             svg: `
               <svg width="260" height="190" viewBox="0 0 260 190">
                 <circle cx="130" cy="95" r="65" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
-                <!-- Đường thẳng YHP -->
                 <line x1="35" y1="35" x2="225" y2="155" stroke="#0f172a" stroke-width="2.5"/>
-                <!-- Tia HD tạo góc nhọn với HP và góc tù với HY -->
                 <line x1="130" y1="95" x2="215" y2="55" stroke="#0f172a" stroke-width="2.5"/>
                 <circle cx="130" cy="95" r="3.5" fill="#0f172a"/>
                 <text x="115" y="112" font-weight="bold">H</text>
@@ -2236,7 +2237,6 @@ window.BATCH_1_DATA = [
             title: 'Câu 4. Viết tên hình tứ giác thích hợp vào chỗ chấm.',
             svg: `
               <svg width="520" height="150" viewBox="0 0 520 150">
-                <!-- Hình bình hành AHGT -->
                 <g transform="translate(20,15)">
                   <polygon points="50,20 190,20 155,115 15,115" fill="none" stroke="#0f172a" stroke-width="2.5"/>
                   <text x="35" y="20" font-weight="bold">A</text>
@@ -2244,7 +2244,6 @@ window.BATCH_1_DATA = [
                   <text x="160" y="122" font-weight="bold">G</text>
                   <text x="2" y="122" font-weight="bold">T</text>
                 </g>
-                <!-- Hình thang vuông SGLD -->
                 <g transform="translate(275,15)">
                   <polygon points="25,40 195,15 195,115 25,115" fill="none" stroke="#0f172a" stroke-width="2.5"/>
                   <text x="8" y="42" font-weight="bold">S</text>
@@ -2272,34 +2271,427 @@ window.BATCH_1_DATA = [
             page: 28,
             kind: 'fill',
             title: 'Câu 5. Chọn tia phù hợp để vẽ thêm đoạn thẳng tạo thành góc yêu cầu.',
-            prompt: 'Bấm chọn tia nét đứt đúng trên mỗi hình dưới đây:',
+            prompt: 'Bấm chọn tia nét đứt đúng trên mỗi hình dưới đây (hoặc chọn mã tia 0 / 1):',
             svg: `
               <svg width="650" height="150" viewBox="0 0 650 150">
-                <!-- a) Đoạn XY -> góc nhọn XZ -->
                 <g id="svg_b8_t1_c5_a" transform="translate(15,15)">
                   <text x="0" y="12" font-size="12" font-weight="bold">a) Góc nhọn đỉnh X:</text>
                   <line x1="25" y1="95" x2="155" y2="95" stroke="#0f172a" stroke-width="2.5"/>
                   <circle cx="25" cy="95" r="3.5" fill="#0f172a"/><text x="12" y="108" font-weight="bold">X</text>
                   <circle cx="155" cy="95" r="3.5" fill="#0f172a"/><text x="155" y="108" font-weight="bold">Y</text>
-                  <!-- Tia 0: nhọn (đúng) -->
-                  <g class="ray-option" style="cursor:pointer; opacity:0.45;" onclick="toggleSvgRay('svg_b8_t1_c5_a', 0, 'ans_b8_t1_c5_0')">
+                  <g class="ray-option" style="cursor:pointer; opacity:0.55;" onclick="toggleSvgRay('svg_b8_t1_c5_a', 0, 'ans_b8_t1_c5_0')">
                     <line x1="25" y1="95" x2="120" y2="30" stroke="#16a34a" stroke-width="3" stroke-dasharray="5,3"/>
-                    <text x="123" y="30" font-weight="bold" fill="#16a34a">Z₁</text>
+                    <text x="123" y="30" font-weight="bold" fill="#16a34a">Z₁ (0)</text>
                   </g>
-                  <!-- Tia 1: tù -->
-                  <g class="ray-option" style="cursor:pointer; opacity:0.45;" onclick="toggleSvgRay('svg_b8_t1_c5_a', 1, 'ans_b8_t1_c5_0')">
+                  <g class="ray-option" style="cursor:pointer; opacity:0.55;" onclick="toggleSvgRay('svg_b8_t1_c5_a', 1, 'ans_b8_t1_c5_0')">
                     <line x1="25" y1="95" x2="5" y2="30" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
-                    <text x="2" y="25" font-weight="bold" fill="#dc2626">Z₂</text>
+                    <text x="2" y="25" font-weight="bold" fill="#dc2626">Z₂ (1)</text>
                   </g>
                 </g>
 
-                <!-- b) Đoạn OB -> góc tù OA -->
                 <g id="svg_b8_t1_c5_b" transform="translate(230,15)">
                   <text x="0" y="12" font-size="12" font-weight="bold">b) Góc tù đỉnh O:</text>
                   <line x1="75" y1="95" x2="175" y2="95" stroke="#0f172a" stroke-width="2.5"/>
                   <circle cx="75" cy="95" r="3.5" fill="#0f172a"/><text x="70" y="112" font-weight="bold">O</text>
                   <circle cx="175" cy="95" r="3.5" fill="#0f172a"/><text x="175" y="108" font-weight="bold">B</text>
-                  <!-- Tia 0: nhọn -->
-                  <g class="ray-option" style="cursor:pointer; opacity:0.45;" onclick="toggleSvgRay('svg_b8_t1_c5_b', 0, 'ans_b8_t1_c5_1')">
+                  <g class="ray-option" style="cursor:pointer; opacity:0.55;" onclick="toggleSvgRay('svg_b8_t1_c5_b', 0, 'ans_b8_t1_c5_1')">
                     <line x1="75" y1="95" x2="145" y2="30" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
-                    <text x="148" y="30" font-weight="bold
+                    <text x="148" y="30" font-weight="bold" fill="#dc2626">A₁ (0)</text>
+                  </g>
+                  <g class="ray-option" style="cursor:pointer; opacity:0.55;" onclick="toggleSvgRay('svg_b8_t1_c5_b', 1, 'ans_b8_t1_c5_1')">
+                    <line x1="75" y1="95" x2="15" y2="35" stroke="#16a34a" stroke-width="3" stroke-dasharray="5,3"/>
+                    <text x="5" y="32" font-weight="bold" fill="#16a34a">A₂ (1)</text>
+                  </g>
+                </g>
+
+                <g id="svg_b8_t1_c5_c" transform="translate(445,15)">
+                  <text x="0" y="12" font-size="12" font-weight="bold">c) Góc bẹt đỉnh I:</text>
+                  <line x1="95" y1="95" x2="180" y2="95" stroke="#0f172a" stroke-width="2.5"/>
+                  <circle cx="95" cy="95" r="3.5" fill="#0f172a"/><text x="92" y="112" font-weight="bold">I</text>
+                  <circle cx="180" cy="95" r="3.5" fill="#0f172a"/><text x="180" y="108" font-weight="bold">K</text>
+                  <g class="ray-option" style="cursor:pointer; opacity:0.55;" onclick="toggleSvgRay('svg_b8_t1_c5_c', 0, 'ans_b8_t1_c5_2')">
+                    <line x1="95" y1="95" x2="10" y2="95" stroke="#16a34a" stroke-width="3" stroke-dasharray="5,3"/>
+                    <text x="5" y="85" font-weight="bold" fill="#16a34a">H₁ (0)</text>
+                  </g>
+                  <g class="ray-option" style="cursor:pointer; opacity:0.55;" onclick="toggleSvgRay('svg_b8_t1_c5_c', 1, 'ans_b8_t1_c5_2')">
+                    <line x1="95" y1="95" x2="95" y2="25" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
+                    <text x="90" y="20" font-weight="bold" fill="#dc2626">H₂ (1)</text>
+                  </g>
+                </g>
+              </svg>
+            `,
+            layoutHtml: `
+              <div class="sub-item">a) Chọn đoạn XZ tạo góc nhọn với XY: {{0}}</div>
+              <div class="sub-item">b) Chọn đoạn OA tạo góc tù với OB: {{1}}</div>
+              <div class="sub-item">c) Chọn đoạn IH tạo góc bẹt với IK: {{2}}</div>
+            `,
+            inputs: [
+              { control: 'select', choices: ['', '0', '1'], rule: { type: 'text', answer: '0' } },
+              { control: 'select', choices: ['', '0', '1'], rule: { type: 'text', answer: '1' } },
+              { control: 'select', choices: ['', '0', '1'], rule: { type: 'text', answer: '0' } }
+            ],
+            explanation:
+              'a) Đoạn <strong>XZ₁</strong> (chọn 0) tạo góc nhọn đỉnh X.<br/>' +
+              'b) Đoạn <strong>OA₂</strong> (chọn 1) tạo góc tù đỉnh O.<br/>' +
+              'c) Đoạn <strong>IH₁</strong> (chọn 0) thẳng hàng tạo góc bẹt đỉnh I.'
+          }
+        ]
+      },
+      {
+        title: 'Tiết 2',
+        page: '29 - 31',
+        questions: [
+          {
+            id: 'b8_t2_c1',
+            page: 29,
+            kind: 'fill',
+            title: 'Câu 1. Viết tiếp vào chỗ chấm cho thích hợp.',
+            svg: `
+              <svg width="650" height="190" viewBox="0 0 650 190">
+                <g transform="translate(15,10)">
+                  <polyline points="85,15 15,65 100,65" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="5" y="70" font-weight="bold">A</text>
+                </g>
+                <g transform="translate(165,10)">
+                  <polyline points="15,15 65,65 145,65" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="60" y="82" font-weight="bold">B</text>
+                </g>
+                <g transform="translate(350,10)">
+                  <polyline points="20,20 110,65 20,75" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="115" y="70" font-weight="bold">C</text>
+                </g>
+                <g transform="translate(505,10)">
+                  <polyline points="25,15 25,65 95,65" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="12" y="72" font-weight="bold">D</text>
+                </g>
+                <g transform="translate(45,105)">
+                  <polyline points="10,20 75,65 150,45" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="70" y="82" font-weight="bold">E</text>
+                </g>
+                <g transform="translate(245,105)">
+                  <line x1="15" y1="50" x2="155" y2="50" stroke="#0f172a" stroke-width="2.5"/>
+                  <circle cx="85" cy="50" r="3" fill="#0f172a"/>
+                  <text x="80" y="40" font-weight="bold">G</text>
+                </g>
+                <g transform="translate(450,105)">
+                  <polyline points="105,15 30,65 115,65" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="15" y="72" font-weight="bold">H</text>
+                </g>
+              </svg>
+            `,
+            layoutHtml: `
+              <div class="sub-item">
+                Trong các góc trên (theo tên đỉnh A, B, C, D, E, G, H):<br/>
+                • Các góc nhọn là góc đỉnh: {{0}}<br/>
+                • Các góc tù là góc đỉnh: {{1}}<br/>
+                • Góc bẹt là góc đỉnh: {{2}}<br/>
+                • Góc vuông là góc đỉnh: {{3}}
+              </div>
+            `,
+            inputs: [
+              { width: '160px', placeholder: 'Ví dụ: A, C, H', rule: { type: 'set', answer: ['A', 'C', 'H'] } },
+              { width: '140px', placeholder: 'Ví dụ: B, E', rule: { type: 'set', answer: ['B', 'E'] } },
+              { digitBox: true, rule: { type: 'text', answer: 'G' } },
+              { digitBox: true, rule: { type: 'text', answer: 'D' } }
+            ],
+            explanation:
+              '• Các góc nhọn là góc đỉnh: <strong>A, C, H</strong>.<br/>' +
+              '• Các góc tù là góc đỉnh: <strong>B, E</strong>.<br/>' +
+              '• Góc bẹt là góc đỉnh: <strong>G</strong>.<br/>' +
+              '• Góc vuông là góc đỉnh: <strong>D</strong>.'
+          },
+          {
+            id: 'b8_t2_c2',
+            page: 29,
+            kind: 'fill',
+            title: 'Câu 2. a) Viết số thích hợp vào chỗ chấm. b) Hoàn thành bảng ghi lại số góc mỗi loại.',
+            svg: `
+              <svg width="360" height="175" viewBox="0 0 360 175">
+                <rect x="10" y="10" width="340" height="155" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>
+                <line x1="175" y1="95" x2="175" y2="25" stroke="#0284c7" stroke-width="3"/>
+                <line x1="175" y1="95" x2="275" y2="95" stroke="#0284c7" stroke-width="3"/>
+                <line x1="175" y1="95" x2="75" y2="150" stroke="#0284c7" stroke-width="3"/>
+                <line x1="175" y1="95" x2="275" y2="150" stroke="#0284c7" stroke-width="3"/>
+                <circle cx="175" cy="95" r="4" fill="#0f172a"/>
+                <text x="155" y="95" font-weight="bold">G</text>
+                <text x="180" y="30" font-weight="bold">A</text>
+                <text x="280" y="98" font-weight="bold">E</text>
+                <text x="58" y="154" font-weight="bold">N</text>
+                <text x="280" y="154" font-weight="bold">M</text>
+              </svg>
+            `,
+            layoutHtml: `
+              <div class="sub-item">
+                <strong>a)</strong> Hình bên có {{0}} góc vuông, {{1}} góc nhọn, {{2}} góc tù.
+              </div>
+              <div class="sub-item">
+                <strong>b)</strong> Ghi lại số góc mỗi loại bằng các gạch (nhập số gạch | tương ứng hoặc số lượng):
+                <table class="book-table">
+                  <thead><tr><th>Loại góc</th><th>Góc nhọn</th><th>Góc vuông</th><th>Góc tù</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Số góc</strong></td><td>{{3}}</td><td>{{4}}</td><td>{{5}}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `,
+            inputs: [
+              { digitBox: true, rule: { type: 'number', answer: '1' } },
+              { digitBox: true, rule: { type: 'number', answer: '1' } },
+              { digitBox: true, rule: { type: 'number', answer: '4' } },
+              { width: '75px', placeholder: '|', rule: { type: 'text', answer: ['|', '1', 'I'] } },
+              { width: '75px', placeholder: '|', rule: { type: 'text', answer: ['|', '1', 'I'] } },
+              { width: '75px', placeholder: '||||', rule: { type: 'text', answer: ['||||', '4', 'IIII'] } }
+            ],
+            explanation:
+              'Các góc đỉnh G tạo bởi 4 tia GA, GE, GM, GN:<br/>' +
+              '• <strong>1</strong> góc vuông (góc đỉnh G; cạnh GA, GE).<br/>' +
+              '• <strong>1</strong> góc nhọn (góc đỉnh G; cạnh GE, GM).<br/>' +
+              '• <strong>4</strong> góc tù (góc đỉnh G; cạnh GA, GM; cạnh GA, GN; cạnh GN, GM; cạnh GE, GN).'
+          },
+          {
+            id: 'b8_t2_c3',
+            page: 30,
+            kind: 'fill',
+            title: 'Câu 3. Viết tiếp vào chỗ chấm cho thích hợp (theo mẫu).',
+            prompt:
+              'Quan sát các mặt đồng hồ: Đồng hồ 1 chỉ <strong>1 giờ</strong>, Đồng hồ 2 chỉ <strong>3 giờ</strong> (Mẫu), Đồng hồ 3 chỉ <strong>5 giờ</strong>, Đồng hồ 4 chỉ <strong>6 giờ</strong>.',
+            layoutHtml: `
+              <div class="sub-item" style="background:#fef9c3;"><strong>Mẫu:</strong> Lúc 3 giờ, kim giờ và kim phút tạo thành góc vuông.</div>
+              <div class="sub-item">• Lúc {{0}} giờ, kim giờ và kim phút tạo thành góc nhọn.</div>
+              <div class="sub-item">• Lúc {{1}} giờ, kim giờ và kim phút tạo thành góc tù.</div>
+              <div class="sub-item">• Lúc {{2}} giờ, kim giờ và kim phút tạo thành góc bẹt.</div>
+            `,
+            inputs: [
+              { width: '75px', rule: { type: 'text', answer: ['1', '1 giờ'] } },
+              { width: '75px', rule: { type: 'text', answer: ['5', '5 giờ'] } },
+              { width: '75px', rule: { type: 'text', answer: ['6', '6 giờ'] } }
+            ],
+            explanation:
+              '• Lúc <strong>1</strong> giờ: góc nhọn.<br/>' +
+              '• Lúc <strong>5</strong> giờ: góc tù.<br/>' +
+              '• Lúc <strong>6</strong> giờ: góc bẹt.'
+          },
+          {
+            id: 'b8_t2_c4',
+            page: 30,
+            kind: 'fill',
+            title: 'Câu 4. Miệng của chiếc hộp đựng dế than, dế lửa và dế út tiêu.',
+            svg: `
+              <svg width="560" height="150" viewBox="0 0 560 150">
+                <g transform="translate(15,15)">
+                  <polygon points="20,25 110,25 145,105 20,105" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="8" y="25" font-weight="bold">A</text><text x="112" y="22" font-weight="bold">B</text>
+                  <text x="148" y="112" font-weight="bold">C</text><text x="8" y="112" font-weight="bold">D</text>
+                </g>
+                <g transform="translate(200,15)">
+                  <polygon points="45,25 145,25 115,105 15,105" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="32" y="22" font-weight="bold">G</text><text x="148" y="22" font-weight="bold">H</text>
+                  <text x="118" y="112" font-weight="bold">I</text><text x="2" y="112" font-weight="bold">E</text>
+                </g>
+                <g transform="translate(385,15)">
+                  <polygon points="15,40 145,15 115,75 85,115" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <text x="2" y="42" font-weight="bold">K</text><text x="148" y="18" font-weight="bold">L</text>
+                  <text x="120" y="80" font-weight="bold">M</text><text x="72" y="122" font-weight="bold">N</text>
+                </g>
+              </svg>
+            `,
+            layoutHtml: `
+              <div class="sub-item">a) Hình tứ giác có nhiều góc nhọn nhất là: {{0}}</div>
+              <div class="sub-item">b) Biết miệng chiếc hộp đựng dế út tiêu có cả góc vuông, góc tù và góc nhọn. Hình là miệng chiếc hộp ấy là: {{1}}</div>
+            `,
+            inputs: [
+              { width: '105px', rule: { type: 'set', answer: ['KLMN'] } },
+              { width: '105px', rule: { type: 'set', answer: ['ABCD'] } }
+            ],
+            explanation:
+              'a) Hình tứ giác <strong>KLMN</strong> có 3 góc nhọn (nhiều nhất).<br/>' +
+              'b) Hình tứ giác <strong>ABCD</strong> có 2 góc vuông (A, D), 1 góc tù (B) và 1 góc nhọn (C).'
+          },
+          {
+            id: 'b8_t2_c5',
+            page: 31,
+            kind: 'mcq',
+            title: 'Câu 5. Khoanh vào chữ đặt trước câu trả lời đúng.',
+            prompt:
+              'Ở một ngã tư, bốn anh em chia tay nhau, mỗi người đi theo một con đường dẫn đến các vương quốc Hoa Đỏ, Rồng, Suối Ếch và Bếp Sắt.<br/>' +
+              'Anh cả đi đến vương quốc Rồng.<br/>' +
+              'Em út đi theo con đường không tạo với con đường của anh cả một góc bẹt hay góc nhọn.<br/>' +
+              'Vậy em út đi đến vương quốc nào?',
+            svg: `
+              <svg width="300" height="175" viewBox="0 0 300 175">
+                <line x1="140" y1="80" x2="140" y2="15" stroke="#0284c7" stroke-width="3.5"/>
+                <line x1="140" y1="80" x2="45" y2="80" stroke="#334155" stroke-width="3.5"/>
+                <line x1="140" y1="80" x2="140" y2="155" stroke="#0f172a" stroke-width="3.5"/>
+                <line x1="140" y1="80" x2="215" y2="145" stroke="#7dd3fc" stroke-width="3.5"/>
+                <circle cx="140" cy="80" r="4.5" fill="#0f172a"/>
+                <text x="148" y="25" font-size="13" font-weight="bold">Bếp Sắt</text>
+                <text x="10" y="72" font-size="13" font-weight="bold">Suối Ếch</text>
+                <text x="95" y="155" font-size="13" font-weight="bold">Rồng</text>
+                <text x="220" y="145" font-size="13" font-weight="bold">Hoa Đỏ</text>
+              </svg>
+            `,
+            options: [
+              { value: 'A', label: 'A. Suối Ếch' },
+              { value: 'B', label: 'B. Bếp Sắt' },
+              { value: 'C', label: 'C. Hoa Đỏ' }
+            ],
+            inputs: [{ rule: { type: 'text', answer: 'A' } }],
+            explanation:
+              '• Đường đi Rồng và Bếp Sắt tạo thành góc bẹt.<br/>' +
+              '• Đường đi Rồng và Hoa Đỏ tạo thành góc nhọn.<br/>' +
+              '• Đường đi Rồng và <strong>Suối Ếch</strong> tạo thành góc vuông (không phải góc bẹt hay góc nhọn). Chọn <strong>A</strong>.'
+          }
+        ]
+      },
+      {
+        title: 'Tiết 3',
+        page: '31 - 32',
+        questions: [
+          {
+            id: 'b8_t3_c1',
+            page: 31,
+            kind: 'fill',
+            title: 'Câu 1. Hãy tìm 1 góc tù, 1 góc nhọn và 1 góc bẹt trong hình bên rồi viết tiếp vào chỗ chấm cho thích hợp.',
+            svg: `
+              <svg width="320" height="175" viewBox="0 0 320 175">
+                <rect x="45" y="30" width="210" height="120" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                <line x1="150" y1="30" x2="45" y2="150" stroke="#0f172a" stroke-width="2"/>
+                <line x1="150" y1="30" x2="255" y2="150" stroke="#0f172a" stroke-width="2"/>
+                <text x="30" y="30" font-weight="bold">D</text>
+                <text x="145" y="22" font-weight="bold">C</text>
+                <text x="260" y="30" font-weight="bold">E</text>
+                <text x="30" y="155" font-weight="bold">A</text>
+                <text x="260" y="155" font-weight="bold">B</text>
+              </svg>
+            `,
+            layoutHtml: `
+              <div class="sub-item">• Góc đỉnh {{0}}; cạnh {{1}} là góc tù.</div>
+              <div class="sub-item">• Góc đỉnh {{2}}; cạnh {{3}} là góc nhọn.</div>
+              <div class="sub-item">• Góc đỉnh {{4}}; cạnh {{5}} là góc bẹt.</div>
+            `,
+            inputs: [
+              { digitBox: true, rule: { type: 'text', answer: ['A', 'B'] } },
+              { width: '110px', placeholder: 'VD: AC, AE', rule: { type: 'any_valid_angle_desc', validPatterns: ['ac,ae', 'ae,ac', 'bc,bd', 'bd,bc'] } },
+              { digitBox: true, rule: { type: 'text', answer: ['A', 'B', 'C'] } },
+              { width: '110px', placeholder: 'VD: CA, CB', rule: { type: 'any_valid_angle_desc', validPatterns: ['ca,cb', 'cb,ca', 'ca,cd', 'cd,ca', 'cb,ce', 'ce,cb', 'ad,ac', 'ac,ad', 'ab,ac', 'ac,ab', 'ba,bc', 'bc,ba', 'bc,be', 'be,bc'] } },
+              { digitBox: true, rule: { type: 'text', answer: 'C' } },
+              { width: '110px', placeholder: 'VD: CD, CE', rule: { type: 'any_valid_angle_desc', validPatterns: ['cd,ce', 'ce,cd'] } }
+            ],
+            explanation:
+              'Ví dụ một cách chọn đúng:<br/>' +
+              '• Góc đỉnh <strong>A</strong>; cạnh <strong>AC, AE</strong> (hoặc đỉnh B; cạnh BC, BD) là góc tù.<br/>' +
+              '• Góc đỉnh <strong>C</strong>; cạnh <strong>CA, CB</strong> (hoặc CA, CD; CB, CE...) là góc nhọn.<br/>' +
+              '• Góc đỉnh <strong>C</strong>; cạnh <strong>CD, CE</strong> là góc bẹt.'
+          },
+          {
+            id: 'b8_t3_c2',
+            page: 31,
+            kind: 'fill',
+            title: 'Câu 2. Viết số thích hợp vào chỗ chấm.',
+            svg: `
+              <svg width="340" height="165" viewBox="0 0 340 165">
+                <line x1="20" y1="145" x2="320" y2="145" stroke="#0f172a" stroke-width="2"/>
+                <rect x="65" y="110" width="35" height="35" fill="none" stroke="#0f172a" stroke-width="2"/>
+                <rect x="215" y="90" width="55" height="55" fill="none" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="100,110 185,145 250,45 165,10" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                <text x="48" y="95" font-weight="bold">D</text>
+                <text x="95" y="102" font-weight="bold">O</text>
+                <text x="95" y="160" font-weight="bold">B</text>
+                <text x="180" y="160" font-weight="bold">M</text>
+                <text x="200" y="88" font-weight="bold">A</text>
+                <text x="255" y="48" font-weight="bold">C</text>
+                <text x="275" y="88" font-weight="bold">E</text>
+              </svg>
+            `,
+            layoutHtml: `
+              <div class="sub-item">Hình trên có {{0}} góc nhọn, {{1}} góc vuông, {{2}} góc tù.</div>
+            `,
+            inputs: [
+              { width: '75px', rule: { type: 'number', answer: '4' } },
+              { width: '75px', rule: { type: 'number', answer: '12' } },
+              { width: '75px', rule: { type: 'number', answer: '4' } }
+            ],
+            explanation:
+              'Đếm tất cả các góc trong hình gồm 3 hình vuông ghép lại:<br/>' +
+              '• Có <strong>4</strong> góc nhọn (ở quanh đỉnh O và đỉnh M).<br/>' +
+              '• Có <strong>12</strong> góc vuông (4 góc của mỗi hình vuông × 3 hình vuông = 12 góc vuông).<br/>' +
+              '• Có <strong>4</strong> góc tù (tạo bởi cạnh nghiêng của hình vuông lớn với cạnh của hai hình vuông nhỏ tại O, A, M).'
+          },
+          {
+            id: 'b8_t3_c3',
+            page: 32,
+            kind: 'fill',
+            title: 'Câu 3. Chọn đoạn thẳng OP và OQ phù hợp để vẽ thêm.',
+            prompt:
+              'a) Vẽ thêm đoạn thẳng OP để đoạn thẳng OP tạo với đoạn thẳng OA một góc tù, đồng thời tạo với đoạn thẳng OB một góc nhọn.<br/>' +
+              'b) Vẽ thêm đoạn thẳng OQ để đoạn thẳng OQ tạo với mỗi đoạn thẳng OA và OB một góc nhọn.',
+            svg: `
+              <svg width="360" height="175" viewBox="0 0 360 175">
+                <line x1="40" y1="145" x2="280" y2="145" stroke="#0f172a" stroke-width="2.5"/>
+                <line x1="280" y1="145" x2="120" y2="25" stroke="#0f172a" stroke-width="2.5"/>
+                <circle cx="40" cy="145" r="3.5" fill="#0f172a"/><text x="25" y="140" font-weight="bold">A</text>
+                <circle cx="120" cy="25" r="3.5" fill="#0f172a"/><text x="126" y="25" font-weight="bold">B</text>
+                <circle cx="280" cy="145" r="3.5" fill="#0f172a"/><text x="286" y="150" font-weight="bold">O</text>
+                <line x1="280" y1="145" x2="295" y2="25" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5,3"/>
+                <text x="300" y="25" font-weight="bold" fill="#16a34a">P (Vị trí 1)</text>
+                <line x1="280" y1="145" x2="65" y2="75" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="5,3"/>
+                <text x="25" y="72" font-weight="bold" fill="#1d4ed8">Q (Vị trí 2)</text>
+              </svg>
+            `,
+            layoutHtml: `
+              <div class="sub-item">a) Đoạn thẳng OP nằm ở vị trí nào? {{0}}</div>
+              <div class="sub-item">b) Đoạn thẳng OQ nằm ở vị trí nào? {{1}}</div>
+            `,
+            inputs: [
+              { control: 'select', choices: ['', 'Vị trí 1 (ngoài góc AOB, bên phải đường vuông góc với OA)', 'Vị trí 2 (nằm trong góc nhọn AOB)'], rule: { type: 'text', answer: 'Vị trí 1 (ngoài góc AOB, bên phải đường vuông góc với OA)' } },
+              { control: 'select', choices: ['', 'Vị trí 1 (ngoài góc AOB, bên phải đường vuông góc với OA)', 'Vị trí 2 (nằm trong góc nhọn AOB)'], rule: { type: 'text', answer: 'Vị trí 2 (nằm trong góc nhọn AOB)' } }
+            ],
+            explanation:
+              'a) Đoạn <strong>OP ở Vị trí 1</strong> tạo với OA một góc tù (&gt; 90°) và tạo với OB một góc nhọn (&lt; 90°).<br/>' +
+              'b) Đoạn <strong>OQ ở Vị trí 2</strong> (nằm trong góc nhọn AOB) chia góc AOB thành 2 góc nhọn nên tạo với cả OA và OB hai góc nhọn.'
+          },
+          {
+            id: 'b8_t3_c4',
+            page: 32,
+            kind: 'fill',
+            title: 'Câu 4. Viết số thích hợp vào chỗ chấm.',
+            prompt: 'Quan sát các bước hướng dẫn gấp một tờ giấy hình vuông (Bước 1 → Bước 2 → Bước 3 → Bước 4 → Bước 5).',
+            svg: `
+              <svg width="220" height="135" viewBox="0 0 220 135">
+                <polygon points="110,15 195,68 110,120 25,68" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                <line x1="25" y1="68" x2="195" y2="68" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>
+                <line x1="110" y1="15" x2="110" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+              </svg>
+            `,
+            layoutHtml: `
+              <div class="sub-item">Sau bước thứ năm, hình thu được có {{0}} góc vuông và {{1}} góc tù ở các đỉnh.</div>
+            `,
+            inputs: [
+              { width: '75px', rule: { type: 'number', answer: '2' } },
+              { width: '75px', rule: { type: 'number', answer: '2' } }
+            ],
+            explanation:
+              'Sau bước thứ năm, hình thu được là một tứ giác có <strong>2</strong> góc vuông (đỉnh trên và đỉnh dưới) và <strong>2</strong> góc tù (đỉnh bên trái và đỉnh bên phải).'
+          },
+          {
+            id: 'b8_t3_c5',
+            page: 32,
+            kind: 'mcq',
+            title: 'Câu 5. Khoanh vào chữ đặt trước câu trả lời đúng.',
+            prompt:
+              'Hai bạn đứng dựa lưng vào nhau rồi mỗi bạn đi thẳng về phía trước. Đường đi của mỗi bạn tạo ra một đoạn thẳng. Góc tạo bởi hai đoạn thẳng đó là góc gì?',
+            options: [
+              { value: 'A', label: 'A. Góc nhọn' },
+              { value: 'B', label: 'B. Góc vuông' },
+              { value: 'C', label: 'C. Góc tù' },
+              { value: 'D', label: 'D. Góc bẹt' }
+            ],
+            inputs: [{ rule: { type: 'text', answer: 'D' } }],
+            explanation:
+              'Hai bạn đi thẳng về hai phía ngược nhau trên cùng một đường thẳng nên tạo thành <strong>Góc bẹt</strong> (Đáp án <strong>D</strong>).'
+          }
+        ]
+      }
+    ]
+  }
+];
