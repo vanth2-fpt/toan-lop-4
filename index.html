@@ -3,25 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TOÁN HỌC – KỲ 1</title>
+<title>TOÁN HỌC 4 – KẾT NỐI TRI THỨC</title>
 <style>
   :root {
-    --bg: #f4f7fb;
-    --card: #ffffff;
-    --ink: #162238;
-    --muted: #5c6b82;
-    --primary: #1d4ed8;
-    --primary-2: #0f766e;
-    --border: #dbe3ef;
-    --ok-bg: #ecfdf5;
-    --ok-bd: #10b981;
-    --bad-bg: #fef2f2;
-    --bad-bd: #ef4444;
-    --bad-tx: #991b1b;
-    --done-bg: #dcfce7;
-    --done-tx: #166534;
-    --undone-bg: #fef3c7;
-    --undone-tx: #92400e;
+    --bg: #f4f7fb; --card: #ffffff; --ink: #162238; --muted: #5c6b82;
+    --primary: #1d4ed8; --primary-2: #0f766e; --border: #dbe3ef;
+    --ok-bg: #ecfdf5; --ok-bd: #10b981; --bad-bg: #fef2f2; --bad-bd: #ef4444; --bad-tx: #991b1b;
+    --done-bg: #dcfce7; --done-tx: #166534; --undone-bg: #fef3c7; --undone-tx: #92400e;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
@@ -40,16 +28,16 @@
   .badge-count { background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .badge-count.warn { background: #dc2626; }
   .panel { margin-top: 18px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-  .week-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
-  .week-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #fff; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-  .week-card:hover { border-color: var(--primary); }
-  .week-title { font-weight: 800; font-size: 16px; }
-  .week-topic { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .lesson-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+  .lesson-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #fff; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .lesson-card:hover { border-color: var(--primary); }
+  .lesson-title { font-weight: 800; font-size: 16px; }
+  .lesson-topic { font-size: 13px; color: var(--muted); margin-top: 2px; }
   .status-bar { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; width: fit-content; }
   .status-done { background: var(--done-bg); color: var(--done-tx); border: 1px solid #86efac; }
   .status-undone { background: var(--undone-bg); color: var(--undone-tx); border: 1px solid #fcd34d; }
   .score-pill { font-size: 12px; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 4px 9px; border-radius: 8px; }
-  .lesson-banner { margin-top: 18px; padding: 10px 14px; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 800; font-size: 15px; }
+  .sec-banner { margin-top: 18px; padding: 10px 14px; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 800; font-size: 15px; }
   .q-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 12px; background: #fff; }
   .q-card.q-correct { border-color: var(--ok-bd); background: var(--ok-bg); }
   .q-card.q-wrong { border-color: var(--bad-bd); background: var(--bad-bg); }
@@ -61,16 +49,11 @@
   .q-prompt { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
   .sub-list { display: grid; gap: 10px; }
   .sub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
-  .sub-label { font-weight: 700; min-width: 28px; color: #1e3a8a; }
   .choice-group { display: grid; gap: 8px; }
   .choice-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; cursor: pointer; font-size: 14px; }
-  .answer-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
-  .ans-label { font-weight: 700; font-size: 14px; }
-  input.ans-input, input.seq-input, select.sign-select { border: 1.5px solid #94a3b8; border-radius: 9px; padding: 7px 10px; font-size: 15px; font-weight: 700; background: #fff; }
-  input.ans-input { width: 160px; }
-  input.seq-input { width: 110px; text-align: center; }
+  input.seq-input, select.sign-select { border: 1.5px solid #94a3b8; border-radius: 9px; padding: 7px 10px; font-size: 15px; font-weight: 700; background: #fff; }
+  input.seq-input { width: 115px; text-align: center; }
   select.sign-select { width: 72px; text-align: center; }
-  .unit-tag { font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 6px 10px; border-radius: 8px; font-size: 14px; }
   .book-table-wrap { overflow-x: auto; margin-top: 8px; }
   table.book-table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
   table.book-table th, table.book-table td { border: 1px solid #94a3b8; padding: 8px 10px; text-align: center; }
@@ -96,8 +79,8 @@
 <div class="wrap">
   <header class="hero">
     <div>
-      <h1 class="hero-title" id="appTitle">TOÁN HỌC – KỲ 1</h1>
-      <p class="hero-sub">Vở bài tập Toán 4 (Kết nối tri thức với cuộc sống) · Theo từng bài trong sách</p>
+      <h1 class="hero-title" id="appTitle">TOÁN HỌC 4 – KỲ 1</h1>
+      <p class="hero-sub">Vở bài tập Toán 4 (Kết nối tri thức với cuộc sống) · Theo từng Bài trong sách</p>
     </div>
     <div class="term-switch">
       <button class="term-btn active" id="btnKy1" onclick="switchTerm('ky1')">KỲ 1 (Tập 1)</button>
@@ -108,17 +91,17 @@
   <nav class="main-nav">
     <button class="nav-big active" id="navReview" onclick="setView('review')">
       <div class="big-label">
-        <span>ÔN TẬP TUẦN</span>
-        <span class="badge-count" id="weekCountBadge">2 tuần</span>
+        <span>ÔN TẬP BÀI</span>
+        <span class="badge-count" id="lessonCountBadge">0 bài</span>
       </div>
-      <div class="big-desc">Học từng tuần · Trình bày từng bài đúng như trong sách</div>
+      <div class="big-desc">Học theo từng Bài trong sách · Có nút Chấm bài ở cuối</div>
     </button>
     <button class="nav-big" id="navRelearn" onclick="setView('relearn')">
       <div class="big-label">
         <span>HỌC LẠI</span>
-        <span class="badge-count warn" id="relearnCountBadge">0 câu</span>
+        <span class="badge-count warn" id="relearnCountBadge">0 mục</span>
       </div>
-      <div class="big-desc">Tự lưu bài làm chưa đúng · Làm đúng mới hiện nút tích bỏ</div>
+      <div class="big-desc">Tự lưu mục làm chưa đúng · Làm đúng mới hiện nút tích bỏ</div>
     </button>
   </nav>
 
@@ -126,257 +109,17 @@
 </div>
 
 <script>
-const STORAGE_KEY = "toan_lop4_kntt_v2";
+const STORAGE_KEY = "toan_lop4_kntt_bai_v1";
+const LESSONS = { ky1: [], ky2: [] };
 
-const CURRICULUM = {
-  ky1: {
-    title: "TOÁN HỌC – KỲ 1",
-    weeks: [
-      {
-        id: "ky1-tuan-01",
-        weekLabel: "Tuần 1",
-        topic: "Bài 1: Ôn tập các số đến 100 000 (Tiết 1 & Tiết 2 – Trang 5, 6)",
-        questions: [
-          {
-            id: "t1-b1",
-            lesson: "Tiết 1",
-            number: "Bài 1",
-            type: "table_grid",
-            prompt: "Hoàn thành bảng sau (theo mẫu).",
-            headers: ["Viết số", "Hàng chục nghìn", "Hàng nghìn", "Hàng trăm", "Hàng chục", "Hàng đơn vị", "Đọc số"],
-            rows: [
-              {
-                cells: [
-                  { fixed: "41 706" },
-                  { fixed: "4" },
-                  { fixed: "1" },
-                  { fixed: "7" },
-                  { fixed: "0" },
-                  { fixed: "6" },
-                  { fixed: "bốn mươi mốt nghìn bảy trăm linh sáu", left: true }
-                ]
-              },
-              {
-                cells: [
-                  { key: "r1c0", answer: "53014", matchType: "number" },
-                  { fixed: "5" },
-                  { fixed: "3" },
-                  { key: "r1c3", answer: "0", matchType: "number" },
-                  { fixed: "1" },
-                  { fixed: "4" },
-                  { fixed: "năm mươi ba nghìn không trăm mười bốn", left: true }
-                ]
-              },
-              {
-                cells: [
-                  { key: "r2c0", answer: "96375", matchType: "number" },
-                  { key: "r2c1", answer: "9", matchType: "number" },
-                  { key: "r2c2", answer: "6" },
-                  { fixed: "3" },
-                  { key: "r2c4", answer: "7", matchType: "number" },
-                  { fixed: "5" },
-                  { fixed: "chín mươi sáu nghìn ba trăm bảy mươi lăm", left: true }
-                ]
-              },
-              {
-                cells: [
-                  { key: "r3c0", answer: "9309", matchType: "number" },
-                  { key: "r3c1", answer: "0", matchType: "number" },
-                  { fixed: "9" },
-                  { key: "r3c3", answer: "3", matchType: "number" },
-                  { key: "r3c4", answer: "0", matchType: "number" },
-                  { key: "r3c5", answer: "9", matchType: "number" },
-                  { fixed: "chín nghìn ba trăm linh chín", left: true }
-                ]
-              }
-            ],
-            steps: [
-              "Dòng 2: 5 chục nghìn, 3 nghìn, 0 trăm, 1 chục, 4 đơn vị -> 53 014.",
-              "Dòng 3: 9 chục nghìn, 6 nghìn, 3 trăm, 7 chục, 5 đơn vị -> 96 375.",
-              "Dòng 4: 0 chục nghìn, 9 nghìn, 3 trăm, 0 chục, 9 đơn vị -> 9 309."
-            ],
-            answerText: "Dòng 2: 53 014, 0 · Dòng 3: 96 375, 9, 6, 7 · Dòng 4: 9 309, 0, 3, 0, 9"
-          },
-          {
-            id: "t1-b2",
-            lesson: "Tiết 1",
-            number: "Bài 2",
-            type: "multi_number",
-            prompt: "Viết số tương ứng với mỗi cách phân tích sau (theo mẫu trong bài Nối):",
-            items: [
-              { id: "m1", label: "2 chục nghìn, 5 nghìn, 3 trăm, 7 chục và 1 đơn vị:", answer: 25371 },
-              { id: "m2", label: "6 chục nghìn, 3 nghìn, 1 trăm, 3 chục:", answer: 63130 },
-              { id: "m3", label: "8 chục nghìn, 8 nghìn, 4 trăm và 8 chục:", answer: 88480 },
-              { id: "m4", label: "9 chục nghìn, 5 nghìn và 6 đơn vị:", answer: 95006 }
-            ],
-            steps: [
-              "2 chục nghìn, 5 nghìn, 3 trăm, 7 chục và 1 đơn vị = 25 371.",
-              "6 chục nghìn, 3 nghìn, 1 trăm, 3 chục = 63 130.",
-              "8 chục nghìn, 8 nghìn, 4 trăm và 8 chục = 88 480.",
-              "9 chục nghìn, 5 nghìn và 6 đơn vị = 95 006."
-            ],
-            answerText: "25 371 ; 63 130 ; 88 480 ; 95 006"
-          },
-          {
-            id: "t1-b3",
-            lesson: "Tiết 1",
-            number: "Bài 3",
-            type: "multi_number",
-            prompt: "Viết số thích hợp vào chỗ chấm.",
-            items: [
-              { id: "a", label: "a) 8 741 = 8 000 + 700 + 40 +", answer: 1 },
-              { id: "b", label: "b) 54 283 = 50 000 + 4 000 +", suffix: "+ 80 + 3", answer: 200 },
-              { id: "c", label: "c) 69 240 = 60 000 + 9 000 + 200 +", answer: 40 },
-              { id: "d", label: "d) 95 602 = 90 000 + 5 000 +", suffix: "+ 2", answer: 600 }
-            ],
-            steps: [
-              "a) Hàng đơn vị của 8 741 là 1 -> điền 1.",
-              "b) Hàng trăm của 54 283 là 2 -> điền 200.",
-              "c) Hàng chục của 69 240 là 4 -> điền 40.",
-              "d) Hàng trăm của 95 602 là 6 -> điền 600."
-            ],
-            answerText: "a) 1 ; b) 200 ; c) 40 ; d) 600"
-          },
-          {
-            id: "t1-b4",
-            lesson: "Tiết 1",
-            number: "Bài 4",
-            type: "multi_number",
-            prompt: "Số?",
-            items: [
-              { id: "a1", label: "a) Dãy số 23 156 ; 23 157 ; [ô 1] ; 23 159 -> ô 1:", answer: 23158 },
-              { id: "a2", label: "a) ... ; 23 159 ; [ô 2] ; 23 161 -> ô 2:", answer: 23160 },
-              { id: "a3", label: "a) ... ; 23 161 ; [ô 3] ; 23 163 -> ô 3:", answer: 23162 },
-              { id: "b1", label: "b) Dãy số 80 100 ; [ô 1] ; 80 300 ; 80 400 ; 80 500 -> ô 1:", answer: 80200 }
-            ],
-            steps: [
-              "a) Các số tự nhiên liên tiếp hơn kém nhau 1 đơn vị: 23 158 ; 23 160 ; 23 162.",
-              "b) Các số tròn trăm liên tiếp hơn kém nhau 100 đơn vị: 80 200."
-            ],
-            answerText: "a) 23 158 ; 23 160 ; 23 162 · b) 80 200"
-          },
-          {
-            id: "t1-b5",
-            lesson: "Tiết 1",
-            number: "Bài 5",
-            type: "table_grid",
-            prompt: "Số?",
-            headers: ["Số liền trước", "Số đã cho", "Số liền sau"],
-            rows: [
-              {
-                cells: [
-                  { fixed: "40 317" },
-                  { fixed: "40 318" },
-                  { key: "s0", answer: "40319", matchType: "number" }
-                ]
-              },
-              {
-                cells: [
-                  { key: "s1_pre", answer: "21419", matchType: "number" },
-                  { fixed: "21 420" },
-                  { fixed: "21 421" }
-                ]
-              },
-              {
-                cells: [
-                  { key: "s2_pre", answer: "59000", matchType: "number" },
-                  { fixed: "59 001" },
-                  { key: "s2_next", answer: "59002", matchType: "number" }
-                ]
-              },
-              {
-                cells: [
-                  { key: "s3_pre", answer: "87499", matchType: "number" },
-                  { fixed: "87 500" },
-                  { key: "s3_next", answer: "87501", matchType: "number" }
-                ]
-              }
-            ],
-            steps: [
-              "Số liền trước = số đã cho - 1.",
-              "Số liền sau = số đã cho + 1."
-            ],
-            answerText: "40 319 · 21 419 · 59 000 và 59 002 · 87 499 và 87 501"
-          },
-          {
-            id: "t2-b1",
-            lesson: "Tiết 2",
-            number: "Bài 1",
-            type: "sign_list",
-            prompt: "Điền dấu >, < hoặc = thích hợp.",
-            items: [
-              { id: "a1", label: "a) 10 000", right: "9 999", answer: ">" },
-              { id: "a2", label: "a) 83 689", right: "83 700", answer: "<" },
-              { id: "a3", label: "a) 42 000", right: "41 999", answer: ">" },
-              { id: "b1", label: "b) 7 452", right: "7 000 + 500 + 40 + 2", answer: "=" },
-              { id: "b2", label: "b) 68 704", right: "60 000 + 8 000 + 700 + 4", answer: "=" },
-              { id: "b3", label: "b) 90 990", right: "90 000 + 900 + 90", answer: "=" }
-            ],
-            steps: [
-              "a) 10 000 > 9 999; 83 689 < 83 700 (vì hàng trăm 6 < 7); 42 000 > 41 999.",
-              "b) Các vế phải đều bằng tổng các thành phần theo hàng nên bằng vế trái (=)."
-            ],
-            answerText: "a) >, <, > · b) =, =, ="
-          },
-          {
-            id: "t2-b2a",
-            lesson: "Tiết 2",
-            number: "Bài 2a",
-            type: "choice",
-            prompt: "Khoanh vào chữ đặt trước câu trả lời đúng. a) Trong các số 41 678, 40 768, 39 999, 50 000. Số bé nhất là:",
-            choices: [
-              { key: "A", label: "41 678" },
-              { key: "B", label: "40 768" },
-              { key: "C", label: "39 999" },
-              { key: "D", label: "50 000" }
-            ],
-            answerChoice: "C",
-            steps: ["Chữ số hàng chục nghìn của 39 999 là 3, bé nhất trong các số đã cho."],
-            answerText: "C (39 999)"
-          },
-          {
-            id: "t2-b2b",
-            lesson: "Tiết 2",
-            number: "Bài 2b",
-            type: "choice",
-            prompt: "Khoanh vào chữ đặt trước câu trả lời đúng. b) Số nào dưới đây có chữ số hàng nghìn là 5?",
-            choices: [
-              { key: "A", label: "62 597" },
-              { key: "B", label: "85 468" },
-              { key: "C", label: "51 490" },
-              { key: "D", label: "70 259" }
-            ],
-            answerChoice: "B",
-            steps: ["Số 85 468 có chữ số 5 ở hàng nghìn."],
-            answerText: "B (85 468)"
-          }
-        ]
-      }
-    ]
-  },
-  ky2: {
-    title: "TOÁN HỌC – KỲ 2",
-    weeks: [
-      {
-        id: "ky2-tuan-01",
-        weekLabel: "Tuần 1 (Kỳ 2)",
-        topic: "Ôn tập học kì 2 (mẫu)",
-        questions: [
-          {
-            id: "k2-q1",
-            lesson: "Tiết 1",
-            number: "Bài 1",
-            type: "multi_number",
-            prompt: "Điền số thích hợp.",
-            items: [{ id: "1", label: "1/2 của 20 là:", answer: 10 }],
-            steps: ["20 : 2 = 10."],
-            answerText: "10"
-          }
-        ]
-      }
-    ]
-  }
-};
+function addLessonBatch(term, items) {
+  if (!LESSONS[term]) LESSONS[term] = [];
+  items.forEach(item => {
+    const idx = LESSONS[term].findIndex(x => x.id === item.id);
+    if (idx >= 0) LESSONS[term][idx] = item;
+    else LESSONS[term].push(item);
+  });
+}
 
 function loadState() {
   try {
@@ -384,12 +127,11 @@ function loadState() {
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return {
-    term: "ky1", view: "review", selectedWeekId: "ky1-tuan-01",
-    completedWeeks: {}, weekScores: {}, draftAnswers: {},
+    term: "ky1", view: "review", selectedLessonId: null,
+    completedLessons: {}, lessonScores: {}, draftAnswers: {},
     relearn: [], relearnDrafts: {}, relearnCheckedCorrect: {}, relearnMarkedRemove: {}
   };
 }
-
 let state = loadState();
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -435,27 +177,21 @@ function evaluateQuestion(q, u) {
 
 function escapeAttr(v) { return String(v ?? "").replace(/"/g, "&quot;"); }
 function getDraft(key) { return state.draftAnswers[key] || {}; }
-
 function setMapField(key, subId, value) {
   if (!state.draftAnswers[key]) state.draftAnswers[key] = {};
   if (!state.draftAnswers[key].map) state.draftAnswers[key].map = {};
   state.draftAnswers[key].map[subId] = value;
   saveState();
 }
-
 function setChoiceField(key, value) {
   if (!state.draftAnswers[key]) state.draftAnswers[key] = {};
   state.draftAnswers[key].choice = value;
   saveState();
 }
 
-function renderQuestionInput(q, key, cur, mode = "week") {
-  const callMap = (subId, valExpr) => mode === "relearn"
-    ? `onRelearnMap('${key}','${subId}',${valExpr})`
-    : `setMapField('${key}','${subId}',${valExpr})`;
-  const callChoice = (valExpr) => mode === "relearn"
-    ? `onRelearnChoice('${key}',${valExpr})`
-    : `setChoiceField('${key}',${valExpr})`;
+function renderQuestionInput(q, key, cur, mode = "lesson") {
+  const callMap = (subId, valExpr) => mode === "relearn" ? `onRelearnMap('${key}','${subId}',${valExpr})` : `setMapField('${key}','${subId}',${valExpr})`;
+  const callChoice = (valExpr) => mode === "relearn" ? `onRelearnChoice('${key}',${valExpr})` : `setChoiceField('${key}',${valExpr})`;
   const map = cur.map || {};
 
   if (q.type === "choice") {
@@ -465,7 +201,6 @@ function renderQuestionInput(q, key, cur, mode = "week") {
         <span><strong>${c.key}.</strong> ${c.label}</span>
       </label>`).join("")}</div>`;
   }
-
   if (q.type === "multi_number") {
     return `<div class="sub-list">${q.items.map(it => `
       <div class="sub-row">
@@ -474,7 +209,6 @@ function renderQuestionInput(q, key, cur, mode = "week") {
         ${it.suffix ? `<span>${it.suffix}</span>` : ""}
       </div>`).join("")}</div>`;
   }
-
   if (q.type === "sign_list") {
     return `<div class="sub-list">${q.items.map(it => `
       <div class="sub-row">
@@ -488,52 +222,48 @@ function renderQuestionInput(q, key, cur, mode = "week") {
         <span>${it.right}</span>
       </div>`).join("")}</div>`;
   }
-
   if (q.type === "table_grid") {
     const ths = q.headers.map(h => `<th>${h}</th>`).join("");
     const trs = q.rows.map(r => `<tr>${r.cells.map(c => {
-      if (c.fixed !== undefined) {
-        return `<td class="${c.left ? "left-col" : ""}"><span class="cell-fixed">${c.fixed}</span></td>`;
-      }
+      if (c.fixed !== undefined) return `<td class="${c.left ? "left-col" : ""}"><span class="cell-fixed">${c.fixed}</span></td>`;
       return `<td class="${c.left ? "left-col" : ""}"><input type="text" class="tbl-input ${c.left ? "wide" : ""}" value="${escapeAttr(map[c.key] ?? "")}" oninput="${callMap(c.key, 'this.value')}" /></td>`;
     }).join("")}</tr>`).join("");
     return `<div class="book-table-wrap"><table class="book-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
   }
-
   return "";
 }
 
-function getCurrentTermData() { return CURRICULUM[state.term] || CURRICULUM.ky1; }
-function findWeek(weekId) {
-  for (const t of Object.keys(CURRICULUM)) {
-    const w = CURRICULUM[t].weeks.find(x => x.id === weekId);
-    if (w) return w;
+function getCurrentLessons() { return LESSONS[state.term] || []; }
+function findLesson(lessonId) {
+  for (const t of Object.keys(LESSONS)) {
+    const found = (LESSONS[t] || []).find(x => x.id === lessonId);
+    if (found) return found;
   }
-  return getCurrentTermData().weeks[0];
+  return getCurrentLessons()[0];
 }
-function switchTerm(t) { state.term = t; state.selectedWeekId = CURRICULUM[t].weeks[0].id; state.view = "review"; saveState(); render(); }
+function switchTerm(t) { state.term = t; state.selectedLessonId = null; state.view = "review"; saveState(); render(); }
 function setView(v) { state.view = v; saveState(); render(); }
-function openWeek(id) { state.selectedWeekId = id; state.view = "week_detail"; saveState(); render(); }
+function openLesson(id) { state.selectedLessonId = id; state.view = "lesson_detail"; saveState(); render(); }
 
-function addToRelearn(week, q) {
-  const rid = `${week.id}__${q.id}`;
+function addToRelearn(lesson, q) {
+  const rid = `${lesson.id}__${q.id}`;
   if (!state.relearn.some(x => x.relearnId === rid)) {
-    state.relearn.push({ relearnId: rid, weekLabel: week.weekLabel, question: q });
+    state.relearn.push({ relearnId: rid, lessonTitle: lesson.title, question: q });
   }
 }
 
-function gradeCurrentWeek(weekId) {
-  const week = findWeek(weekId);
+function gradeCurrentLesson(lessonId) {
+  const lesson = findLesson(lessonId);
   let correct = 0;
   const results = {};
-  week.questions.forEach(q => {
-    const ok = evaluateQuestion(q, getDraft(`${week.id}__${q.id}`));
+  lesson.questions.forEach(q => {
+    const ok = evaluateQuestion(q, getDraft(`${lesson.id}__${q.id}`));
     results[q.id] = ok;
     if (ok) correct++;
-    else addToRelearn(week, q);
+    else addToRelearn(lesson, q);
   });
-  state.completedWeeks[week.id] = true;
-  state.weekScores[week.id] = { correct, total: week.questions.length, results };
+  state.completedLessons[lesson.id] = true;
+  state.lessonScores[lesson.id] = { correct, total: lesson.questions.length, results };
   saveState();
   render();
 }
@@ -544,13 +274,11 @@ function onRelearnMap(rid, subId, val) {
   state.relearnDrafts[rid].map[subId] = val;
   saveState();
 }
-
 function onRelearnChoice(rid, val) {
   if (!state.relearnDrafts[rid]) state.relearnDrafts[rid] = {};
   state.relearnDrafts[rid].choice = val;
   saveState();
 }
-
 function checkRelearnItem(rid) {
   const item = state.relearn.find(x => x.relearnId === rid);
   if (!item) return;
@@ -560,107 +288,108 @@ function checkRelearnItem(rid) {
   saveState();
   render();
 }
-
 function toggleRemoveCheckbox(rid, checked) {
   if (!state.relearnCheckedCorrect[rid]) return;
   state.relearnMarkedRemove[rid] = checked;
   saveState();
 }
-
 function saveRelearnRemovals() {
   const ids = Object.keys(state.relearnMarkedRemove).filter(id => state.relearnCheckedCorrect[id] && state.relearnMarkedRemove[id]);
   if (!ids.length) return;
   state.relearn = state.relearn.filter(x => !ids.includes(x.relearnId));
-  ids.forEach(id => {
-    delete state.relearnDrafts[id];
-    delete state.relearnCheckedCorrect[id];
-    delete state.relearnMarkedRemove[id];
-  });
+  ids.forEach(id => { delete state.relearnDrafts[id]; delete state.relearnCheckedCorrect[id]; delete state.relearnMarkedRemove[id]; });
   saveState();
   render();
 }
 
 function render() {
-  const termObj = getCurrentTermData();
-  document.getElementById("appTitle").textContent = termObj.title;
+  const lessons = getCurrentLessons();
+  document.getElementById("appTitle").textContent = state.term === "ky1" ? "TOÁN HỌC 4 – KỲ 1" : "TOÁN HỌC 4 – KỲ 2";
   document.getElementById("btnKy1").classList.toggle("active", state.term === "ky1");
   document.getElementById("btnKy2").classList.toggle("active", state.term === "ky2");
   document.getElementById("navReview").classList.toggle("active", state.view !== "relearn");
   document.getElementById("navRelearn").classList.toggle("active", state.view === "relearn");
-  document.getElementById("weekCountBadge").textContent = `${termObj.weeks.length} tuần`;
-  document.getElementById("relearnCountBadge").textContent = `${state.relearn.length} bài`;
+  document.getElementById("lessonCountBadge").textContent = `${lessons.length} bài`;
+  document.getElementById("relearnCountBadge").textContent = `${state.relearn.length} mục`;
 
   const el = document.getElementById("appContent");
   if (state.view === "relearn") {
     if (!state.relearn.length) {
-      el.innerHTML = `<h2 style="margin:0 0 6px;">HỌC LẠI</h2><p class="muted">Chưa có bài làm sai nào. Làm bài ở Ôn tập tuần và bấm Chấm bài, bài sai sẽ tự lưu vào đây.</p>`;
+      el.innerHTML = `<h2 style="margin:0 0 6px;">HỌC LẠI</h2><p class="muted">Chưa có mục làm chưa đúng nào.</p>`;
       return;
     }
-    el.innerHTML = `<h2 style="margin:0 0 4px;">HỌC LẠI (${state.relearn.length} bài)</h2><div class="muted">Làm đúng mới hiện nút tích bỏ riêng bài đó, sau đó bấm Lưu.</div>` +
+    el.innerHTML = `<h2 style="margin:0 0 4px;">HỌC LẠI (${state.relearn.length} mục)</h2><div class="muted">Làm đúng mới hiện nút tích bỏ riêng mục đó, sau đó bấm Lưu.</div>` +
       state.relearn.map(item => {
         const rid = item.relearnId, q = item.question;
         const checked = state.relearnCheckedCorrect[rid];
         const okNow = checked === true, badNow = checked === false;
         return `<div class="q-card ${okNow ? "q-correct" : badNow ? "q-wrong" : ""}">
-          <div class="q-head"><span class="q-num">${item.weekLabel} · ${q.lesson ? q.lesson + " · " : ""}${q.number}</span>${checked !== undefined ? `<span class="verdict-tag ${okNow ? "verdict-ok" : "verdict-bad"}">${okNow ? "ĐÚNG" : "CHƯA ĐÚNG"}</span>` : ""}</div>
+          <div class="q-head"><span class="q-num">${item.lessonTitle} · ${q.section ? q.section + " · " : ""}${q.number}</span>${checked !== undefined ? `<span class="verdict-tag ${okNow ? "verdict-ok" : "verdict-bad"}">${okNow ? "ĐÚNG" : "CHƯA ĐÚNG"}</span>` : ""}</div>
           <div class="q-prompt">${q.prompt}</div>
           ${renderQuestionInput(q, rid, state.relearnDrafts[rid] || {}, "relearn")}
-          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="checkRelearnItem('${rid}')">Kiểm tra bài này</button></div>
-          ${badNow ? `<div class="solution-box"><strong>Cách làm từng bước:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
-          ${okNow ? `<div class="relearn-remove-box"><label style="display:flex;align-items:center;gap:8px;font-weight:700;color:#065f46;cursor:pointer;"><input type="checkbox" ${state.relearnMarkedRemove[rid] ? "checked" : ""} onchange="toggleRemoveCheckbox('${rid}', this.checked)"/><span>Tích bỏ học lại bài này</span></label><button class="btn btn-success" onclick="saveRelearnRemovals()">Lưu</button></div>` : ""}
+          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="checkRelearnItem('${rid}')">Kiểm tra mục này</button></div>
+          ${badNow ? `<div class="solution-box"><strong>Cách làm:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
+          ${okNow ? `<div class="relearn-remove-box"><label style="display:flex;align-items:center;gap:8px;font-weight:700;color:#065f46;cursor:pointer;"><input type="checkbox" ${state.relearnMarkedRemove[rid] ? "checked" : ""} onchange="toggleRemoveCheckbox('${rid}', this.checked)"/><span>Tích bỏ học lại mục này</span></label><button class="btn btn-success" onclick="saveRelearnRemovals()">Lưu</button></div>` : ""}
         </div>`;
       }).join("");
     return;
   }
 
-  if (state.view === "week_detail") {
-    const week = findWeek(state.selectedWeekId);
-    const sc = state.weekScores[week.id];
-    const done = !!state.completedWeeks[week.id];
-    let lastLesson = "";
-    const cardsHtml = week.questions.map(q => {
-      const key = `${week.id}__${q.id}`;
+  if (state.view === "lesson_detail") {
+    const lesson = findLesson(state.selectedLessonId);
+    if (!lesson) { state.view = "review"; render(); return; }
+    const sc = state.lessonScores[lesson.id];
+    const done = !!state.completedLessons[lesson.id];
+    let lastSec = "";
+    const cardsHtml = lesson.questions.map(q => {
+      const key = `${lesson.id}__${q.id}`;
       const hasRes = sc && Object.prototype.hasOwnProperty.call(sc.results, q.id);
       const ok = hasRes ? sc.results[q.id] : null;
       let banner = "";
-      if (q.lesson && q.lesson !== lastLesson) {
-        lastLesson = q.lesson;
-        banner = `<div class="lesson-banner">${q.lesson}</div>`;
+      if (q.section && q.section !== lastSec) {
+        lastSec = q.section;
+        banner = `<div class="sec-banner">${q.section}</div>`;
       }
       return `${banner}<div class="q-card ${hasRes ? (ok ? "q-correct" : "q-wrong") : ""}">
         <div class="q-head"><span class="q-num">${q.number}</span>${hasRes ? `<span class="verdict-tag ${ok ? "verdict-ok" : "verdict-bad"}">${ok ? "ĐÚNG" : "SAI"}</span>` : ""}</div>
         <div class="q-prompt">${q.prompt}</div>
-        ${renderQuestionInput(q, key, getDraft(key), "week")}
-        ${hasRes && !ok ? `<div class="solution-box"><strong>Cách làm từng bước:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
+        ${renderQuestionInput(q, key, getDraft(key), "lesson")}
+        ${hasRes && !ok ? `<div class="solution-box"><strong>Cách làm:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
       </div>`;
     }).join("");
 
     el.innerHTML = `
       <div class="top-actions">
-        <button class="btn btn-secondary" onclick="setView('review')">← Danh sách tuần</button>
-        <span class="status-bar ${done ? "status-done" : "status-undone"}">${done ? "● Đã học" : "○ Chưa học"}</span>
+        <button class="btn btn-secondary" onclick="setView('review')">← Danh sách bài</button>
+        <span class="status-bar ${done ? "status-done" : "status-undone"}">${done ? "● Đã làm" : "○ Chưa làm"}</span>
       </div>
-      <h2 style="margin:6px 0 2px;">${week.weekLabel}: ${week.topic}</h2>
+      <h2 style="margin:6px 0 2px;">${lesson.title}</h2>
+      <div class="muted">${lesson.pageInfo || ""}</div>
       ${cardsHtml}
-      <div style="margin-top:20px;display:flex;justify-content:flex-end;"><button class="btn btn-primary" style="padding:12px 22px;" onclick="gradeCurrentWeek('${week.id}')">Chấm bài</button></div>
-      ${sc ? `<div class="grade-banner"><div><strong>Kết quả ${week.weekLabel}</strong><div class="muted">Bài sai tự lưu vào HỌC LẠI.</div></div><div class="grade-score">Điểm: ${sc.correct}/${sc.total}</div></div>` : ""}`;
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;"><button class="btn btn-primary" style="padding:12px 22px;" onclick="gradeCurrentLesson('${lesson.id}')">Chấm bài</button></div>
+      ${sc ? `<div class="grade-banner"><div><strong>Kết quả ${lesson.title}</strong><div class="muted">Mục sai tự lưu vào HỌC LẠI.</div></div><div class="grade-score">Điểm: ${sc.correct}/${sc.total}</div></div>` : ""}`;
     return;
   }
 
-  el.innerHTML = `<h2 style="margin:0 0 4px;">ÔN TẬP TUẦN – ${termObj.title}</h2><div class="muted">Chọn từng tuần theo trình tự để làm bài.</div><div class="week-list">` +
-    termObj.weeks.map(w => {
-      const done = !!state.completedWeeks[w.id], sc = state.weekScores[w.id];
-      return `<div class="week-card" onclick="openWeek('${w.id}')">
-        <div><div class="week-title">${w.weekLabel}</div><div class="week-topic">${w.topic}</div></div>
+  el.innerHTML = `<h2 style="margin:0 0 4px;">DANH SÁCH BÀI</h2><div class="muted">Chọn Bài để làm bài tập.</div><div class="lesson-list">` +
+    lessons.map(l => {
+      const done = !!state.completedLessons[l.id], sc = state.lessonScores[l.id];
+      return `<div class="lesson-card" onclick="openLesson('${l.id}')">
+        <div>
+          <div class="lesson-title">${l.title}</div>
+          <div class="lesson-topic">${l.pageInfo || ""}</div>
+        </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <span class="status-bar ${done ? "status-done" : "status-undone"}">${done ? "● Đã học" : "○ Chưa học"}</span>
-          ${sc ? `<span class="score-pill">Điểm: ${sc.correct}/${sc.total}</span>` : `<span class="muted">${w.questions.length} bài</span>`}
+          <span class="status-bar ${done ? "status-done" : "status-undone"}">${done ? "● Đã làm" : "○ Chưa làm"}</span>
+          ${sc ? `<span class="score-pill">Điểm: ${sc.correct}/${sc.total}</span>` : `<span class="muted">${l.questions.length} mục</span>`}
         </div>
       </div>`;
     }).join("") + `</div>`;
 }
-
-render();
 </script>
+
+<!-- Nạp từng đợt bài tập theo file riêng để không phải sửa toàn bộ index.html mỗi lần -->
+<script src="batch-1.js"></script>
+<script>render();</script>
 </body>
 </html>
