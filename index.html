@@ -49,30 +49,36 @@
   .status-done { background: var(--done-bg); color: var(--done-tx); border: 1px solid #86efac; }
   .status-undone { background: var(--undone-bg); color: var(--undone-tx); border: 1px solid #fcd34d; }
   .score-pill { font-size: 12px; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 4px 9px; border-radius: 8px; }
-  .q-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 14px; background: #fff; }
+  .lesson-banner { margin-top: 18px; padding: 10px 14px; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 800; font-size: 15px; }
+  .q-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 12px; background: #fff; }
   .q-card.q-correct { border-color: var(--ok-bd); background: var(--ok-bg); }
   .q-card.q-wrong { border-color: var(--bad-bd); background: var(--bad-bg); }
   .q-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  .q-num { font-weight: 800; color: var(--primary); font-size: 14px; }
+  .q-num { font-weight: 800; color: var(--primary); font-size: 15px; }
   .verdict-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; color: #fff; }
   .verdict-ok { background: #10b981; }
   .verdict-bad { background: #ef4444; }
   .q-prompt { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .sub-list { display: grid; gap: 10px; }
+  .sub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+  .sub-label { font-weight: 700; min-width: 28px; color: #1e3a8a; }
   .choice-group { display: grid; gap: 8px; }
   .choice-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; cursor: pointer; font-size: 14px; }
-  .steps-box { margin-bottom: 12px; }
-  .steps-box label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-  textarea.steps-input { width: 100%; min-height: 70px; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px; }
-  .answer-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .answer-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
   .ans-label { font-weight: 700; font-size: 14px; }
-  input.ans-input, input.seq-input { border: 1.5px solid #94a3b8; border-radius: 9px; padding: 8px 11px; font-size: 15px; font-weight: 700; background: #fff; }
-  input.ans-input { width: 170px; }
-  input.seq-input { width: 104px; text-align: center; }
+  input.ans-input, input.seq-input, select.sign-select { border: 1.5px solid #94a3b8; border-radius: 9px; padding: 7px 10px; font-size: 15px; font-weight: 700; background: #fff; }
+  input.ans-input { width: 160px; }
+  input.seq-input { width: 110px; text-align: center; }
+  select.sign-select { width: 72px; text-align: center; }
   .unit-tag { font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 6px 10px; border-radius: 8px; font-size: 14px; }
-  .frac-input-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px; border: 1.5px dashed #64748b; border-radius: 12px; background: #f8fafc; }
-  .frac-input-box input { width: 82px; text-align: center; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 6px 8px; font-size: 15px; font-weight: 700; background: #fff; }
-  .frac-bar { width: 82px; height: 2.5px; background: var(--ink); }
-  .visual-box { margin: 10px 0 14px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); overflow-x: auto; }
+  .book-table-wrap { overflow-x: auto; margin-top: 8px; }
+  table.book-table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  table.book-table th, table.book-table td { border: 1px solid #94a3b8; padding: 8px 10px; text-align: center; }
+  table.book-table th { background: #e0f2fe; color: #0f172a; font-weight: 800; }
+  table.book-table td.left-col { text-align: left; }
+  .cell-fixed { font-weight: 700; color: #1e293b; }
+  input.tbl-input { width: 100%; min-width: 72px; border: 1.5px solid #60a5fa; border-radius: 7px; padding: 6px 8px; font-size: 14px; font-weight: 700; text-align: center; background: #eff6ff; }
+  input.tbl-input.wide { min-width: 175px; text-align: left; }
   .solution-box { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #fff; border-left: 4px solid #ef4444; color: var(--bad-tx); font-size: 14px; }
   .solution-box ol { margin: 6px 0 6px 18px; padding: 0; }
   .btn { border: none; border-radius: 11px; padding: 10px 16px; font-weight: 800; font-size: 14px; cursor: pointer; }
@@ -91,7 +97,7 @@
   <header class="hero">
     <div>
       <h1 class="hero-title" id="appTitle">TOÁN HỌC – KỲ 1</h1>
-      <p class="hero-sub">Vở bài tập Toán 4 (Kết nối tri thức với cuộc sống) · Chấm thông minh · Học lại</p>
+      <p class="hero-sub">Vở bài tập Toán 4 (Kết nối tri thức với cuộc sống) · Theo từng bài trong sách</p>
     </div>
     <div class="term-switch">
       <button class="term-btn active" id="btnKy1" onclick="switchTerm('ky1')">KỲ 1 (Tập 1)</button>
@@ -103,16 +109,16 @@
     <button class="nav-big active" id="navReview" onclick="setView('review')">
       <div class="big-label">
         <span>ÔN TẬP TUẦN</span>
-        <span class="badge-count" id="weekCountBadge">3 tuần</span>
+        <span class="badge-count" id="weekCountBadge">2 tuần</span>
       </div>
-      <div class="big-desc">Học từng tuần theo trình tự · Có nút Chấm bài ở cuối tuần</div>
+      <div class="big-desc">Học từng tuần · Trình bày từng bài đúng như trong sách</div>
     </button>
     <button class="nav-big" id="navRelearn" onclick="setView('relearn')">
       <div class="big-label">
         <span>HỌC LẠI</span>
         <span class="badge-count warn" id="relearnCountBadge">0 câu</span>
       </div>
-      <div class="big-desc">Tự lưu câu làm sai · Làm đúng mới hiện nút tích bỏ từng câu</div>
+      <div class="big-desc">Tự lưu bài làm chưa đúng · Làm đúng mới hiện nút tích bỏ</div>
     </button>
   </nav>
 
@@ -120,7 +126,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "toan_lop4_kntt_v1";
+const STORAGE_KEY = "toan_lop4_kntt_v2";
 
 const CURRICULUM = {
   ky1: {
@@ -129,113 +135,195 @@ const CURRICULUM = {
       {
         id: "ky1-tuan-01",
         weekLabel: "Tuần 1",
-        topic: "Bài 1: Ôn tập các số đến 100 000 (Tiết 1 & Tiết 2)",
+        topic: "Bài 1: Ôn tập các số đến 100 000 (Tiết 1 & Tiết 2 – Trang 5, 6)",
         questions: [
           {
-            id: "q1-1a",
-            number: "Câu 1a (Tiết 1)",
-            type: "number",
-            prompt: "Viết số gồm: 5 chục nghìn, 3 nghìn, 0 trăm, 1 chục, 4 đơn vị (đọc là: năm mươi ba nghìn không trăm mười bốn):",
-            requireSteps: false,
-            unit: "",
-            answer: 53014,
-            steps: [
-              "Hàng chục nghìn là 5 (50 000), hàng nghìn là 3 (3 000), hàng trăm là 0, hàng chục là 1 (10), hàng đơn vị là 4.",
-              "Ghép lại được số 53 014."
+            id: "t1-b1",
+            lesson: "Tiết 1",
+            number: "Bài 1",
+            type: "table_grid",
+            prompt: "Hoàn thành bảng sau (theo mẫu).",
+            headers: ["Viết số", "Hàng chục nghìn", "Hàng nghìn", "Hàng trăm", "Hàng chục", "Hàng đơn vị", "Đọc số"],
+            rows: [
+              {
+                cells: [
+                  { fixed: "41 706" },
+                  { fixed: "4" },
+                  { fixed: "1" },
+                  { fixed: "7" },
+                  { fixed: "0" },
+                  { fixed: "6" },
+                  { fixed: "bốn mươi mốt nghìn bảy trăm linh sáu", left: true }
+                ]
+              },
+              {
+                cells: [
+                  { key: "r1c0", answer: "53014", matchType: "number" },
+                  { fixed: "5" },
+                  { fixed: "3" },
+                  { key: "r1c3", answer: "0", matchType: "number" },
+                  { fixed: "1" },
+                  { fixed: "4" },
+                  { fixed: "năm mươi ba nghìn không trăm mười bốn", left: true }
+                ]
+              },
+              {
+                cells: [
+                  { key: "r2c0", answer: "96375", matchType: "number" },
+                  { key: "r2c1", answer: "9", matchType: "number" },
+                  { key: "r2c2", answer: "6" },
+                  { fixed: "3" },
+                  { key: "r2c4", answer: "7", matchType: "number" },
+                  { fixed: "5" },
+                  { fixed: "chín mươi sáu nghìn ba trăm bảy mươi lăm", left: true }
+                ]
+              },
+              {
+                cells: [
+                  { key: "r3c0", answer: "9309", matchType: "number" },
+                  { key: "r3c1", answer: "0", matchType: "number" },
+                  { fixed: "9" },
+                  { key: "r3c3", answer: "3", matchType: "number" },
+                  { key: "r3c4", answer: "0", matchType: "number" },
+                  { key: "r3c5", answer: "9", matchType: "number" },
+                  { fixed: "chín nghìn ba trăm linh chín", left: true }
+                ]
+              }
             ],
-            answerText: "53 014"
+            steps: [
+              "Dòng 2: 5 chục nghìn, 3 nghìn, 0 trăm, 1 chục, 4 đơn vị -> 53 014.",
+              "Dòng 3: 9 chục nghìn, 6 nghìn, 3 trăm, 7 chục, 5 đơn vị -> 96 375.",
+              "Dòng 4: 0 chục nghìn, 9 nghìn, 3 trăm, 0 chục, 9 đơn vị -> 9 309."
+            ],
+            answerText: "Dòng 2: 53 014, 0 · Dòng 3: 96 375, 9, 6, 7 · Dòng 4: 9 309, 0, 3, 0, 9"
           },
           {
-            id: "q1-1b",
-            number: "Câu 1b (Tiết 1)",
-            type: "number",
-            prompt: "Viết số gồm: 9 chục nghìn, 6 nghìn, 3 trăm, 7 chục, 5 đơn vị (đọc là: chín mươi sáu nghìn ba trăm bảy mươi lăm):",
-            requireSteps: false,
-            unit: "",
-            answer: 96375,
-            steps: [
-              "Hàng chục nghìn là 9, hàng nghìn là 6, hàng trăm là 3, hàng chục là 7, hàng đơn vị là 5.",
-              "Viết được số 96 375."
+            id: "t1-b2",
+            lesson: "Tiết 1",
+            number: "Bài 2",
+            type: "multi_number",
+            prompt: "Viết số tương ứng với mỗi cách phân tích sau (theo mẫu trong bài Nối):",
+            items: [
+              { id: "m1", label: "2 chục nghìn, 5 nghìn, 3 trăm, 7 chục và 1 đơn vị:", answer: 25371 },
+              { id: "m2", label: "6 chục nghìn, 3 nghìn, 1 trăm, 3 chục:", answer: 63130 },
+              { id: "m3", label: "8 chục nghìn, 8 nghìn, 4 trăm và 8 chục:", answer: 88480 },
+              { id: "m4", label: "9 chục nghìn, 5 nghìn và 6 đơn vị:", answer: 95006 }
             ],
-            answerText: "96 375"
+            steps: [
+              "2 chục nghìn, 5 nghìn, 3 trăm, 7 chục và 1 đơn vị = 25 371.",
+              "6 chục nghìn, 3 nghìn, 1 trăm, 3 chục = 63 130.",
+              "8 chục nghìn, 8 nghìn, 4 trăm và 8 chục = 88 480.",
+              "9 chục nghìn, 5 nghìn và 6 đơn vị = 95 006."
+            ],
+            answerText: "25 371 ; 63 130 ; 88 480 ; 95 006"
           },
           {
-            id: "q1-1c",
-            number: "Câu 1c (Tiết 1)",
-            type: "number",
-            prompt: "Viết số gồm: 0 chục nghìn, 9 nghìn, 3 trăm, 0 chục, 9 đơn vị (đọc là: chín nghìn ba trăm linh chín):",
-            requireSteps: false,
-            unit: "",
-            answer: 9309,
-            steps: [
-              "Số có hàng nghìn là 9, hàng trăm là 3, hàng chục là 0, hàng đơn vị là 9.",
-              "Viết được số 9 309."
+            id: "t1-b3",
+            lesson: "Tiết 1",
+            number: "Bài 3",
+            type: "multi_number",
+            prompt: "Viết số thích hợp vào chỗ chấm.",
+            items: [
+              { id: "a", label: "a) 8 741 = 8 000 + 700 + 40 +", answer: 1 },
+              { id: "b", label: "b) 54 283 = 50 000 + 4 000 +", suffix: "+ 80 + 3", answer: 200 },
+              { id: "c", label: "c) 69 240 = 60 000 + 9 000 + 200 +", answer: 40 },
+              { id: "d", label: "d) 95 602 = 90 000 + 5 000 +", suffix: "+ 2", answer: 600 }
             ],
-            answerText: "9 309"
+            steps: [
+              "a) Hàng đơn vị của 8 741 là 1 -> điền 1.",
+              "b) Hàng trăm của 54 283 là 2 -> điền 200.",
+              "c) Hàng chục của 69 240 là 4 -> điền 40.",
+              "d) Hàng trăm của 95 602 là 6 -> điền 600."
+            ],
+            answerText: "a) 1 ; b) 200 ; c) 40 ; d) 600"
           },
           {
-            id: "q1-3",
-            number: "Câu 3 (Tiết 1)",
-            type: "sequence",
-            prompt: "Viết số thích hợp vào chỗ chấm: (1) 8 741 = 8 000 + 700 + 40 + [...]; (2) 54 283 = 50 000 + 4 000 + [...] + 80 + 3; (3) 69 240 = 60 000 + 9 000 + 200 + [...]; (4) 95 602 = 90 000 + 5 000 + [...] + 2:",
-            sequencePrefix: "",
-            sequenceSuffix: "",
-            answers: [1, 200, 40, 600],
-            steps: [
-              "8 741 = 8 000 + 700 + 40 + 1.",
-              "54 283 = 50 000 + 4 000 + 200 + 80 + 3.",
-              "69 240 = 60 000 + 9 000 + 200 + 40.",
-              "95 602 = 90 000 + 5 000 + 600 + 2."
+            id: "t1-b4",
+            lesson: "Tiết 1",
+            number: "Bài 4",
+            type: "multi_number",
+            prompt: "Số?",
+            items: [
+              { id: "a1", label: "a) Dãy số 23 156 ; 23 157 ; [ô 1] ; 23 159 -> ô 1:", answer: 23158 },
+              { id: "a2", label: "a) ... ; 23 159 ; [ô 2] ; 23 161 -> ô 2:", answer: 23160 },
+              { id: "a3", label: "a) ... ; 23 161 ; [ô 3] ; 23 163 -> ô 3:", answer: 23162 },
+              { id: "b1", label: "b) Dãy số 80 100 ; [ô 1] ; 80 300 ; 80 400 ; 80 500 -> ô 1:", answer: 80200 }
             ],
-            answerText: "1 ; 200 ; 40 ; 600"
+            steps: [
+              "a) Các số tự nhiên liên tiếp hơn kém nhau 1 đơn vị: 23 158 ; 23 160 ; 23 162.",
+              "b) Các số tròn trăm liên tiếp hơn kém nhau 100 đơn vị: 80 200."
+            ],
+            answerText: "a) 23 158 ; 23 160 ; 23 162 · b) 80 200"
           },
           {
-            id: "q1-4a",
-            number: "Câu 4a (Tiết 1)",
-            type: "sequence",
-            prompt: "Điền số còn thiếu vào dãy số: 23 156 ; 23 157 ; [...] ; 23 159 ; [...] ; 23 161 ; [...] ; 23 163:",
-            sequencePrefix: "23 156 ; 23 157 ;",
-            sequenceSuffix: "; 23 163",
-            answers: [23158, 23160, 23162],
-            steps: [
-              "Đây là dãy số tự nhiên liên tiếp tăng dần thêm 1 đơn vị.",
-              "Điền lần lượt 23 158 ; 23 160 ; 23 162."
+            id: "t1-b5",
+            lesson: "Tiết 1",
+            number: "Bài 5",
+            type: "table_grid",
+            prompt: "Số?",
+            headers: ["Số liền trước", "Số đã cho", "Số liền sau"],
+            rows: [
+              {
+                cells: [
+                  { fixed: "40 317" },
+                  { fixed: "40 318" },
+                  { key: "s0", answer: "40319", matchType: "number" }
+                ]
+              },
+              {
+                cells: [
+                  { key: "s1_pre", answer: "21419", matchType: "number" },
+                  { fixed: "21 420" },
+                  { fixed: "21 421" }
+                ]
+              },
+              {
+                cells: [
+                  { key: "s2_pre", answer: "59000", matchType: "number" },
+                  { fixed: "59 001" },
+                  { key: "s2_next", answer: "59002", matchType: "number" }
+                ]
+              },
+              {
+                cells: [
+                  { key: "s3_pre", answer: "87499", matchType: "number" },
+                  { fixed: "87 500" },
+                  { key: "s3_next", answer: "87501", matchType: "number" }
+                ]
+              }
             ],
-            answerText: "23 158 ; 23 160 ; 23 162"
+            steps: [
+              "Số liền trước = số đã cho - 1.",
+              "Số liền sau = số đã cho + 1."
+            ],
+            answerText: "40 319 · 21 419 · 59 000 và 59 002 · 87 499 và 87 501"
           },
           {
-            id: "q1-4b",
-            number: "Câu 4b (Tiết 1)",
-            type: "sequence",
-            prompt: "Điền số còn thiếu vào dãy số cách đều: 80 100 ; [...] ; 80 300 ; 80 400 ; 80 500:",
-            sequencePrefix: "80 100 ;",
-            sequenceSuffix: "; 80 300 ; 80 400 ; 80 500",
-            answers: [80200],
-            steps: [
-              "Mỗi số liên tiếp hơn kém nhau 100 đơn vị.",
-              "Số giữa 80 100 và 80 300 là 80 200."
+            id: "t2-b1",
+            lesson: "Tiết 2",
+            number: "Bài 1",
+            type: "sign_list",
+            prompt: "Điền dấu >, < hoặc = thích hợp.",
+            items: [
+              { id: "a1", label: "a) 10 000", right: "9 999", answer: ">" },
+              { id: "a2", label: "a) 83 689", right: "83 700", answer: "<" },
+              { id: "a3", label: "a) 42 000", right: "41 999", answer: ">" },
+              { id: "b1", label: "b) 7 452", right: "7 000 + 500 + 40 + 2", answer: "=" },
+              { id: "b2", label: "b) 68 704", right: "60 000 + 8 000 + 700 + 4", answer: "=" },
+              { id: "b3", label: "b) 90 990", right: "90 000 + 900 + 90", answer: "=" }
             ],
-            answerText: "80 200"
+            steps: [
+              "a) 10 000 > 9 999; 83 689 < 83 700 (vì hàng trăm 6 < 7); 42 000 > 41 999.",
+              "b) Các vế phải đều bằng tổng các thành phần theo hàng nên bằng vế trái (=)."
+            ],
+            answerText: "a) >, <, > · b) =, =, ="
           },
           {
-            id: "q1-5",
-            number: "Câu 5 (Tiết 1)",
-            type: "sequence",
-            prompt: "Điền số thích hợp: (1) Số liền sau của 40 318; (2) Số liền trước của 21 420; (3) Số liền trước và số liền sau của 59 001; (4) Số liền trước và số liền sau của 87 500:",
-            sequencePrefix: "",
-            sequenceSuffix: "",
-            answers: [40319, 21419, 59000, 59002, 87499, 87501],
-            steps: [
-              "Số liền trước bằng số đã cho trừ 1; số liền sau bằng số đã cho cộng 1.",
-              "Lần lượt là: 40 319 ; 21 419 ; 59 000 ; 59 002 ; 87 499 ; 87 501."
-            ],
-            answerText: "40 319 ; 21 419 ; 59 000 ; 59 002 ; 87 499 ; 87 501"
-          },
-          {
-            id: "q1-2a",
-            number: "Câu 2a (Tiết 2)",
+            id: "t2-b2a",
+            lesson: "Tiết 2",
+            number: "Bài 2a",
             type: "choice",
-            prompt: "Trong các số 41 678, 40 768, 39 999, 50 000. Số bé nhất là:",
+            prompt: "Khoanh vào chữ đặt trước câu trả lời đúng. a) Trong các số 41 678, 40 768, 39 999, 50 000. Số bé nhất là:",
             choices: [
               { key: "A", label: "41 678" },
               { key: "B", label: "40 768" },
@@ -243,17 +331,15 @@ const CURRICULUM = {
               { key: "D", label: "50 000" }
             ],
             answerChoice: "C",
-            steps: [
-              "So sánh chữ số hàng chục nghìn của các số: 3 < 4 < 5.",
-              "39 999 có chữ số hàng chục nghìn là 3 nên là số bé nhất."
-            ],
+            steps: ["Chữ số hàng chục nghìn của 39 999 là 3, bé nhất trong các số đã cho."],
             answerText: "C (39 999)"
           },
           {
-            id: "q1-2b",
-            number: "Câu 2b (Tiết 2)",
+            id: "t2-b2b",
+            lesson: "Tiết 2",
+            number: "Bài 2b",
             type: "choice",
-            prompt: "Số nào dưới đây có chữ số hàng nghìn là 5?",
+            prompt: "Khoanh vào chữ đặt trước câu trả lời đúng. b) Số nào dưới đây có chữ số hàng nghìn là 5?",
             choices: [
               { key: "A", label: "62 597" },
               { key: "B", label: "85 468" },
@@ -261,123 +347,8 @@ const CURRICULUM = {
               { key: "D", label: "70 259" }
             ],
             answerChoice: "B",
-            steps: [
-              "62 597 có chữ số 5 ở hàng trăm; 85 468 có chữ số 5 ở hàng nghìn; 51 490 ở hàng chục nghìn; 70 259 ở hàng chục.",
-              "Đáp án đúng là B (85 468)."
-            ],
+            steps: ["Số 85 468 có chữ số 5 ở hàng nghìn."],
             answerText: "B (85 468)"
-          },
-          {
-            id: "q1-2c",
-            number: "Câu 2c (Tiết 2)",
-            type: "number",
-            prompt: "Số dân của một phường là 16 469 người. Làm tròn số dân đó đến hàng trăm ta được bao nhiêu người?",
-            requireSteps: false,
-            unit: "người",
-            answer: 16500,
-            steps: [
-              "Chữ số hàng trăm của 16 469 là 4, chữ số ngay sau ở hàng chục là 6 (≥ 5).",
-              "Làm tròn lên hàng trăm được 16 500 người."
-            ],
-            answerText: "16 500 người"
-          },
-          {
-            id: "q1-4-max",
-            number: "Câu 4a (Tiết 2)",
-            type: "number",
-            prompt: "Số liều vắc-xin Sởi tiêm được trong 4 ngày: Thứ Năm: 29 650; Thứ Sáu: 26 986; Thứ Bảy: 31 875; Chủ nhật: 32 008. Số liều vắc-xin nhiều nhất trong 4 ngày đó là:",
-            requireSteps: false,
-            unit: "liều",
-            answer: 32008,
-            steps: [
-              "So sánh các số: 26 986 < 29 650 < 31 875 < 32 008.",
-              "Số lớn nhất là 32 008 (vào Chủ nhật)."
-            ],
-            answerText: "32 008 liều"
-          },
-          {
-            id: "q1-4-min",
-            number: "Câu 4b (Tiết 2)",
-            type: "number",
-            prompt: "Theo số liệu tiêm vắc-xin Sởi ở trên (29 650; 26 986; 31 875; 32 008), số liều vắc-xin ít nhất trong 4 ngày đó là:",
-            requireSteps: false,
-            unit: "liều",
-            answer: 26986,
-            steps: [
-              "Số bé nhất trong các số 29 650, 26 986, 31 875, 32 008 là 26 986 (vào Thứ Sáu)."
-            ],
-            answerText: "26 986 liều"
-          },
-          {
-            id: "q1-5-stick-max",
-            number: "Câu 5a (Tiết 2)",
-            type: "number",
-            prompt: "Từ các que tính xếp số 39 458, chuyển chỗ 1 que tính để xếp được số lớn nhất có thể. Số đó là:",
-            requireSteps: false,
-            unit: "",
-            answer: 39958,
-            steps: [
-              "Chuyển 1 que tính phù hợp để tăng giá trị hàng lớn nhất có thể.",
-              "Số lớn nhất xếp được từ 39 458 khi chuyển 1 que tính là 39 958."
-            ],
-            answerText: "39 958"
-          },
-          {
-            id: "q1-5-stick-min",
-            number: "Câu 5b (Tiết 2)",
-            type: "number",
-            prompt: "Từ các que tính xếp số 39 458, chuyển chỗ 2 que tính để xếp được số bé nhất có thể. Số đó là:",
-            requireSteps: false,
-            unit: "",
-            answer: 35458,
-            steps: [
-              "Chuyển 2 que tính để giảm giá trị chữ số ở hàng lớn nhất có thể, thu được số 35 458."
-            ],
-            answerText: "35 458"
-          }
-        ]
-      },
-      {
-        id: "ky1-tuan-02",
-        weekLabel: "Tuần 2 (Mẫu)",
-        topic: "Góc & hình vẽ trực quan (khung mẫu)",
-        questions: [
-          {
-            id: "q2-1",
-            number: "Câu 1",
-            type: "choice",
-            prompt: "Quan sát hình góc dưới đây. Đây là loại góc nào?",
-            visualType: "angle_obtuse",
-            choices: [
-              { key: "A", label: "Góc nhọn" },
-              { key: "B", label: "Góc vuông" },
-              { key: "C", label: "Góc tù" },
-              { key: "D", label: "Góc bẹt" }
-            ],
-            answerChoice: "C",
-            steps: ["Góc lớn hơn góc vuông và nhỏ hơn góc bẹt là góc tù."],
-            answerText: "C (Góc tù)"
-          }
-        ]
-      },
-      {
-        id: "ky1-tuan-03",
-        weekLabel: "Tuần 3 (Mẫu)",
-        topic: "Đo góc, đơn vị đo góc & tính toán số lớn (khung mẫu)",
-        questions: [
-          {
-            id: "q3-1",
-            number: "Câu 1",
-            type: "number",
-            prompt: "Một kho hàng nhập về 14 500 kg gạo tẻ và 8 500 kg gạo nếp. Hỏi kho hàng đó nhập về tất cả bao nhiêu ki-lô-gam gạo?",
-            requireSteps: true,
-            unit: "kg",
-            answer: 23000,
-            steps: [
-              "Tính tổng số ki-lô-gam gạo tẻ và gạo nếp.",
-              "Thực hiện phép cộng: 14 500 + 8 500 = 23 000 (kg)."
-            ],
-            answerText: "23 000 kg"
           }
         ]
       }
@@ -389,22 +360,17 @@ const CURRICULUM = {
       {
         id: "ky2-tuan-01",
         weekLabel: "Tuần 1 (Kỳ 2)",
-        topic: "Phân số & hình chia phần",
+        topic: "Ôn tập học kì 2 (mẫu)",
         questions: [
           {
-            id: "q2-101",
-            number: "Câu 1",
-            type: "fraction",
-            prompt: "Hình tròn chia thành 4 phần bằng nhau, tô màu 3 phần. Viết phân số chỉ phần đã tô màu:",
-            visualType: "pie_fraction",
-            pieTotal: 4,
-            pieShaded: 3,
-            unit: "",
-            numerator: 3,
-            denominator: 4,
-            allowEquivalent: false,
-            steps: ["Chia 4 phần bằng nhau nên mẫu số là 4.", "Tô màu 3 phần nên tử số là 3 -> phân số 3/4."],
-            answerText: "3/4"
+            id: "k2-q1",
+            lesson: "Tiết 1",
+            number: "Bài 1",
+            type: "multi_number",
+            prompt: "Điền số thích hợp.",
+            items: [{ id: "1", label: "1/2 của 20 là:", answer: 10 }],
+            steps: ["20 : 2 = 10."],
+            answerText: "10"
           }
         ]
       }
@@ -437,102 +403,104 @@ function parseSmartNumber(raw) {
   return Number.isFinite(n) ? n : NaN;
 }
 
-function gcd(a, b) {
-  a = Math.abs(a); b = Math.abs(b);
-  while (b !== 0) { const t = b; b = a % b; a = t; }
-  return a || 1;
-}
-
-function checkFractionAnswer(numRaw, denRaw, q) {
-  const n = parseSmartNumber(numRaw), d = parseSmartNumber(denRaw);
-  if (!Number.isInteger(n) || !Number.isInteger(d) || d === 0) return false;
-  if (q.allowEquivalent) {
-    const gU = gcd(n, d), gA = gcd(q.numerator, q.denominator);
-    return (n / gU) === (q.numerator / gA) && (d / gU) === (q.denominator / gA);
-  }
-  return n === q.numerator && d === q.denominator;
-}
-
 function evaluateQuestion(q, u) {
   if (!u) return false;
   if (q.type === "choice") return u.choice === q.answerChoice;
-  if (q.type === "number" || q.type === "matchstick") {
-    const val = parseSmartNumber(u.number);
-    return !Number.isNaN(val) && val === q.answer;
+  if (q.type === "multi_number") {
+    const map = u.map || {};
+    return q.items.every(it => parseSmartNumber(map[it.id]) === it.answer);
   }
-  if (q.type === "sequence") {
-    const arr = u.sequence || [];
-    if (arr.length !== q.answers.length) return false;
-    return q.answers.every((exp, idx) => parseSmartNumber(arr[idx]) === exp);
+  if (q.type === "sign_list") {
+    const map = u.map || {};
+    return q.items.every(it => String(map[it.id] || "").trim() === it.answer);
   }
-  if (q.type === "fraction") return checkFractionAnswer(u.num, u.den, q);
+  if (q.type === "table_grid") {
+    const map = u.map || {};
+    for (const row of q.rows) {
+      for (const cell of row.cells) {
+        if (!cell.fixed) {
+          const val = String(map[cell.key] ?? "").trim();
+          if (cell.matchType === "number") {
+            if (parseSmartNumber(val) !== parseSmartNumber(cell.answer)) return false;
+          } else {
+            if (val.toLowerCase() !== String(cell.answer).toLowerCase()) return false;
+          }
+        }
+      }
+    }
+    return true;
+  }
   return false;
-}
-
-function renderVisual(q) {
-  if (q.visualType === "matchsticks_row") {
-    const count = q.matchCount || 6;
-    let sticks = "";
-    for (let i = 0; i < count; i++) {
-      const x = 18 + i * 44;
-      sticks += `<g transform="translate(${x}, 18)"><line x1="0" y1="68" x2="0" y2="14" stroke="#d97706" stroke-width="6" stroke-linecap="round"/><ellipse cx="0" cy="11" rx="6" ry="8" fill="#dc2626"/></g>`;
-    }
-    const w = Math.max(220, 26 + count * 44);
-    return `<div class="visual-box"><svg width="${w}" height="100" viewBox="0 0 ${w} 100">${sticks}</svg></div>`;
-  }
-  if (q.visualType === "angle_obtuse") {
-    return `<div class="visual-box"><svg width="240" height="125" viewBox="0 0 240 125"><line x1="60" y1="100" x2="210" y2="100" stroke="#1e293b" stroke-width="3"/><line x1="60" y1="100" x2="22" y2="28" stroke="#1e293b" stroke-width="3"/><path d="M 92 100 A 32 32 0 0 0 46 72" fill="none" stroke="#2563eb" stroke-width="2.5"/><circle cx="60" cy="100" r="4" fill="#dc2626"/><text x="52" y="118" font-size="13" font-weight="700">O</text><text x="195" y="118" font-size="13" font-weight="700">x</text><text x="12" y="24" font-size="13" font-weight="700">y</text></svg></div>`;
-  }
-  if (q.visualType === "pie_fraction") {
-    const total = q.pieTotal || 4, shaded = q.pieShaded || 3, cx = 65, cy = 65, r = 48;
-    let paths = "";
-    for (let i = 0; i < total; i++) {
-      const a1 = (-90 + i * (360 / total)) * Math.PI / 180;
-      const a2 = (-90 + (i + 1) * (360 / total)) * Math.PI / 180;
-      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
-      const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
-      const largeArc = (360 / total) > 180 ? 1 : 0;
-      const fill = i < shaded ? "#3b82f6" : "#e2e8f0";
-      paths += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${fill}" stroke="#1e293b" stroke-width="2"/>`;
-    }
-    return `<div class="visual-box"><svg width="130" height="130" viewBox="0 0 130 130">${paths}</svg></div>`;
-  }
-  return "";
 }
 
 function escapeAttr(v) { return String(v ?? "").replace(/"/g, "&quot;"); }
 function getDraft(key) { return state.draftAnswers[key] || {}; }
-function setDraftField(key, field, value, idx = null) {
+
+function setMapField(key, subId, value) {
   if (!state.draftAnswers[key]) state.draftAnswers[key] = {};
-  if (idx !== null) {
-    if (!Array.isArray(state.draftAnswers[key][field])) state.draftAnswers[key][field] = [];
-    state.draftAnswers[key][field][idx] = value;
-  } else state.draftAnswers[key][field] = value;
+  if (!state.draftAnswers[key].map) state.draftAnswers[key].map = {};
+  state.draftAnswers[key].map[subId] = value;
   saveState();
 }
 
-function renderInputControl(q, key, cur, onChangeExpr) {
+function setChoiceField(key, value) {
+  if (!state.draftAnswers[key]) state.draftAnswers[key] = {};
+  state.draftAnswers[key].choice = value;
+  saveState();
+}
+
+function renderQuestionInput(q, key, cur, mode = "week") {
+  const callMap = (subId, valExpr) => mode === "relearn"
+    ? `onRelearnMap('${key}','${subId}',${valExpr})`
+    : `setMapField('${key}','${subId}',${valExpr})`;
+  const callChoice = (valExpr) => mode === "relearn"
+    ? `onRelearnChoice('${key}',${valExpr})`
+    : `setChoiceField('${key}',${valExpr})`;
+  const map = cur.map || {};
+
   if (q.type === "choice") {
     return `<div class="choice-group">${q.choices.map(c => `
       <label class="choice-item">
-        <input type="radio" name="${key}_choice" value="${c.key}" ${cur.choice === c.key ? "checked" : ""} onchange="${onChangeExpr('choice', `'${c.key}'`)}" />
+        <input type="radio" name="${key}_choice" value="${c.key}" ${cur.choice === c.key ? "checked" : ""} onchange="${callChoice(`'${c.key}'`)}" />
         <span><strong>${c.key}.</strong> ${c.label}</span>
       </label>`).join("")}</div>`;
   }
-  let html = "";
-  if (q.requireSteps) {
-    html += `<div class="steps-box"><label>Các bước làm của em:</label><textarea class="steps-input" oninput="${onChangeExpr('steps', 'this.value')}">${cur.steps ? escapeAttr(cur.steps) : ""}</textarea></div>`;
+
+  if (q.type === "multi_number") {
+    return `<div class="sub-list">${q.items.map(it => `
+      <div class="sub-row">
+        <span>${it.label}</span>
+        <input type="text" class="seq-input" value="${escapeAttr(map[it.id] ?? "")}" oninput="${callMap(it.id, 'this.value')}" />
+        ${it.suffix ? `<span>${it.suffix}</span>` : ""}
+      </div>`).join("")}</div>`;
   }
-  if (q.type === "number" || q.type === "matchstick") {
-    html += `<div class="answer-line"><span class="ans-label">Đáp án:</span><input type="text" class="ans-input" value="${escapeAttr(cur.number ?? "")}" oninput="${onChangeExpr('number', 'this.value')}" />${q.unit ? `<span class="unit-tag">${q.unit}</span>` : ""}</div>`;
-  } else if (q.type === "sequence") {
-    const seq = cur.sequence || [];
-    const inputs = q.answers.map((_, idx) => `<input type="text" class="seq-input" value="${escapeAttr(seq[idx] ?? "")}" oninput="${onChangeExpr('sequence', 'this.value', idx)}" />`).join(" ; ");
-    html += `<div class="answer-line"><span class="ans-label">Điền số:</span><span>${q.sequencePrefix || ""}</span>${inputs}<span>${q.sequenceSuffix || ""}</span></div>`;
-  } else if (q.type === "fraction") {
-    html += `<div class="answer-line"><span class="ans-label">Phân số:</span><div class="frac-input-box"><input type="text" value="${escapeAttr(cur.num ?? "")}" placeholder="Tử" oninput="${onChangeExpr('num', 'this.value')}" /><div class="frac-bar"></div><input type="text" value="${escapeAttr(cur.den ?? "")}" placeholder="Mẫu" oninput="${onChangeExpr('den', 'this.value')}" /></div></div>`;
+
+  if (q.type === "sign_list") {
+    return `<div class="sub-list">${q.items.map(it => `
+      <div class="sub-row">
+        <span>${it.label}</span>
+        <select class="sign-select" onchange="${callMap(it.id, 'this.value')}">
+          <option value="">?</option>
+          <option value=">" ${map[it.id] === ">" ? "selected" : ""}>&gt;</option>
+          <option value="<" ${map[it.id] === "<" ? "selected" : ""}>&lt;</option>
+          <option value="=" ${map[it.id] === "=" ? "selected" : ""}>=</option>
+        </select>
+        <span>${it.right}</span>
+      </div>`).join("")}</div>`;
   }
-  return html;
+
+  if (q.type === "table_grid") {
+    const ths = q.headers.map(h => `<th>${h}</th>`).join("");
+    const trs = q.rows.map(r => `<tr>${r.cells.map(c => {
+      if (c.fixed !== undefined) {
+        return `<td class="${c.left ? "left-col" : ""}"><span class="cell-fixed">${c.fixed}</span></td>`;
+      }
+      return `<td class="${c.left ? "left-col" : ""}"><input type="text" class="tbl-input ${c.left ? "wide" : ""}" value="${escapeAttr(map[c.key] ?? "")}" oninput="${callMap(c.key, 'this.value')}" /></td>`;
+    }).join("")}</tr>`).join("");
+    return `<div class="book-table-wrap"><table class="book-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+  }
+
+  return "";
 }
 
 function getCurrentTermData() { return CURRICULUM[state.term] || CURRICULUM.ky1; }
@@ -570,12 +538,16 @@ function gradeCurrentWeek(weekId) {
   render();
 }
 
-function onRelearnInput(rid, field, val, idx = null) {
+function onRelearnMap(rid, subId, val) {
   if (!state.relearnDrafts[rid]) state.relearnDrafts[rid] = {};
-  if (idx !== null) {
-    if (!Array.isArray(state.relearnDrafts[rid][field])) state.relearnDrafts[rid][field] = [];
-    state.relearnDrafts[rid][field][idx] = val;
-  } else state.relearnDrafts[rid][field] = val;
+  if (!state.relearnDrafts[rid].map) state.relearnDrafts[rid].map = {};
+  state.relearnDrafts[rid].map[subId] = val;
+  saveState();
+}
+
+function onRelearnChoice(rid, val) {
+  if (!state.relearnDrafts[rid]) state.relearnDrafts[rid] = {};
+  state.relearnDrafts[rid].choice = val;
   saveState();
 }
 
@@ -616,28 +588,26 @@ function render() {
   document.getElementById("navReview").classList.toggle("active", state.view !== "relearn");
   document.getElementById("navRelearn").classList.toggle("active", state.view === "relearn");
   document.getElementById("weekCountBadge").textContent = `${termObj.weeks.length} tuần`;
-  document.getElementById("relearnCountBadge").textContent = `${state.relearn.length} câu`;
+  document.getElementById("relearnCountBadge").textContent = `${state.relearn.length} bài`;
 
   const el = document.getElementById("appContent");
   if (state.view === "relearn") {
     if (!state.relearn.length) {
-      el.innerHTML = `<h2 style="margin:0 0 6px;">HỌC LẠI</h2><p class="muted">Chưa có câu làm sai nào. Làm bài ở Ôn tập tuần và bấm Chấm bài, câu sai sẽ tự lưu vào đây.</p>`;
+      el.innerHTML = `<h2 style="margin:0 0 6px;">HỌC LẠI</h2><p class="muted">Chưa có bài làm sai nào. Làm bài ở Ôn tập tuần và bấm Chấm bài, bài sai sẽ tự lưu vào đây.</p>`;
       return;
     }
-    el.innerHTML = `<h2 style="margin:0 0 4px;">HỌC LẠI (${state.relearn.length} câu)</h2><div class="muted">Làm đúng mới hiện nút tích bỏ riêng câu đó, sau đó bấm Lưu.</div>` +
+    el.innerHTML = `<h2 style="margin:0 0 4px;">HỌC LẠI (${state.relearn.length} bài)</h2><div class="muted">Làm đúng mới hiện nút tích bỏ riêng bài đó, sau đó bấm Lưu.</div>` +
       state.relearn.map(item => {
         const rid = item.relearnId, q = item.question;
         const checked = state.relearnCheckedCorrect[rid];
         const okNow = checked === true, badNow = checked === false;
-        const fn = (f, e, idx = null) => idx !== null ? `onRelearnInput('${rid}','${f}',${e},${idx})` : `onRelearnInput('${rid}','${f}',${e})`;
         return `<div class="q-card ${okNow ? "q-correct" : badNow ? "q-wrong" : ""}">
-          <div class="q-head"><span class="q-num">${item.weekLabel} · ${q.number}</span>${checked !== undefined ? `<span class="verdict-tag ${okNow ? "verdict-ok" : "verdict-bad"}">${okNow ? "ĐÚNG" : "CHƯA ĐÚNG"}</span>` : ""}</div>
+          <div class="q-head"><span class="q-num">${item.weekLabel} · ${q.lesson ? q.lesson + " · " : ""}${q.number}</span>${checked !== undefined ? `<span class="verdict-tag ${okNow ? "verdict-ok" : "verdict-bad"}">${okNow ? "ĐÚNG" : "CHƯA ĐÚNG"}</span>` : ""}</div>
           <div class="q-prompt">${q.prompt}</div>
-          ${renderVisual(q)}
-          ${renderInputControl(q, rid, state.relearnDrafts[rid] || {}, fn)}
-          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="checkRelearnItem('${rid}')">Kiểm tra câu này</button></div>
+          ${renderQuestionInput(q, rid, state.relearnDrafts[rid] || {}, "relearn")}
+          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="checkRelearnItem('${rid}')">Kiểm tra bài này</button></div>
           ${badNow ? `<div class="solution-box"><strong>Cách làm từng bước:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
-          ${okNow ? `<div class="relearn-remove-box"><label style="display:flex;align-items:center;gap:8px;font-weight:700;color:#065f46;cursor:pointer;"><input type="checkbox" ${state.relearnMarkedRemove[rid] ? "checked" : ""} onchange="toggleRemoveCheckbox('${rid}', this.checked)"/><span>Tích bỏ học lại câu này</span></label><button class="btn btn-success" onclick="saveRelearnRemovals()">Lưu</button></div>` : ""}
+          ${okNow ? `<div class="relearn-remove-box"><label style="display:flex;align-items:center;gap:8px;font-weight:700;color:#065f46;cursor:pointer;"><input type="checkbox" ${state.relearnMarkedRemove[rid] ? "checked" : ""} onchange="toggleRemoveCheckbox('${rid}', this.checked)"/><span>Tích bỏ học lại bài này</span></label><button class="btn btn-success" onclick="saveRelearnRemovals()">Lưu</button></div>` : ""}
         </div>`;
       }).join("");
     return;
@@ -647,27 +617,33 @@ function render() {
     const week = findWeek(state.selectedWeekId);
     const sc = state.weekScores[week.id];
     const done = !!state.completedWeeks[week.id];
+    let lastLesson = "";
+    const cardsHtml = week.questions.map(q => {
+      const key = `${week.id}__${q.id}`;
+      const hasRes = sc && Object.prototype.hasOwnProperty.call(sc.results, q.id);
+      const ok = hasRes ? sc.results[q.id] : null;
+      let banner = "";
+      if (q.lesson && q.lesson !== lastLesson) {
+        lastLesson = q.lesson;
+        banner = `<div class="lesson-banner">${q.lesson}</div>`;
+      }
+      return `${banner}<div class="q-card ${hasRes ? (ok ? "q-correct" : "q-wrong") : ""}">
+        <div class="q-head"><span class="q-num">${q.number}</span>${hasRes ? `<span class="verdict-tag ${ok ? "verdict-ok" : "verdict-bad"}">${ok ? "ĐÚNG" : "SAI"}</span>` : ""}</div>
+        <div class="q-prompt">${q.prompt}</div>
+        ${renderQuestionInput(q, key, getDraft(key), "week")}
+        ${hasRes && !ok ? `<div class="solution-box"><strong>Cách làm từng bước:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
+      </div>`;
+    }).join("");
+
     el.innerHTML = `
       <div class="top-actions">
         <button class="btn btn-secondary" onclick="setView('review')">← Danh sách tuần</button>
         <span class="status-bar ${done ? "status-done" : "status-undone"}">${done ? "● Đã học" : "○ Chưa học"}</span>
       </div>
       <h2 style="margin:6px 0 2px;">${week.weekLabel}: ${week.topic}</h2>
-      ${week.questions.map(q => {
-        const key = `${week.id}__${q.id}`;
-        const hasRes = sc && Object.prototype.hasOwnProperty.call(sc.results, q.id);
-        const ok = hasRes ? sc.results[q.id] : null;
-        const fn = (f, e, idx = null) => idx !== null ? `setDraftField('${key}','${f}',${e},${idx})` : `setDraftField('${key}','${f}',${e})`;
-        return `<div class="q-card ${hasRes ? (ok ? "q-correct" : "q-wrong") : ""}">
-          <div class="q-head"><span class="q-num">${q.number}</span>${hasRes ? `<span class="verdict-tag ${ok ? "verdict-ok" : "verdict-bad"}">${ok ? "ĐÚNG" : "SAI"}</span>` : ""}</div>
-          <div class="q-prompt">${q.prompt}</div>
-          ${renderVisual(q)}
-          ${renderInputControl(q, key, getDraft(key), fn)}
-          ${hasRes && !ok ? `<div class="solution-box"><strong>Cách làm từng bước:</strong><ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol><div><strong>Đáp án đúng:</strong> ${q.answerText}</div></div>` : ""}
-        </div>`;
-      }).join("")}
+      ${cardsHtml}
       <div style="margin-top:20px;display:flex;justify-content:flex-end;"><button class="btn btn-primary" style="padding:12px 22px;" onclick="gradeCurrentWeek('${week.id}')">Chấm bài</button></div>
-      ${sc ? `<div class="grade-banner"><div><strong>Kết quả ${week.weekLabel}</strong><div class="muted">Câu sai tự lưu vào HỌC LẠI.</div></div><div class="grade-score">Điểm: ${sc.correct}/${sc.total}</div></div>` : ""}`;
+      ${sc ? `<div class="grade-banner"><div><strong>Kết quả ${week.weekLabel}</strong><div class="muted">Bài sai tự lưu vào HỌC LẠI.</div></div><div class="grade-score">Điểm: ${sc.correct}/${sc.total}</div></div>` : ""}`;
     return;
   }
 
@@ -678,7 +654,7 @@ function render() {
         <div><div class="week-title">${w.weekLabel}</div><div class="week-topic">${w.topic}</div></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <span class="status-bar ${done ? "status-done" : "status-undone"}">${done ? "● Đã học" : "○ Chưa học"}</span>
-          ${sc ? `<span class="score-pill">Điểm: ${sc.correct}/${sc.total}</span>` : `<span class="muted">${w.questions.length} câu</span>`}
+          ${sc ? `<span class="score-pill">Điểm: ${sc.correct}/${sc.total}</span>` : `<span class="muted">${w.questions.length} bài</span>`}
         </div>
       </div>`;
     }).join("") + `</div>`;
