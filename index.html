@@ -3,783 +3,757 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOÁN HỌC 4 – KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</title>
+  <title>Toán 4 – VBT Kết nối tri thức (Bài 1 – Bài 8)</title>
   <style>
     :root {
-      --bg: #f4f7f6;
+      --bg: #f4f7fb;
       --card: #ffffff;
+      --ink: #162032;
+      --muted: #5c6b82;
+      --line: #d9e2ef;
       --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #2563eb;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --primary-soft: #e6f4f1;
+      --ok: #15803d;
       --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --err-bg: #fee2e2;
-      --err-text: #991b1b;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.5;
     }
 
+    header {
+      background: linear-gradient(135deg, #0f766e, #1d4ed8);
+      color: #fff;
+      padding: 20px 24px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
     .container {
-      max-width: 1060px;
-      margin: 20px auto 52px;
+      max-width: 1040px;
+      margin: 20px auto 60px;
       padding: 0 16px;
     }
 
-    .hero {
-      background: linear-gradient(120deg, #0f766e, #15803d);
-      color: #fff;
-      border-radius: 16px;
-      padding: 22px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.18);
-    }
-
-    .hero h1 { margin: 0 0 4px; font-size: 22px; }
-    .hero p { margin: 0; opacity: 0.92; font-size: 14px; }
-
-    .term-switch { display: flex; gap: 8px; }
-
-    .term-btn {
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .term-btn.active {
-      background: #fff;
-      color: var(--primary-dark);
-      border-color: #fff;
-    }
-
-    .stats-row {
+    .lesson-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 10px;
-    }
-
-    .stat-card h2 { margin: 0 0 4px; font-size: 15px; color: var(--accent); }
-    .stat-card p { margin: 0; font-size: 13px; color: var(--muted); }
-
-    .badge {
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .badge.blue { background: #dbeafe; color: #1d4ed8; }
-    .badge.red { background: #fee2e2; color: #b91c1c; }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-top: 16px;
-    }
-
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .panel-header h2 { margin: 0; font-size: 17px; }
-
-    .lesson-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .lesson-btn {
       text-align: left;
-      background: #f8fafc;
-      border: 1px solid var(--border);
+      background: var(--card);
+      border: 1.5px solid var(--line);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s ease;
     }
 
-    .lesson-btn:hover { border-color: var(--primary); background: #f0fdfa; }
-    .lesson-btn.active {
+    .lesson-btn:hover {
       border-color: var(--primary);
-      background: #ccfbf1;
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+      transform: translateY(-1px);
     }
 
-    .lesson-num { font-size: 12px; font-weight: 700; color: var(--primary-dark); }
-    .lesson-name { font-size: 14px; font-weight: 600; margin-top: 2px; }
+    .lesson-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+    }
 
-    .session-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .lesson-btn .b-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
 
-    .session-tab {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      padding: 6px 14px;
-      border-radius: 8px;
+    .lesson-btn .b-title {
+      font-size: 0.9rem;
       font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .tiet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tiet-tab {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .session-tab.active {
+    .tiet-tab.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
     .ex-card {
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 14px;
       background: #fff;
     }
 
-    .ex-title { font-weight: 700; margin-bottom: 6px; color: var(--primary-dark); }
-
-    .item-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0;
+    .ex-head {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #0f172a;
     }
 
-    .item-label { min-width: 240px; font-size: 14px; }
-
-    .seq-inputs { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-
-    input.ans-input {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 14px;
-      min-width: 110px;
-    }
-
-    .unit-tag {
-      font-weight: 600;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 13px;
-    }
-
-    .mcq-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-
-    .mcq-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      cursor: pointer;
-      background: #f8fafc;
-      font-size: 14px;
+    .ex-prompt {
+      color: #334155;
+      margin-bottom: 12px;
+      white-space: pre-line;
     }
 
     .visual-box {
       background: #f8fafc;
-      border: 1px dashed #94a3b8;
+      border: 1px dashed #cbd5e1;
       border-radius: 10px;
       padding: 12px;
-      margin: 10px 0;
+      margin-bottom: 12px;
+      overflow-x: auto;
     }
 
-    .matchstick-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .meta-info {
+      font-size: 0.88rem;
+      color: #1e3a8a;
+      background: #eff6ff;
+      border-left: 3px solid #2563eb;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 8px;
+    }
 
-    .stick-visual {
+    .item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .item-label {
+      font-weight: 600;
+      min-width: 150px;
+      color: #1e293b;
+    }
+
+    .input-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: #fff;
-      border: 1px solid var(--border);
-      padding: 6px 10px;
+      border: 1.5px solid #cbd5e1;
       border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
+      padding: 4px 8px;
     }
 
-    .stick-bar {
-      display: inline-block;
-      width: 24px;
-      height: 6px;
-      border-radius: 4px;
-      background: linear-gradient(90deg, #dc2626 0 6px, #f59e0b 6px 100%);
+    .input-wrap input[type="text"] {
+      border: none;
+      outline: none;
+      font-size: 0.96rem;
+      width: 140px;
+      color: var(--ink);
+      background: transparent;
     }
 
-    table.data-table {
-      border-collapse: collapse;
-      margin-top: 8px;
-      width: 100%;
-      max-width: 720px;
-    }
-
-    table.data-table th,
-    table.data-table td {
-      border: 1px solid #cbd5e1;
-      padding: 7px 9px;
+    .input-wrap.seq-input input[type="text"] {
+      width: 82px;
       text-align: center;
-      font-size: 13px;
     }
 
-    table.data-table th { background: #f1f5f9; }
+    .unit-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
 
-    .actions-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-    .btn-primary {
+    .choice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+
+    .choice-pill input {
+      margin: 0;
+      accent-color: var(--primary);
+    }
+
+    .feedback {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .feedback.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+    }
+
+    .feedback.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button.primary-btn {
       background: var(--primary);
       color: #fff;
       border: none;
-      border-radius: 10px;
       padding: 10px 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-      border: none;
       border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
     }
 
-    .result-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+    button.secondary-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
     }
 
-    .result-ok { background: var(--ok-bg); color: var(--ok-text); }
-    .result-err { background: var(--err-bg); color: var(--err-text); }
-    .empty-msg { color: var(--muted); font-size: 14px; }
+    .summary-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .matchstick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
   </style>
 </head>
 <body>
+  <header>
+    <h1>Vở bài tập Toán 4 (Tập 1 – Kết nối tri thức) · Bài 1 – Bài 8</h1>
+    <p>Chấm thông minh không chấm oan (5000 / 5 000 / 5 0 00, đơn vị để ngoài, tách từng ô dãy số) · Que diêm &amp; hình vẽ bám sát sách</p>
+  </header>
+
   <div class="container">
-    <header class="hero">
-      <div>
-        <h1>TOÁN HỌC 4 – KỲ 1</h1>
-        <p>Vở bài tập Toán 4 (Kết nối tri thức với cuộc sống) · Theo từng Bài trong sách</p>
-      </div>
-      <div class="term-switch">
-        <button id="btn-term-1" class="term-btn active" type="button">KỲ 1 (Tập 1)</button>
-        <button id="btn-term-2" class="term-btn" type="button">KỲ 2 (Tập 2)</button>
-      </div>
-    </header>
+    <div id="lessonBar" class="lesson-bar"></div>
 
-    <section class="stats-row">
-      <div class="stat-card">
-        <div>
-          <h2>ÔN TẬP BÀI</h2>
-          <p>Học theo từng Bài trong sách · Có nút Chấm bài ở cuối</p>
-        </div>
-        <span id="badge-lesson-count" class="badge blue">0 bài</span>
-      </div>
-      <div class="stat-card">
-        <div>
-          <h2>HỌC LẠI</h2>
-          <p>Tự lưu mục làm chưa đúng · Làm đúng mới hiện nút tích bỏ</p>
-        </div>
-        <span id="badge-review-count" class="badge red">0 mục</span>
-      </div>
-    </section>
+    <div class="panel">
+      <div id="tietTabs" class="tiet-tabs"></div>
+      <div id="exercisesContainer"></div>
 
-    <section class="panel">
-      <div class="panel-header">
-        <h2>DANH SÁCH BÀI</h2>
-        <span id="selected-lesson-hint" class="empty-msg">Chọn Bài để làm bài tập.</span>
+      <div class="actions">
+        <button class="primary-btn" id="gradeBtn" type="button">Chấm bài tiết này</button>
+        <button class="secondary-btn" id="resetBtn" type="button">Xóa đáp án đã nhập</button>
       </div>
-      <div id="lesson-list" class="lesson-grid"></div>
-    </section>
-
-    <section id="workspace-panel" class="panel" style="display: none;">
-      <div class="panel-header">
-        <h2 id="workspace-title">Nội dung bài</h2>
-        <button id="btn-back-lessons" class="btn-secondary" type="button">Ẩn khung làm bài</button>
-      </div>
-      <div id="session-tabs" class="session-tabs"></div>
-      <div id="exercises-container"></div>
-      <div class="actions-bar">
-        <button id="btn-grade-all" class="btn-primary" type="button">Chấm bài</button>
-        <button id="btn-clear-form" class="btn-secondary" type="button">Xóa ô đã nhập</button>
-      </div>
-      <div id="overall-result"></div>
-    </section>
+      <div id="summaryBox" class="summary-box"></div>
+    </div>
   </div>
 
   <script src="./batch-1.js"></script>
   <script>
     (function () {
-      "use strict";
-
-      const lessonsK1 = Array.isArray(window.BATCH_1_LESSONS) ? window.BATCH_1_LESSONS : [];
-      const lessonsK2 = Array.isArray(window.BATCH_2_LESSONS) ? window.BATCH_2_LESSONS : [];
-      const grader = window.SMART_GRADER;
-
-      let currentTerm = 1;
-      let activeLessonId = null;
-      let activeSessionIdx = 0;
-      const userAnswers = {};
-      const exerciseResults = {};
-      const reviewItems = new Map();
-
-      const elLessonList = document.getElementById("lesson-list");
-      const elLessonCount = document.getElementById("badge-lesson-count");
-      const elReviewCount = document.getElementById("badge-review-count");
-      const elSelectedHint = document.getElementById("selected-lesson-hint");
-      const elWorkspace = document.getElementById("workspace-panel");
-      const elWorkspaceTitle = document.getElementById("workspace-title");
-      const elSessionTabs = document.getElementById("session-tabs");
-      const elExercisesContainer = document.getElementById("exercises-container");
-      const elOverallResult = document.getElementById("overall-result");
-
-      function getCurrentLessons() {
-        return currentTerm === 1 ? lessonsK1 : lessonsK2;
+      const BATCH = window.VBT_BATCH_1;
+      if (!BATCH || !Array.isArray(BATCH.lessons)) {
+        document.getElementById("exercisesContainer").innerHTML =
+          '<div class="feedback bad">Không tìm thấy dữ liệu <code>batch-1.js</code>. Hãy đặt <code>batch-1.js</code> cùng thư mục với <code>index.html</code>.</div>';
+        return;
       }
 
-      function updateBadges() {
-        const list = getCurrentLessons();
-        elLessonCount.textContent = list.length + " bài";
-        elReviewCount.textContent = reviewItems.size + " mục";
+      let currentLessonIndex = 0;
+      let currentTietIndex = 0;
+
+      // Bỏ dấu tiếng Việt & chuẩn hóa khoảng trắng/ký tự
+      function stripDiacritics(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/Đ/g, "D");
       }
 
-      function renderLessonList() {
-        const list = getCurrentLessons();
-        updateBadges();
-        elLessonList.innerHTML = "";
-
-        if (!list.length) {
-          elLessonList.innerHTML =
-            '<p class="empty-msg">Chưa có dữ liệu bài cho Kỳ này.</p>';
-          return;
-        }
-
-        list.forEach((lesson) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "lesson-btn" + (lesson.lessonId === activeLessonId ? " active" : "");
-          btn.innerHTML =
-            '<div class="lesson-num">BÀI ' +
-            lesson.lessonNumber +
-            "</div>" +
-            '<div class="lesson-name">' +
-            escapeHtml(lesson.title) +
-            "</div>";
-          btn.addEventListener("click", function () {
-            activeLessonId = lesson.lessonId;
-            activeSessionIdx = 0;
-            elOverallResult.innerHTML = "";
-            renderLessonList();
-            renderWorkspace();
-          });
-          elLessonList.appendChild(btn);
-        });
+      function normalizeText(str) {
+        return stripDiacritics(String(str || ""))
+          .toLowerCase()
+          .replace(/[.,;:!?()"'’“”`~^*_=+\-–—/\\|<>[\]{}]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
       }
 
-      function renderWorkspace() {
-        const list = getCurrentLessons();
-        const lesson = list.find((l) => l.lessonId === activeLessonId);
-        if (!lesson) {
-          elWorkspace.style.display = "none";
-          elSelectedHint.textContent = "Chọn Bài để làm bài tập.";
-          return;
-        }
+      // Chuẩn hóa số thông minh: "5000", "5 000", "5 0 00", "5.000" -> "5000"
+      function normalizeNumberToken(raw, unit) {
+        let s = stripDiacritics(String(raw || "")).toLowerCase().trim();
+        if (!s) return "";
 
-        elWorkspace.style.display = "block";
-        elSelectedHint.textContent = "Đang mở: Bài " + lesson.lessonNumber + " – " + lesson.title;
-        elWorkspaceTitle.textContent = "Bài " + lesson.lessonNumber + ". " + lesson.title;
-
-        const sessions = lesson.sessions || [];
-        elSessionTabs.innerHTML = "";
-        sessions.forEach((sess, idx) => {
-          const tab = document.createElement("button");
-          tab.type = "button";
-          tab.className = "session-tab" + (idx === activeSessionIdx ? " active" : "");
-          tab.textContent = sess.sessionTitle || "Tiết " + (idx + 1);
-          tab.addEventListener("click", function () {
-            activeSessionIdx = idx;
-            elOverallResult.innerHTML = "";
-            renderWorkspace();
-          });
-          elSessionTabs.appendChild(tab);
-        });
-
-        const currentSession = sessions[activeSessionIdx] || sessions[0];
-        renderExercises(currentSession ? currentSession.exercises || [] : []);
-      }
-
-      function renderVisualBox(ex) {
-        if (!ex.visualData) return "";
-        const v = ex.visualData;
-
-        if (ex.rendererType === "matchstick") {
-          const digits = Array.isArray(v.digitsShown) ? v.digitsShown : [];
-          const sticksArr = Array.isArray(v.sticksPerDigit) ? v.sticksPerDigit : [];
-          let html = '<div class="visual-box"><div class="matchstick-row">';
-          digits.forEach((d, idx) => {
-            const sCount = sticksArr[idx] || 0;
-            const bars = '<span class="stick-bar"></span>'.repeat(Math.min(sCount, 7));
-            html +=
-              '<div class="stick-visual">' +
-              bars +
-              "<span>Số " +
-              d +
-              " (" +
-              sCount +
-              " que)</span></div>";
-          });
-          if (v.note) {
-            html += '<span class="unit-tag">' + escapeHtml(v.note) + "</span>";
+        if (unit) {
+          const uNorm = stripDiacritics(String(unit)).toLowerCase().trim();
+          if (uNorm && s.endsWith(uNorm)) {
+            s = s.slice(0, s.length - uNorm.length).trim();
           }
-          html += "</div></div>";
-          return html;
+          // Xử lý các biến thể phổ biến như "kg", "km", "cm", "dm", "m", "l", "dong", "d", "do", "°", "nam", "the ki"
+          s = s.replace(/\b(kg|ki-lo-gam|kilogam|km|cm|dm|mm|m2|cm2|dm2|mm2|m|l|lit|dong|d|con|goc|nam|the ki|tuoi|nguoi|quyen sach|may tinh|yen|ta|tan|phut|giay|tuan)\b$/i, "").trim();
         }
 
-        if (ex.rendererType === "visual_diagram") {
-          let html = '<div class="visual-box">';
-          if (Array.isArray(v.segments)) {
-            v.segments.forEach((seg) => {
-              html +=
-                '<div style="margin:3px 0;">• <strong>' +
-                escapeHtml(seg.label) +
-                ":</strong> " +
-                escapeHtml(String(seg.value)) +
-                (seg.unit ? " " + escapeHtml(seg.unit) : "") +
-                "</div>";
-            });
+        // Loại bỏ khoảng trắng và dấu phân cách hàng nghìn nếu chỉ gồm chữ số và dấu phân cách
+        const compact = s.replace(/[\s._]/g, "");
+        if (/^-?\d+$/.test(compact)) {
+          return String(Number(compact)); // bỏ số 0 đầu vô nghĩa như "005" -> "5", giữ "0" -> "0"
+        }
+        return normalizeText(s);
+      }
+
+      function isSingleAnswerMatch(userVal, expected, opts = {}) {
+        const uRaw = String(userVal || "").trim();
+        if (!uRaw) return { status: "empty" };
+
+        const candidates = Array.isArray(expected) ? expected : [expected];
+        const unit = opts.unit || "";
+
+        for (const exp of candidates) {
+          const expStr = String(exp).trim();
+          const uNum = normalizeNumberToken(uRaw, unit);
+          const eNum = normalizeNumberToken(expStr, unit);
+
+          // So sánh số / chuỗi đã bỏ khoảng trắng tách số
+          if (uNum !== "" && eNum !== "" && uNum === eNum) {
+            return { status: "ok" };
           }
-          html += "</div>";
-          return html;
+
+          // So sánh chữ/câu đã bỏ dấu & chuẩn hóa khoảng trắng
+          const uTxt = normalizeText(uRaw);
+          const eTxt = normalizeText(expStr);
+          if (uTxt && eTxt && uTxt === eTxt) {
+            return { status: "ok" };
+          }
+
+          // Cho phép gõ dính nhau nếu bỏ hết khoảng trắng ở cả hai phía (vd: "bon muoi mot nghin" vs "bonmuoimotnghin")
+          if (uTxt.replace(/\s+/g, "") && uTxt.replace(/\s+/g, "") === eTxt.replace(/\s+/g, "")) {
+            return { status: "ok" };
+          }
+        }
+
+        return { status: "bad" };
+      }
+
+      function gradeItem(item, containerEl) {
+        if (item.type === "choice") {
+          const checked = containerEl.querySelector(`input[name="${item.id}"]:checked`);
+          if (!checked) return { status: "empty", message: "Chưa chọn đáp án." };
+          const ok = normalizeText(checked.value) === normalizeText(item.answer);
+          return ok
+            ? { status: "ok", message: "Chính xác!" }
+            : { status: "bad", message: `Chưa đúng. Đáp án đúng: ${item.answer}` };
+        }
+
+        if (item.type === "sequence") {
+          const inputs = Array.from(containerEl.querySelectorAll(`input[data-seq="${item.id}"]`));
+          const userVals = inputs.map((inp) => inp.value.trim());
+          if (userVals.every((v) => v === "")) {
+            return { status: "empty", message: "Chưa điền dãy số." };
+          }
+
+          const expectedList = item.answers; // mảng từng ô theo thứ tự
+          if (item.unordered) {
+            const nonEmpty = userVals.filter((v) => v !== "");
+            if (nonEmpty.length !== expectedList.length) {
+              return {
+                status: "bad",
+                message: `Cần điền đủ ${expectedList.length} mục (chưa phân biệt thứ tự). Đáp án: ${expectedList.join(", ")}`
+              };
+            }
+            const pool = expectedList.map((e) => ({ exp: e, used: false }));
+            for (const uv of nonEmpty) {
+              const found = pool.find((p) => !p.used && isSingleAnswerMatch(uv, p.exp, { unit: item.unit }).status === "ok");
+              if (!found) {
+                return {
+                  status: "bad",
+                  message: `Có mục chưa khớp. Các đáp án đúng: ${expectedList.join(", ")}`
+                };
+              }
+              found.used = true;
+            }
+            return { status: "ok", message: "Chính xác!" };
+          }
+
+          // Chấm từng ô theo thứ tự để không chấm oan cả dãy
+          let wrongCount = 0;
+          const details = [];
+          expectedList.forEach((expItem, idx) => {
+            const res = isSingleAnswerMatch(userVals[idx] || "", expItem, { unit: item.unit });
+            if (res.status !== "ok") {
+              wrongCount++;
+              details.push(`Ô ${idx + 1}: ${Array.isArray(expItem) ? expItem.join(" / ") : expItem}`);
+            }
+          });
+
+          if (wrongCount === 0) {
+            return { status: "ok", message: "Chính xác!" };
+          }
+          return {
+            status: "bad",
+            message: `Chưa đúng ở ${wrongCount}/${expectedList.length} ô (${details.join("; ")})`
+          };
+        }
+
+        // Mặc định: text / number
+        const inp = containerEl.querySelector(`input[data-item="${item.id}"]`);
+        const res = isSingleAnswerMatch(inp ? inp.value : "", item.answer, { unit: item.unit });
+        if (res.status === "empty") return { status: "empty", message: "Chưa nhập đáp án." };
+        if (res.status === "ok") return { status: "ok", message: "Chính xác!" };
+        const disp = Array.isArray(item.answer) ? item.answer.join(" hoặc ") : item.answer;
+        return {
+          status: "bad",
+          message: `Chưa đúng. Đáp án tham khảo: ${disp}${item.unit ? " " + item.unit : ""}`
+        };
+      }
+
+      // Vẽ que diêm dạng 7 đoạn giống trên thẻ/que diêm trong sách
+      function renderMatchsticks(digitsStr) {
+        // Các đoạn a,b,c,d,e,f,g theo chuẩn 7-segment
+        const segMap = {
+          "0": ["a", "b", "c", "d", "e", "f"],
+          "1": ["b", "c"],
+          "2": ["a", "b", "g", "e", "d"],
+          "3": ["a", "b", "g", "c", "d"],
+          "4": ["f", "g", "b", "c"],
+          "5": ["a", "f", "g", "c", "d"],
+          "6": ["a", "f", "g", "e", "c", "d"],
+          "7": ["a", "b", "c"],
+          "8": ["a", "b", "c", "d", "e", "f", "g"],
+          "9": ["a", "b", "c", "d", "f", "g"]
+        };
+
+        const stickRects = {
+          a: { x: 14, y: 6, w: 32, h: 6, rot: 0 },
+          d: { x: 14, y: 88, w: 32, h: 6, rot: 0 },
+          g: { x: 14, y: 47, w: 32, h: 6, rot: 0 },
+          f: { x: 6, y: 14, w: 6, h: 30, rot: 0 },
+          e: { x: 6, y: 56, w: 6, h: 30, rot: 0 },
+          b: { x: 48, y: 14, w: 6, h: 30, rot: 0 },
+          c: { x: 48, y: 56, w: 6, h: 30, rot: 0 }
+        };
+
+        const chars = String(digitsStr).split("");
+        const svgs = chars.map((ch) => {
+          const active = new Set(segMap[ch] || []);
+          const sticksHtml = Object.keys(stickRects)
+            .filter((k) => active.has(k))
+            .map((k) => {
+              const r = stickRects[k];
+              return `
+                <g>
+                  <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="3" fill="#eab308" stroke="#92400e" stroke-width="1" />
+                  <circle cx="${r.x + (r.w >= r.h ? r.w - 3 : r.w / 2)}" cy="${r.y + (r.w >= r.h ? r.h / 2 : 3)}" r="3.4" fill="#dc2626" />
+                </g>
+              `;
+            })
+            .join("");
+
+          return `<svg width="60" height="100" viewBox="0 0 60 100" aria-label="Que diêm số ${ch}">${sticksHtml}</svg>`;
+        });
+
+        return `<div class="matchstick-row">${svgs.join("")}</div>`;
+      }
+
+      // Vẽ hình học / đồng hồ / tia số sạch sẽ bám sát sách; tranh phức tạp bỏ vẽ tranh, chỉ hiện số liệu & nhãn
+      function renderVisual(visual) {
+        if (!visual) return "";
+
+        if (visual.kind === "matchsticks") {
+          return `<div class="visual-box">${renderMatchsticks(visual.digits)}</div>`;
+        }
+
+        if (visual.kind === "complex_scene") {
+          const rows = (visual.facts || [])
+            .map((f) => `<li><strong>${f.label}:</strong> ${f.value}</li>`)
+            .join("");
+          return `
+            <div class="visual-box">
+              <div style="font-weight:700;color:#334155;margin-bottom:4px;">${visual.title || "Dữ liệu trên hình (bỏ qua tranh minh họa phức tạp):"}</div>
+              <ul style="margin:4px 0 0 18px;padding:0;">${rows}</ul>
+            </div>
+          `;
+        }
+
+        if (visual.kind === "clock") {
+          const hour = visual.hour || 12;
+          const minute = visual.minute || 0;
+          const hourAngle = ((hour % 12) + minute / 60) * 30;
+          const minAngle = minute * 6;
+          return `
+            <div class="visual-box" style="text-align:center;">
+              <svg width="140" height="140" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="62" fill="#fff" stroke="#0284c7" stroke-width="5" />
+                <line x1="70" y1="70" x2="70" y2="34" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" transform="rotate(${hourAngle} 70 70)" />
+                <line x1="70" y1="70" x2="70" y2="20" stroke="#0284c7" stroke-width="3" stroke-linecap="round" transform="rotate(${minAngle} 70 70)" />
+                <circle cx="70" cy="70" r="4.5" fill="#0f172a" />
+                <text x="65" y="20" font-size="11" font-weight="700" fill="#334155">12</text>
+                <text x="118" y="74" font-size="11" font-weight="700" fill="#334155">3</text>
+                <text x="67" y="128" font-size="11" font-weight="700" fill="#334155">6</text>
+                <text x="16" y="74" font-size="11" font-weight="700" fill="#334155">9</text>
+              </svg>
+              <div style="font-size:0.88rem;font-weight:600;color:#0369a1;">${visual.caption || ""}</div>
+            </div>
+          `;
+        }
+
+        if (visual.kind === "folded_square_step5") {
+          // Hình thu được sau bước 5 (Bài 8 - Tiết 3 - Bài 4, trang 32 VBT):
+          // Đáy dưới là cạnh thẳng ngang (2 góc vuông ở 2 đầu đáy), đỉnh nhô lên tạo 2 góc tù ở 2 bên.
+          return `
+            <div class="visual-box" style="text-align:center;">
+              <svg width="220" height="145" viewBox="0 0 220 145">
+                <polygon points="45,115 175,115 190,62 110,20 30,62" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5" />
+                <line x1="30" y1="62" x2="110" y2="115" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" />
+                <line x1="190" y1="62" x2="110" y2="115" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" />
+                <polyline points="45,103 57,103 57,115" fill="none" stroke="#dc2626" stroke-width="1.8" />
+                <polyline points="175,103 163,103 163,115" fill="none" stroke="#dc2626" stroke-width="1.8" />
+              </svg>
+              <div style="font-size:0.86rem;color:#334155;">Mô phỏng hình tờ giấy sau Bước 5 (sách trang 32)</div>
+            </div>
+          `;
         }
 
         return "";
       }
 
-      function renderExercises(exercises) {
-        elExercisesContainer.innerHTML = "";
-        if (!exercises.length) {
-          elExercisesContainer.innerHTML = '<p class="empty-msg">Tiết này chưa có bài tập.</p>';
-          return;
-        }
+      function renderLessons() {
+        const bar = document.getElementById("lessonBar");
+        bar.innerHTML = BATCH.lessons
+          .map(
+            (lesson, idx) => `
+          <button class="lesson-btn ${idx === currentLessonIndex ? "active" : ""}" data-lidx="${idx}" type="button">
+            <div class="b-num">${lesson.code}</div>
+            <div class="b-title">${lesson.title}</div>
+          </button>
+        `
+          )
+          .join("");
 
-        exercises.forEach((ex) => {
-          const card = document.createElement("div");
-          card.className = "ex-card";
-
-          if (!userAnswers[ex.id]) {
-            userAnswers[ex.id] = ex.rendererType === "mcq" ? "" : {};
-          }
-
-          let inner =
-            '<div class="ex-title">Bài ' +
-            ex.number +
-            ".</div><div>" +
-            escapeHtml(ex.prompt) +
-            "</div>" +
-            renderVisualBox(ex);
-
-          if (ex.rendererType === "mcq" && Array.isArray(ex.options)) {
-            inner += '<div class="mcq-options">';
-            ex.options.forEach((opt) => {
-              const checked = userAnswers[ex.id] === opt.key ? "checked" : "";
-              inner +=
-                '<label class="mcq-label"><input type="radio" name="mcq_' +
-                ex.id +
-                '" value="' +
-                opt.key +
-                '" ' +
-                checked +
-                " /> <strong>" +
-                opt.key +
-                ".</strong> " +
-                escapeHtml(opt.text) +
-                "</label>";
-            });
-            inner += "</div>";
-          } else if (ex.rendererType === "table" && Array.isArray(ex.headers)) {
-            const rows = ex.rows || [];
-            inner += '<table class="data-table"><thead><tr>';
-            ex.headers.forEach((h) => {
-              inner += "<th>" + escapeHtml(h) + "</th>";
-            });
-            inner += "</tr></thead><tbody>";
-
-            rows.forEach((row, rIdx) => {
-              inner += "<tr><td><strong>" + escapeHtml(row.label) + "</strong></td>";
-              const inputCols = ex.headers.length - 1;
-              for (let c = 0; c < inputCols; c++) {
-                const key = rows.length === 1 ? "col_" + c : "r" + rIdx + "_c" + c;
-                const val = userAnswers[ex.id][key] || "";
-                inner +=
-                  '<td><input class="ans-input" style="min-width:75px;" data-ex="' +
-                  ex.id +
-                  '" data-key="' +
-                  key +
-                  '" value="' +
-                  escapeAttr(val) +
-                  '" placeholder="Điền" /></td>';
-              }
-              inner += "</tr>";
-            });
-
-            inner += "</tbody></table>";
-          } else if (Array.isArray(ex.items)) {
-            ex.items.forEach((item) => {
-              inner += '<div class="item-row">';
-              inner += '<span class="item-label">' + escapeHtml(item.label) + "</span>";
-
-              if (ex.rendererType === "sequence_list" && item.sequenceSlots) {
-                const arrVal = Array.isArray(userAnswers[ex.id][item.id])
-                  ? userAnswers[ex.id][item.id]
-                  : new Array(item.sequenceSlots).fill("");
-                inner += '<div class="seq-inputs">';
-                for (let s = 0; s < item.sequenceSlots; s++) {
-                  inner +=
-                    '<input class="ans-input" style="min-width:85px;" data-ex="' +
-                    ex.id +
-                    '" data-key="' +
-                    item.id +
-                    '" data-slot="' +
-                    s +
-                    '" value="' +
-                    escapeAttr(arrVal[s] || "") +
-                    '" placeholder="Ô ' +
-                    (s + 1) +
-                    '" />';
-                }
-                inner += "</div>";
-              } else {
-                const rawVal = userAnswers[ex.id][item.id];
-                const displayVal = Array.isArray(rawVal) ? rawVal.join(", ") : rawVal || "";
-                inner +=
-                  '<input class="ans-input" data-ex="' +
-                  ex.id +
-                  '" data-key="' +
-                  item.id +
-                  '" value="' +
-                  escapeAttr(displayVal) +
-                  '" placeholder="Nhập đáp án" />';
-              }
-
-              if (item.unitSuffix) {
-                inner += '<span class="unit-tag">' + escapeHtml(item.unitSuffix) + "</span>";
-              }
-              inner += "</div>";
-            });
-          }
-
-          if (exerciseResults[ex.id]) {
-            inner += renderSingleExerciseResult(exerciseResults[ex.id]);
-          }
-
-          card.innerHTML = inner;
-          elExercisesContainer.appendChild(card);
-        });
-
-        bindExerciseInputs(exercises);
-      }
-
-      function renderSingleExerciseResult(res) {
-        const cls = res.isCorrect ? "result-ok" : "result-err";
-        const statusText = res.isCorrect
-          ? "Đúng (" + res.score + "/" + res.total + ")"
-          : "Chưa đúng (" + res.score + "/" + res.total + ") – Đã lưu vào HỌC LẠI";
-        const detailLines = (res.details || [])
-          .map((d) => {
-            const mark = d.isCorrect ? "✓" : "✗";
-            const unit = d.unitSuffix ? " " + d.unitSuffix : "";
-            return (
-              mark +
-              " " +
-              escapeHtml(d.label || d.key) +
-              ": bạn nhập [" +
-              escapeHtml(String(d.user === undefined || d.user === "" ? "trống" : d.user)) +
-              "] · Đáp án: [" +
-              escapeHtml(String(d.expected)) +
-              escapeHtml(unit) +
-              "]"
-            );
-          })
-          .join("<br>");
-
-        return (
-          '<div class="result-box ' +
-          cls +
-          '"><strong>' +
-          statusText +
-          "</strong><br>" +
-          detailLines +
-          "</div>"
-        );
-      }
-
-      function bindExerciseInputs(exercises) {
-        exercises.forEach((ex) => {
-          if (ex.rendererType === "mcq") {
-            const radios = elExercisesContainer.querySelectorAll('input[name="mcq_' + ex.id + '"]');
-            radios.forEach((r) => {
-              r.addEventListener("change", function () {
-                userAnswers[ex.id] = r.value;
-              });
-            });
-            return;
-          }
-
-          const inputs = elExercisesContainer.querySelectorAll('input.ans-input[data-ex="' + ex.id + '"]');
-          inputs.forEach((inp) => {
-            inp.addEventListener("input", function () {
-              const key = inp.dataset.key;
-              const slotAttr = inp.dataset.slot;
-              if (slotAttr !== undefined) {
-                const slotIdx = Number(slotAttr);
-                const itemObj = (ex.items || []).find((it) => it.id === key);
-                const len = itemObj && itemObj.sequenceSlots ? itemObj.sequenceSlots : slotIdx + 1;
-                if (!Array.isArray(userAnswers[ex.id][key])) {
-                  userAnswers[ex.id][key] = new Array(len).fill("");
-                }
-                userAnswers[ex.id][key][slotIdx] = inp.value;
-              } else {
-                userAnswers[ex.id][key] = inp.value;
-              }
-            });
+        bar.querySelectorAll(".lesson-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentLessonIndex = Number(btn.dataset.lidx);
+            currentTietIndex = 0;
+            renderAll();
           });
         });
       }
 
-      function handleGradeAll() {
-        if (!grader) return;
-        const list = getCurrentLessons();
-        const lesson = list.find((l) => l.lessonId === activeLessonId);
-        if (!lesson) return;
+      function renderCurrentTiet() {
+        const lesson = BATCH.lessons[currentLessonIndex];
+        const tiets = lesson.tiets || [];
+        const tiet = tiets[currentTietIndex] || tiets[0];
 
-        const sessions = lesson.sessions || [];
-        const currentSession = sessions[activeSessionIdx] || sessions[0];
-        const exercises = currentSession ? currentSession.exercises || [] : [];
+        const tabsEl = document.getElementById("tietTabs");
+        tabsEl.innerHTML = tiets
+          .map(
+            (t, i) => `
+          <button class="tiet-tab ${i === currentTietIndex ? "active" : ""}" data-tidx="${i}" type="button">
+            ${t.name}
+          </button>
+        `
+          )
+          .join("");
 
-        let totalScore = 0;
-        let totalMax = 0;
-
-        exercises.forEach((ex) => {
-          const res = grader.gradeExercise(ex, userAnswers[ex.id]);
-          exerciseResults[ex.id] = res;
-          totalScore += res.score;
-          totalMax += res.total;
-
-          if (!res.isCorrect) {
-            reviewItems.set(ex.id, ex);
-          } else {
-            reviewItems.delete(ex.id);
-          }
+        tabsEl.querySelectorAll(".tiet-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            currentTietIndex = Number(tab.dataset.tidx);
+            renderCurrentTiet();
+          });
         });
 
-        updateBadges();
-        renderExercises(exercises);
+        const container = document.getElementById("exercisesContainer");
+        container.innerHTML = (tiet.exercises || [])
+          .map((ex) => {
+            const itemsHtml = (ex.items || [])
+              .map((item) => {
+                let controlHtml = "";
+                if (item.type === "choice") {
+                  controlHtml = `<div class="choice-group">${(item.options || [])
+                    .map(
+                      (opt) => `
+                    <label class="choice-pill">
+                      <input type="radio" name="${item.id}" value="${opt}" />
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}</div>`;
+                } else if (item.type === "sequence") {
+                  const count = item.count || (item.answers ? item.answers.length : 1);
+                  const boxes = Array.from({ length: count })
+                    .map(
+                      (_, k) => `
+                    <span class="input-wrap seq-input">
+                      <input type="text" data-seq="${item.id}" data-idx="${k}" placeholder="Ô ${k + 1}" autocomplete="off" />
+                      ${item.unit ? `<span class="unit-tag">${item.unit}</span>` : ""}
+                    </span>
+                  `
+                    )
+                    .join("");
+                  controlHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">${boxes}</div>`;
+                } else {
+                  controlHtml = `
+                    <span class="input-wrap">
+                      <input type="text" data-item="${item.id}" placeholder="${item.placeholder || "Nhập đáp án"}" autocomplete="off" />
+                      ${item.unit ? `<span class="unit-tag">${item.unit}</span>` : ""}
+                    </span>
+                  `;
+                }
 
-        elOverallResult.innerHTML =
-          '<div class="result-box ' +
-          (totalScore === totalMax ? "result-ok" : "result-err") +
-          '">Kết quả tiết này: <strong>' +
-          totalScore +
-          " / " +
-          totalMax +
-          "</strong> mục đúng.</div>";
+                return `
+                  <div class="item-row" data-item-card="${item.id}">
+                    <span class="item-label">${item.label || ""}</span>
+                    ${controlHtml}
+                    <div class="feedback" id="fb-${item.id}" style="display:none;width:100%;"></div>
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <div class="ex-card" id="card-${ex.id}">
+                <div class="ex-head">${ex.title}</div>
+                <div class="ex-prompt">${ex.prompt || ""}</div>
+                ${renderVisual(ex.visual)}
+                ${itemsHtml}
+                ${ex.bookRef ? `<div class="meta-info">Đối chiếu sách VBT: ${ex.bookRef}</div>` : ""}
+              </div>
+            `;
+          })
+          .join("");
+
+        document.getElementById("summaryBox").style.display = "none";
       }
 
-      function escapeHtml(str) {
-        return String(str === undefined || str === null ? "" : str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
+      function gradeTiet() {
+        const lesson = BATCH.lessons[currentLessonIndex];
+        const tiet = lesson.tiets[currentTietIndex];
+        let total = 0;
+        let correct = 0;
 
-      function escapeAttr(str) {
-        return escapeHtml(str).replace(/'/g, "&#39;");
-      }
-
-      document.getElementById("btn-term-1").addEventListener("click", function () {
-        currentTerm = 1;
-        activeLessonId = null;
-        document.getElementById("btn-term-1").classList.add("active");
-        document.getElementById("btn-term-2").classList.remove("active");
-        elWorkspace.style.display = "none";
-        renderLessonList();
-      });
-
-      document.getElementById("btn-term-2").addEventListener("click", function () {
-        currentTerm = 2;
-        activeLessonId = null;
-        document.getElementById("btn-term-2").classList.add("active");
-        document.getElementById("btn-term-1").classList.remove("active");
-        elWorkspace.style.display = "none";
-        renderLessonList();
-      });
-
-      document.getElementById("btn-back-lessons").addEventListener("click", function () {
-        elWorkspace.style.display = "none";
-      });
-
-      document.getElementById("btn-grade-all").addEventListener("click", handleGradeAll);
-
-      document.getElementById("btn-clear-form").addEventListener("click", function () {
-        const list = getCurrentLessons();
-        const lesson = list.find((l) => l.lessonId === activeLessonId);
-        if (!lesson) return;
-        const currentSession = (lesson.sessions || [])[activeSessionIdx];
-        if (!currentSession) return;
-        (currentSession.exercises || []).forEach((ex) => {
-          userAnswers[ex.id] = ex.rendererType === "mcq" ? "" : {};
-          delete exerciseResults[ex.id];
+        (tiet.exercises || []).forEach((ex) => {
+          (ex.items || []).forEach((item) => {
+            total++;
+            const rowEl = document.querySelector(`[data-item-card="${item.id}"]`);
+            const fbEl = document.getElementById(`fb-${item.id}`);
+            const res = gradeItem(item, rowEl);
+            fbEl.style.display = "block";
+            fbEl.className = `feedback ${res.status}`;
+            fbEl.textContent = res.message;
+            if (res.status === "ok") correct++;
+          });
         });
-        elOverallResult.innerHTML = "";
-        renderExercises(currentSession.exercises || []);
-      });
 
-      renderLessonList();
+        const sumEl = document.getElementById("summaryBox");
+        sumEl.style.display = "block";
+        sumEl.className = `summary-box ${correct === total && total > 0 ? "feedback ok" : "feedback warn"}`;
+        sumEl.textContent = `Kết quả ${lesson.code} – ${tiet.name}: Đúng ${correct}/${total} mục.`;
+      }
+
+      function resetTiet() {
+        const container = document.getElementById("exercisesContainer");
+        container.querySelectorAll('input[type="text"]').forEach((i) => (i.value = ""));
+        container.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+        container.querySelectorAll(".feedback").forEach((fb) => {
+          fb.style.display = "none";
+          fb.textContent = "";
+        });
+        document.getElementById("summaryBox").style.display = "none";
+      }
+
+      function renderAll() {
+        renderLessons();
+        renderCurrentTiet();
+      }
+
+      document.getElementById("gradeBtn").addEventListener("click", gradeTiet);
+      document.getElementById("resetBtn").addEventListener("click", resetTiet);
+
+      renderAll();
     })();
   </script>
 </body>
