@@ -3,758 +3,913 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán 4 – VBT Kết nối tri thức (Bài 1 – Bài 8)</title>
+  <title>TOÁN HỌC — KỲ 1</title>
   <style>
     :root {
       --bg: #f4f7fb;
       --card: #ffffff;
-      --ink: #162032;
-      --muted: #5c6b82;
-      --line: #d9e2ef;
-      --primary: #0f766e;
-      --primary-soft: #e6f4f1;
-      --ok: #15803d;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
       --ok-bg: #dcfce7;
-      --bad: #b91c1c;
-      --bad-bg: #fee2e2;
-      --warn: #b45309;
-      --warn-bg: #fef3c7;
-      --radius: 14px;
+      --ok-border: #16a34a;
+      --ok-text: #14532d;
+      --err-bg: #fee2e2;
+      --err-border: #dc2626;
+      --err-text: #7f1d1d;
+      --learned-bg: #dbeafe;
+      --learned-text: #1e40af;
+      --unlearned-bg: #f1f5f9;
+      --unlearned-text: #475569;
     }
 
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.5;
     }
 
     header {
-      background: linear-gradient(135deg, #0f766e, #1d4ed8);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 20px 24px;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
     }
 
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.35rem;
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    header p {
+    .brand-title {
       margin: 0;
-      font-size: 0.92rem;
-      opacity: 0.92;
+      font-size: 1.45rem;
+      letter-spacing: 0.5px;
+    }
+    .brand-sub {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
     }
 
     .container {
-      max-width: 1040px;
-      margin: 20px auto 60px;
-      padding: 0 16px;
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 18px 60px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
     }
 
-    .lesson-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      height: fit-content;
+      position: sticky;
+      top: 86px;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { position: static; }
+    }
+
+    .sidebar h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .week-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .week-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .week-item:hover { border-color: var(--primary); background: #f8fafc; }
+    .week-item.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+      background: #eff6ff;
+    }
+
+    .week-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .status-bar {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .status-learned {
+      background: var(--learned-bg);
+      color: var(--learned-text);
+    }
+    .status-unlearned {
+      background: var(--unlearned-bg);
+      color: var(--unlearned-text);
+    }
+
+    .main-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .lesson-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
       margin-bottom: 18px;
     }
 
-    .lesson-btn {
-      text-align: left;
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor: pointer;
-      color: var(--ink);
-      transition: all 0.15s ease;
+    .lesson-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
     }
 
-    .lesson-btn:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    .lesson-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
-    }
-
-    .lesson-btn .b-num {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-
-    .lesson-btn .b-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-
-    .tiet-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tiet-tab {
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      color: var(--ink);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-weight: 600;
+    .lesson-meta {
       font-size: 0.88rem;
-      cursor: pointer;
+      color: var(--muted);
     }
 
-    .tiet-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .score-banner {
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
     }
 
-    .ex-card {
-      border: 1px solid var(--line);
+    .question-card {
+      border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       background: #fff;
+      transition: all 0.2s ease;
+    }
+    .question-card.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      border-width: 2px;
+    }
+    .question-card.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      border-width: 2px;
     }
 
-    .ex-head {
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .q-badge {
       font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 6px;
-      color: #0f172a;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
     }
+    .q-result-tag {
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .correct .q-result-tag { background: #16a34a; color: #fff; }
+    .wrong .q-result-tag { background: #dc2626; color: #fff; }
 
-    .ex-prompt {
-      color: #334155;
-      margin-bottom: 12px;
+    .q-prompt {
+      font-weight: 600;
+      margin-bottom: 10px;
       white-space: pre-line;
     }
 
     .visual-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
       background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
       overflow-x: auto;
     }
 
-    .meta-info {
-      font-size: 0.88rem;
-      color: #1e3a8a;
-      background: #eff6ff;
-      border-left: 3px solid #2563eb;
-      padding: 8px 12px;
-      border-radius: 6px;
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
       margin-top: 8px;
     }
 
-    .item-row {
+    .option-label {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px 12px;
-      margin-bottom: 10px;
-      padding: 8px 10px;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      background: #f8fafc;
-    }
-
-    .item-label {
-      font-weight: 600;
-      min-width: 150px;
-      color: #1e293b;
-    }
-
-    .input-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       background: #fff;
-      border: 1.5px solid #cbd5e1;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 4px 8px;
     }
 
-    .input-wrap input[type="text"] {
-      border: none;
+    .field-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .ans-input {
+      width: 130px;
+      padding: 6px 9px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #fff;
+    }
+    .ans-input:focus {
       outline: none;
-      font-size: 0.96rem;
-      width: 140px;
-      color: var(--ink);
-      background: transparent;
-    }
-
-    .input-wrap.seq-input input[type="text"] {
-      width: 82px;
-      text-align: center;
+      border-color: var(--primary);
     }
 
     .unit-tag {
       font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-weight: 700;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 3px 7px;
+      border-radius: 5px;
       white-space: nowrap;
     }
 
-    .choice-group {
+    .word-steps-box {
+      margin-top: 10px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .word-steps-box textarea {
+      width: 100%;
+      min-height: 78px;
+      padding: 9px 11px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .solution-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #ffffff;
+      border-left: 4px solid #dc2626;
+      color: var(--err-text);
+    }
+    .solution-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: #b91c1c;
+    }
+    .solution-box ol {
+      margin: 4px 0 6px 18px;
+      padding: 0;
+    }
+    .solution-final {
+      font-weight: 700;
+      color: #14532d;
+      background: #dcfce7;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .review-remove-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      border-radius: 8px;
+      color: #065f46;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .choice-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 6px 12px;
-      cursor: pointer;
-      background: #fff;
-      font-size: 0.92rem;
-    }
-
-    .choice-pill input {
-      margin: 0;
-      accent-color: var(--primary);
-    }
-
-    .feedback {
-      margin-top: 8px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .feedback.ok {
-      background: var(--ok-bg);
-      color: var(--ok);
-    }
-
-    .feedback.bad {
-      background: var(--bad-bg);
-      color: var(--bad);
-    }
-
-    .feedback.warn {
-      background: var(--warn-bg);
-      color: var(--warn);
-    }
-
-    .actions {
+    .submit-area {
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 12px;
+      align-items: center;
     }
 
-    button.primary-btn {
+    .btn-primary {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
+      padding: 12px 24px;
+      border-radius: 9px;
+      font-size: 1rem;
       font-weight: 700;
-      font-size: 0.95rem;
       cursor: pointer;
     }
+    .btn-primary:hover { background: var(--primary-dark); }
 
-    button.secondary-btn {
-      background: #e2e8f0;
-      color: #0f172a;
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
     }
+    .btn-accent:hover { opacity: 0.92; }
 
-    .summary-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      display: none;
-    }
-
+    /* Que diêm trực quan */
     .matchstick-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 16px;
       align-items: center;
-      justify-content: center;
+      padding: 6px;
     }
+    .match-digit {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #b45309;
+      letter-spacing: 2px;
+    }
+
+    table.book-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    table.book-table th, table.book-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    table.book-table th { background: #e2e8f0; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Vở bài tập Toán 4 (Tập 1 – Kết nối tri thức) · Bài 1 – Bài 8</h1>
-    <p>Chấm thông minh không chấm oan (5000 / 5 000 / 5 0 00, đơn vị để ngoài, tách từng ô dãy số) · Que diêm &amp; hình vẽ bám sát sách</p>
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">TOÁN HỌC</h1>
+        <div class="brand-sub">KỲ 1 — Vở bài tập Toán 4 (Tập một) • Bài 1 – Bài 8</div>
+      </div>
+      <div class="mode-switch">
+        <button id="btnModeReview" class="mode-btn active" onclick="switchMode('review')">ÔN TẬP</button>
+        <button id="btnModeRetry" class="mode-btn" onclick="switchMode('retry')">HỌC LẠI (<span id="retryCount">0</span>)</button>
+      </div>
+    </div>
   </header>
 
   <div class="container">
-    <div id="lessonBar" class="lesson-bar"></div>
+    <aside class="sidebar">
+      <h2 id="sidebarTitle">Danh sách Ôn tập (Bài 1 – Bài 8)</h2>
+      <div id="sidebarList" class="week-list"></div>
+    </aside>
 
-    <div class="panel">
-      <div id="tietTabs" class="tiet-tabs"></div>
-      <div id="exercisesContainer"></div>
-
-      <div class="actions">
-        <button class="primary-btn" id="gradeBtn" type="button">Chấm bài tiết này</button>
-        <button class="secondary-btn" id="resetBtn" type="button">Xóa đáp án đã nhập</button>
-      </div>
-      <div id="summaryBox" class="summary-box"></div>
-    </div>
+    <main class="main-panel" id="mainPanel"></main>
   </div>
 
-  <script src="./batch-1.js"></script>
+  <script src="batch-1.js"></script>
   <script>
-    (function () {
-      const BATCH = window.VBT_BATCH_1;
-      if (!BATCH || !Array.isArray(BATCH.lessons)) {
-        document.getElementById("exercisesContainer").innerHTML =
-          '<div class="feedback bad">Không tìm thấy dữ liệu <code>batch-1.js</code>. Hãy đặt <code>batch-1.js</code> cùng thư mục với <code>index.html</code>.</div>';
-        return;
+    const STORAGE_KEY = "toan4_ky1_batch1_state_v1";
+
+    let state = {
+      mode: "review", // "review" | "retry"
+      selectedLessonId: null,
+      learnedLessons: {}, // { [lessonId]: true }
+      retryQueue: [], // array of { lessonId, questionId, clearedChecked }
+      lastGrading: {} // { [lessonId]: { correctCount, totalCount, results: { [qid]: boolean } } }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign({}, state, parsed);
+        }
+      } catch (e) {}
+      const lessons = getAllLessons();
+      if (!state.selectedLessonId && lessons.length > 0) {
+        state.selectedLessonId = lessons[0].id;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getAllLessons() {
+      return Array.isArray(window.BATCH_1_LESSONS) ? window.BATCH_1_LESSONS : [];
+    }
+
+    function getQuestionById(lessonId, qId) {
+      const lesson = getAllLessons().find(l => l.id === lessonId);
+      if (!lesson) return null;
+      return lesson.questions.find(q => q.id === qId) || null;
+    }
+
+    // Hệ thống chấm đáp án thông minh, chống chấm oan
+    function normalizeNumberText(str) {
+      if (str === undefined || str === null) return "";
+      let s = String(str).trim().toLowerCase();
+      // Loại bỏ các ký tự phân cách hàng nghìn hoặc khoảng trắng xen giữa chữ số: "5 000", "5 0 00", "5.000", "5,000"
+      s = s.replace(/\s+/g, "");
+      // Nếu dạng dấu chấm/phẩy ngăn cách nghìn (vd 5.000 hoặc 183.730) thì bỏ dấu ngăn cách nghìn
+      if (/^-?\d{1,3}([.,]\d{3})+$/.test(s)) {
+        s = s.replace(/[.,]/g, "");
+      }
+      // Chuẩn hóa dấu so sánh
+      s = s.replace(/＝/g, "=").replace(/＞/g, ">").replace(/＜/g, "<");
+      return s;
+    }
+
+    function isAnswerMatch(userVal, acceptedList) {
+      const uNorm = normalizeNumberText(userVal);
+      if (!uNorm) return false;
+      return acceptedList.some(ans => normalizeNumberText(ans) === uNorm);
+    }
+
+    function evaluateQuestion(q) {
+      if (q.type === "mcq") {
+        const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        const val = checked ? checked.value : "";
+        return val === q.correctOption;
       }
 
-      let currentLessonIndex = 0;
-      let currentTietIndex = 0;
-
-      // Bỏ dấu tiếng Việt & chuẩn hóa khoảng trắng/ký tự
-      function stripDiacritics(str) {
-        return String(str || "")
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/đ/g, "d")
-          .replace(/Đ/g, "D");
-      }
-
-      function normalizeText(str) {
-        return stripDiacritics(String(str || ""))
-          .toLowerCase()
-          .replace(/[.,;:!?()"'’“”`~^*_=+\-–—/\\|<>[\]{}]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-      }
-
-      // Chuẩn hóa số thông minh: "5000", "5 000", "5 0 00", "5.000" -> "5000"
-      function normalizeNumberToken(raw, unit) {
-        let s = stripDiacritics(String(raw || "")).toLowerCase().trim();
-        if (!s) return "";
-
-        if (unit) {
-          const uNorm = stripDiacritics(String(unit)).toLowerCase().trim();
-          if (uNorm && s.endsWith(uNorm)) {
-            s = s.slice(0, s.length - uNorm.length).trim();
-          }
-          // Xử lý các biến thể phổ biến như "kg", "km", "cm", "dm", "m", "l", "dong", "d", "do", "°", "nam", "the ki"
-          s = s.replace(/\b(kg|ki-lo-gam|kilogam|km|cm|dm|mm|m2|cm2|dm2|mm2|m|l|lit|dong|d|con|goc|nam|the ki|tuoi|nguoi|quyen sach|may tinh|yen|ta|tan|phut|giay|tuan)\b$/i, "").trim();
-        }
-
-        // Loại bỏ khoảng trắng và dấu phân cách hàng nghìn nếu chỉ gồm chữ số và dấu phân cách
-        const compact = s.replace(/[\s._]/g, "");
-        if (/^-?\d+$/.test(compact)) {
-          return String(Number(compact)); // bỏ số 0 đầu vô nghĩa như "005" -> "5", giữ "0" -> "0"
-        }
-        return normalizeText(s);
-      }
-
-      function isSingleAnswerMatch(userVal, expected, opts = {}) {
-        const uRaw = String(userVal || "").trim();
-        if (!uRaw) return { status: "empty" };
-
-        const candidates = Array.isArray(expected) ? expected : [expected];
-        const unit = opts.unit || "";
-
-        for (const exp of candidates) {
-          const expStr = String(exp).trim();
-          const uNum = normalizeNumberToken(uRaw, unit);
-          const eNum = normalizeNumberToken(expStr, unit);
-
-          // So sánh số / chuỗi đã bỏ khoảng trắng tách số
-          if (uNum !== "" && eNum !== "" && uNum === eNum) {
-            return { status: "ok" };
-          }
-
-          // So sánh chữ/câu đã bỏ dấu & chuẩn hóa khoảng trắng
-          const uTxt = normalizeText(uRaw);
-          const eTxt = normalizeText(expStr);
-          if (uTxt && eTxt && uTxt === eTxt) {
-            return { status: "ok" };
-          }
-
-          // Cho phép gõ dính nhau nếu bỏ hết khoảng trắng ở cả hai phía (vd: "bon muoi mot nghin" vs "bonmuoimotnghin")
-          if (uTxt.replace(/\s+/g, "") && uTxt.replace(/\s+/g, "") === eTxt.replace(/\s+/g, "")) {
-            return { status: "ok" };
-          }
-        }
-
-        return { status: "bad" };
-      }
-
-      function gradeItem(item, containerEl) {
-        if (item.type === "choice") {
-          const checked = containerEl.querySelector(`input[name="${item.id}"]:checked`);
-          if (!checked) return { status: "empty", message: "Chưa chọn đáp án." };
-          const ok = normalizeText(checked.value) === normalizeText(item.answer);
-          return ok
-            ? { status: "ok", message: "Chính xác!" }
-            : { status: "bad", message: `Chưa đúng. Đáp án đúng: ${item.answer}` };
-        }
-
-        if (item.type === "sequence") {
-          const inputs = Array.from(containerEl.querySelectorAll(`input[data-seq="${item.id}"]`));
-          const userVals = inputs.map((inp) => inp.value.trim());
-          if (userVals.every((v) => v === "")) {
-            return { status: "empty", message: "Chưa điền dãy số." };
-          }
-
-          const expectedList = item.answers; // mảng từng ô theo thứ tự
-          if (item.unordered) {
-            const nonEmpty = userVals.filter((v) => v !== "");
-            if (nonEmpty.length !== expectedList.length) {
-              return {
-                status: "bad",
-                message: `Cần điền đủ ${expectedList.length} mục (chưa phân biệt thứ tự). Đáp án: ${expectedList.join(", ")}`
-              };
-            }
-            const pool = expectedList.map((e) => ({ exp: e, used: false }));
-            for (const uv of nonEmpty) {
-              const found = pool.find((p) => !p.used && isSingleAnswerMatch(uv, p.exp, { unit: item.unit }).status === "ok");
-              if (!found) {
-                return {
-                  status: "bad",
-                  message: `Có mục chưa khớp. Các đáp án đúng: ${expectedList.join(", ")}`
-                };
-              }
-              found.used = true;
-            }
-            return { status: "ok", message: "Chính xác!" };
-          }
-
-          // Chấm từng ô theo thứ tự để không chấm oan cả dãy
-          let wrongCount = 0;
-          const details = [];
-          expectedList.forEach((expItem, idx) => {
-            const res = isSingleAnswerMatch(userVals[idx] || "", expItem, { unit: item.unit });
-            if (res.status !== "ok") {
-              wrongCount++;
-              details.push(`Ô ${idx + 1}: ${Array.isArray(expItem) ? expItem.join(" / ") : expItem}`);
-            }
-          });
-
-          if (wrongCount === 0) {
-            return { status: "ok", message: "Chính xác!" };
-          }
-          return {
-            status: "bad",
-            message: `Chưa đúng ở ${wrongCount}/${expectedList.length} ô (${details.join("; ")})`
-          };
-        }
-
-        // Mặc định: text / number
-        const inp = containerEl.querySelector(`input[data-item="${item.id}"]`);
-        const res = isSingleAnswerMatch(inp ? inp.value : "", item.answer, { unit: item.unit });
-        if (res.status === "empty") return { status: "empty", message: "Chưa nhập đáp án." };
-        if (res.status === "ok") return { status: "ok", message: "Chính xác!" };
-        const disp = Array.isArray(item.answer) ? item.answer.join(" hoặc ") : item.answer;
-        return {
-          status: "bad",
-          message: `Chưa đúng. Đáp án tham khảo: ${disp}${item.unit ? " " + item.unit : ""}`
-        };
-      }
-
-      // Vẽ que diêm dạng 7 đoạn giống trên thẻ/que diêm trong sách
-      function renderMatchsticks(digitsStr) {
-        // Các đoạn a,b,c,d,e,f,g theo chuẩn 7-segment
-        const segMap = {
-          "0": ["a", "b", "c", "d", "e", "f"],
-          "1": ["b", "c"],
-          "2": ["a", "b", "g", "e", "d"],
-          "3": ["a", "b", "g", "c", "d"],
-          "4": ["f", "g", "b", "c"],
-          "5": ["a", "f", "g", "c", "d"],
-          "6": ["a", "f", "g", "e", "c", "d"],
-          "7": ["a", "b", "c"],
-          "8": ["a", "b", "c", "d", "e", "f", "g"],
-          "9": ["a", "b", "c", "d", "f", "g"]
-        };
-
-        const stickRects = {
-          a: { x: 14, y: 6, w: 32, h: 6, rot: 0 },
-          d: { x: 14, y: 88, w: 32, h: 6, rot: 0 },
-          g: { x: 14, y: 47, w: 32, h: 6, rot: 0 },
-          f: { x: 6, y: 14, w: 6, h: 30, rot: 0 },
-          e: { x: 6, y: 56, w: 6, h: 30, rot: 0 },
-          b: { x: 48, y: 14, w: 6, h: 30, rot: 0 },
-          c: { x: 48, y: 56, w: 6, h: 30, rot: 0 }
-        };
-
-        const chars = String(digitsStr).split("");
-        const svgs = chars.map((ch) => {
-          const active = new Set(segMap[ch] || []);
-          const sticksHtml = Object.keys(stickRects)
-            .filter((k) => active.has(k))
-            .map((k) => {
-              const r = stickRects[k];
-              return `
-                <g>
-                  <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="3" fill="#eab308" stroke="#92400e" stroke-width="1" />
-                  <circle cx="${r.x + (r.w >= r.h ? r.w - 3 : r.w / 2)}" cy="${r.y + (r.w >= r.h ? r.h / 2 : 3)}" r="3.4" fill="#dc2626" />
-                </g>
-              `;
-            })
-            .join("");
-
-          return `<svg width="60" height="100" viewBox="0 0 60 100" aria-label="Que diêm số ${ch}">${sticksHtml}</svg>`;
-        });
-
-        return `<div class="matchstick-row">${svgs.join("")}</div>`;
-      }
-
-      // Vẽ hình học / đồng hồ / tia số sạch sẽ bám sát sách; tranh phức tạp bỏ vẽ tranh, chỉ hiện số liệu & nhãn
-      function renderVisual(visual) {
-        if (!visual) return "";
-
-        if (visual.kind === "matchsticks") {
-          return `<div class="visual-box">${renderMatchsticks(visual.digits)}</div>`;
-        }
-
-        if (visual.kind === "complex_scene") {
-          const rows = (visual.facts || [])
-            .map((f) => `<li><strong>${f.label}:</strong> ${f.value}</li>`)
-            .join("");
-          return `
-            <div class="visual-box">
-              <div style="font-weight:700;color:#334155;margin-bottom:4px;">${visual.title || "Dữ liệu trên hình (bỏ qua tranh minh họa phức tạp):"}</div>
-              <ul style="margin:4px 0 0 18px;padding:0;">${rows}</ul>
-            </div>
-          `;
-        }
-
-        if (visual.kind === "clock") {
-          const hour = visual.hour || 12;
-          const minute = visual.minute || 0;
-          const hourAngle = ((hour % 12) + minute / 60) * 30;
-          const minAngle = minute * 6;
-          return `
-            <div class="visual-box" style="text-align:center;">
-              <svg width="140" height="140" viewBox="0 0 140 140">
-                <circle cx="70" cy="70" r="62" fill="#fff" stroke="#0284c7" stroke-width="5" />
-                <line x1="70" y1="70" x2="70" y2="34" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" transform="rotate(${hourAngle} 70 70)" />
-                <line x1="70" y1="70" x2="70" y2="20" stroke="#0284c7" stroke-width="3" stroke-linecap="round" transform="rotate(${minAngle} 70 70)" />
-                <circle cx="70" cy="70" r="4.5" fill="#0f172a" />
-                <text x="65" y="20" font-size="11" font-weight="700" fill="#334155">12</text>
-                <text x="118" y="74" font-size="11" font-weight="700" fill="#334155">3</text>
-                <text x="67" y="128" font-size="11" font-weight="700" fill="#334155">6</text>
-                <text x="16" y="74" font-size="11" font-weight="700" fill="#334155">9</text>
-              </svg>
-              <div style="font-size:0.88rem;font-weight:600;color:#0369a1;">${visual.caption || ""}</div>
-            </div>
-          `;
-        }
-
-        if (visual.kind === "folded_square_step5") {
-          // Hình thu được sau bước 5 (Bài 8 - Tiết 3 - Bài 4, trang 32 VBT):
-          // Đáy dưới là cạnh thẳng ngang (2 góc vuông ở 2 đầu đáy), đỉnh nhô lên tạo 2 góc tù ở 2 bên.
-          return `
-            <div class="visual-box" style="text-align:center;">
-              <svg width="220" height="145" viewBox="0 0 220 145">
-                <polygon points="45,115 175,115 190,62 110,20 30,62" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5" />
-                <line x1="30" y1="62" x2="110" y2="115" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" />
-                <line x1="190" y1="62" x2="110" y2="115" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" />
-                <polyline points="45,103 57,103 57,115" fill="none" stroke="#dc2626" stroke-width="1.8" />
-                <polyline points="175,103 163,103 163,115" fill="none" stroke="#dc2626" stroke-width="1.8" />
-              </svg>
-              <div style="font-size:0.86rem;color:#334155;">Mô phỏng hình tờ giấy sau Bước 5 (sách trang 32)</div>
-            </div>
-          `;
-        }
-
-        return "";
-      }
-
-      function renderLessons() {
-        const bar = document.getElementById("lessonBar");
-        bar.innerHTML = BATCH.lessons
-          .map(
-            (lesson, idx) => `
-          <button class="lesson-btn ${idx === currentLessonIndex ? "active" : ""}" data-lidx="${idx}" type="button">
-            <div class="b-num">${lesson.code}</div>
-            <div class="b-title">${lesson.title}</div>
-          </button>
-        `
-          )
-          .join("");
-
-        bar.querySelectorAll(".lesson-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            currentLessonIndex = Number(btn.dataset.lidx);
-            currentTietIndex = 0;
-            renderAll();
-          });
+      if (q.type === "fields") {
+        if (!Array.isArray(q.fields) || q.fields.length === 0) return true;
+        return q.fields.every((f, idx) => {
+          const el = document.getElementById(`inp_${q.id}_${idx}`);
+          return isAnswerMatch(el ? el.value : "", f.accepted);
         });
       }
 
-      function renderCurrentTiet() {
-        const lesson = BATCH.lessons[currentLessonIndex];
-        const tiets = lesson.tiets || [];
-        const tiet = tiets[currentTietIndex] || tiets[0];
+      if (q.type === "word_problem") {
+        const el = document.getElementById(`ans_final_${q.id}`);
+        return isAnswerMatch(el ? el.value : "", q.finalAccepted);
+      }
 
-        const tabsEl = document.getElementById("tietTabs");
-        tabsEl.innerHTML = tiets
-          .map(
-            (t, i) => `
-          <button class="tiet-tab ${i === currentTietIndex ? "active" : ""}" data-tidx="${i}" type="button">
-            ${t.name}
-          </button>
-        `
-          )
-          .join("");
+      return true;
+    }
 
-        tabsEl.querySelectorAll(".tiet-tab").forEach((tab) => {
-          tab.addEventListener("click", () => {
-            currentTietIndex = Number(tab.dataset.tidx);
-            renderCurrentTiet();
-          });
+    function addToRetryQueue(lessonId, questionId) {
+      const exists = state.retryQueue.some(item => item.lessonId === lessonId && item.questionId === questionId);
+      if (!exists) {
+        state.retryQueue.push({
+          lessonId,
+          questionId,
+          clearedChecked: false
         });
+      } else {
+        state.retryQueue.forEach(item => {
+          if (item.lessonId === lessonId && item.questionId === questionId) {
+            item.clearedChecked = false;
+          }
+        });
+      }
+    }
 
-        const container = document.getElementById("exercisesContainer");
-        container.innerHTML = (tiet.exercises || [])
-          .map((ex) => {
-            const itemsHtml = (ex.items || [])
-              .map((item) => {
-                let controlHtml = "";
-                if (item.type === "choice") {
-                  controlHtml = `<div class="choice-group">${(item.options || [])
-                    .map(
-                      (opt) => `
-                    <label class="choice-pill">
-                      <input type="radio" name="${item.id}" value="${opt}" />
-                      <span>${opt}</span>
-                    </label>
-                  `
-                    )
-                    .join("")}</div>`;
-                } else if (item.type === "sequence") {
-                  const count = item.count || (item.answers ? item.answers.length : 1);
-                  const boxes = Array.from({ length: count })
-                    .map(
-                      (_, k) => `
-                    <span class="input-wrap seq-input">
-                      <input type="text" data-seq="${item.id}" data-idx="${k}" placeholder="Ô ${k + 1}" autocomplete="off" />
-                      ${item.unit ? `<span class="unit-tag">${item.unit}</span>` : ""}
-                    </span>
-                  `
-                    )
-                    .join("");
-                  controlHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">${boxes}</div>`;
-                } else {
-                  controlHtml = `
-                    <span class="input-wrap">
-                      <input type="text" data-item="${item.id}" placeholder="${item.placeholder || "Nhập đáp án"}" autocomplete="off" />
-                      ${item.unit ? `<span class="unit-tag">${item.unit}</span>` : ""}
-                    </span>
-                  `;
-                }
+    function gradeCurrentLesson() {
+      const lessons = getAllLessons();
+      const lesson = lessons.find(l => l.id === state.selectedLessonId);
+      if (!lesson) return;
 
-                return `
-                  <div class="item-row" data-item-card="${item.id}">
-                    <span class="item-label">${item.label || ""}</span>
-                    ${controlHtml}
-                    <div class="feedback" id="fb-${item.id}" style="display:none;width:100%;"></div>
-                  </div>
-                `;
-              })
-              .join("");
+      let correctCount = 0;
+      const results = {};
 
+      lesson.questions.forEach(q => {
+        const isOk = evaluateQuestion(q);
+        results[q.id] = isOk;
+        if (isOk) {
+          correctCount += 1;
+        } else {
+          addToRetryQueue(lesson.id, q.id);
+        }
+      });
+
+      state.learnedLessons[lesson.id] = true;
+      state.lastGrading[lesson.id] = {
+        correctCount,
+        totalCount: lesson.questions.length,
+        results
+      };
+
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function gradeRetryQuestions() {
+      const results = {};
+      let correctCount = 0;
+
+      state.retryQueue.forEach(item => {
+        const q = getQuestionById(item.lessonId, item.questionId);
+        if (!q) return;
+        const isOk = evaluateQuestion(q);
+        results[`${item.lessonId}__${item.questionId}`] = isOk;
+        if (isOk) {
+          correctCount += 1;
+        } else {
+          item.clearedChecked = false;
+        }
+      });
+
+      state.lastGrading["__RETRY__"] = {
+        correctCount,
+        totalCount: state.retryQueue.length,
+        results
+      };
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleClearRetryItem(idx, checked) {
+      if (state.retryQueue[idx]) {
+        state.retryQueue[idx].clearedChecked = checked;
+        saveState();
+      }
+    }
+
+    function saveClearedRetryItems() {
+      state.retryQueue = state.retryQueue.filter(item => !item.clearedChecked);
+      saveState();
+      render();
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      saveState();
+      render();
+    }
+
+    function selectLesson(lessonId) {
+      state.selectedLessonId = lessonId;
+      saveState();
+      render();
+    }
+
+    function renderVisual(visual) {
+      if (!visual) return "";
+      if (visual.kind === "matchsticks") {
+        const digitsHtml = visual.digits.map(d => `<span class="match-digit">${d}</span>`).join("");
+        return `<div class="visual-box"><div class="matchstick-row">${digitsHtml}</div></div>`;
+      }
+      if (visual.kind === "svg") {
+        return `<div class="visual-box">${visual.svg}</div>`;
+      }
+      if (visual.kind === "table") {
+        const ths = visual.headers.map(h => `<th>${h}</th>`).join("");
+        const trs = visual.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+        return `<div class="visual-box"><table class="book-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+      }
+      if (visual.kind === "note") {
+        return `<div class="visual-box">${visual.html}</div>`;
+      }
+      return "";
+    }
+
+    function renderQuestionCard(q, opts = {}) {
+      const { gradingOk = null, showClearCheckbox = false, clearChecked = false, clearIdx = -1, cardKey = "" } = opts;
+      let cardClass = "question-card";
+      let tagHtml = "";
+      if (gradingOk === true) {
+        cardClass += " correct";
+        tagHtml = `<span class="q-result-tag">ĐÚNG</span>`;
+      } else if (gradingOk === false) {
+        cardClass += " wrong";
+        tagHtml = `<span class="q-result-tag">SAI</span>`;
+      }
+
+      let bodyHtml = "";
+      if (q.type === "mcq") {
+        bodyHtml = `<div class="options-grid">` + q.options.map(opt => `
+          <label class="option-label">
+            <input type="radio" name="q_${q.id}" value="${opt.key}" />
+            <span><strong>${opt.key}.</strong> ${opt.text}</span>
+          </label>
+        `).join("") + `</div>`;
+      } else if (q.type === "fields") {
+        bodyHtml = `<div class="fields-grid">` + q.fields.map((f, idx) => `
+          <div class="field-row">
+            <span class="field-label">${f.label}</span>
+            <input type="text" class="ans-input" id="inp_${q.id}_${idx}" placeholder="Điền đáp án" />
+            ${f.unit ? `<span class="unit-tag">${f.unit}</span>` : ""}
+          </div>
+        `).join("") + `</div>`;
+      } else if (q.type === "word_problem") {
+        bodyHtml = `
+          <div class="word-steps-box">
+            <label for="steps_${q.id}"><strong>Các bước giải của em:</strong></label>
+            <textarea id="steps_${q.id}" placeholder="Viết các bước tính / lời giải của em tại đây..."></textarea>
+            <div class="field-row" style="max-width: 340px;">
+              <span class="field-label">Đáp án:</span>
+              <input type="text" class="ans-input" id="ans_final_${q.id}" placeholder="Nhập số" />
+              ${q.unit ? `<span class="unit-tag">${q.unit}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      let solHtml = "";
+      if (gradingOk === false && Array.isArray(q.steps)) {
+        const stepsLi = q.steps.map(s => `<li>${s}</li>`).join("");
+        solHtml = `
+          <div class="solution-box">
+            <h4>Hướng dẫn cách làm từng bước:</h4>
+            <ol>${stepsLi}</ol>
+            <div class="solution-final">Đáp án đúng: ${q.answerDisplay}</div>
+          </div>
+        `;
+      }
+
+      let clearHtml = "";
+      if (showClearCheckbox && gradingOk === true) {
+        clearHtml = `
+          <div class="review-remove-box">
+            <input type="checkbox" id="clear_chk_${clearIdx}" ${clearChecked ? "checked" : ""} onchange="toggleClearRetryItem(${clearIdx}, this.checked)" />
+            <label for="clear_chk_${clearIdx}">Tích bỏ học lại câu này (đã làm đúng)</label>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="${cardClass}" data-key="${cardKey}">
+          <div class="q-header">
+            <span class="q-badge">${q.label}</span>
+            ${tagHtml}
+          </div>
+          <div class="q-prompt">${q.prompt}</div>
+          ${renderVisual(q.visual)}
+          ${bodyHtml}
+          ${solHtml}
+          ${clearHtml}
+        </article>
+      `;
+    }
+
+    function renderSidebar() {
+      const listEl = document.getElementById("sidebarList");
+      const titleEl = document.getElementById("sidebarTitle");
+      const lessons = getAllLessons();
+
+      if (state.mode === "review") {
+        titleEl.textContent = "ÔN TẬP — Theo tuần & bài (Bài 1 – Bài 8)";
+        listEl.innerHTML = lessons.map(l => {
+          const isLearned = !!state.learnedLessons[l.id];
+          const isSelected = l.id === state.selectedLessonId;
+          return `
+            <button class="week-item ${isSelected ? "selected" : ""}" onclick="selectLesson('${l.id}')">
+              <div class="week-item-top">
+                <span>${l.weekLabel} • ${l.shortTitle}</span>
+                <span>Trang ${l.bookPages}</span>
+              </div>
+              <span class="status-bar ${isLearned ? "status-learned" : "status-unlearned"}">
+                ${isLearned ? "Đã học" : "Chưa học"}
+              </span>
+            </button>
+          `;
+        }).join("");
+      } else {
+        titleEl.textContent = "HỌC LẠI — Danh sách câu làm sai";
+        if (state.retryQueue.length === 0) {
+          listEl.innerHTML = `<div class="lesson-meta">Chưa có câu hỏi nào cần học lại.</div>`;
+        } else {
+          listEl.innerHTML = state.retryQueue.map((item, idx) => {
+            const l = lessons.find(x => x.id === item.lessonId);
+            const q = getQuestionById(item.lessonId, item.questionId);
             return `
-              <div class="ex-card" id="card-${ex.id}">
-                <div class="ex-head">${ex.title}</div>
-                <div class="ex-prompt">${ex.prompt || ""}</div>
-                ${renderVisual(ex.visual)}
-                ${itemsHtml}
-                ${ex.bookRef ? `<div class="meta-info">Đối chiếu sách VBT: ${ex.bookRef}</div>` : ""}
+              <div class="week-item">
+                <div class="week-item-top">
+                  <span>${l ? l.shortTitle : item.lessonId}</span>
+                  <span>#${idx + 1}</span>
+                </div>
+                <div class="lesson-meta">${q ? q.label : item.questionId}</div>
+                <span class="status-bar status-unlearned">${item.clearedChecked ? "Đã tích bỏ (chờ lưu)" : "Cần làm lại"}</span>
               </div>
             `;
-          })
-          .join("");
-
-        document.getElementById("summaryBox").style.display = "none";
+          }).join("");
+        }
       }
+    }
 
-      function gradeTiet() {
-        const lesson = BATCH.lessons[currentLessonIndex];
-        const tiet = lesson.tiets[currentTietIndex];
-        let total = 0;
-        let correct = 0;
+    function renderMain() {
+      const mainEl = document.getElementById("mainPanel");
+      const lessons = getAllLessons();
 
-        (tiet.exercises || []).forEach((ex) => {
-          (ex.items || []).forEach((item) => {
-            total++;
-            const rowEl = document.querySelector(`[data-item-card="${item.id}"]`);
-            const fbEl = document.getElementById(`fb-${item.id}`);
-            const res = gradeItem(item, rowEl);
-            fbEl.style.display = "block";
-            fbEl.className = `feedback ${res.status}`;
-            fbEl.textContent = res.message;
-            if (res.status === "ok") correct++;
+      if (state.mode === "review") {
+        const lesson = lessons.find(l => l.id === state.selectedLessonId) || lessons[0];
+        if (!lesson) {
+          mainEl.innerHTML = "<p>Không có dữ liệu bài học.</p>";
+          return;
+        }
+        const g = state.lastGrading[lesson.id];
+        const isLearned = !!state.learnedLessons[lesson.id];
+
+        const bannerHtml = g
+          ? `<div class="score-banner">Kết quả chấm bài: ${g.correctCount}/${g.totalCount}</div>`
+          : "";
+
+        const qHtml = lesson.questions.map(q => {
+          const ok = g && Object.prototype.hasOwnProperty.call(g.results, q.id) ? g.results[q.id] : null;
+          return renderQuestionCard(q, { gradingOk: ok, cardKey: q.id });
+        }).join("");
+
+        mainEl.innerHTML = `
+          <div class="lesson-header">
+            <div>
+              <h2 class="lesson-title">${lesson.weekLabel}: ${lesson.title}</h2>
+              <div class="lesson-meta">VBT Toán 4 Tập 1 • Trang sách: ${lesson.bookPages} • Tổng số câu: ${lesson.questions.length}</div>
+            </div>
+            <span class="status-bar ${isLearned ? "status-learned" : "status-unlearned"}">
+              ${isLearned ? "Đã học" : "Chưa học"}
+            </span>
+          </div>
+          ${bannerHtml}
+          ${qHtml}
+          <div class="submit-area">
+            <button class="btn-primary" onclick="gradeCurrentLesson()">Chấm bài</button>
+          </div>
+        `;
+      } else {
+        const g = state.lastGrading["__RETRY__"];
+        const bannerHtml = g
+          ? `<div class="score-banner">Kết quả làm lại: ${g.correctCount}/${g.totalCount}</div>`
+          : "";
+
+        if (state.retryQueue.length === 0) {
+          mainEl.innerHTML = `
+            <div class="lesson-header">
+              <h2 class="lesson-title">HỌC LẠI</h2>
+            </div>
+            ${bannerHtml}
+            <p>Hiện tại không có câu hỏi nào trong danh sách Học lại. Khi làm bài ở <strong>ÔN TẬP</strong> và bấm <strong>Chấm bài</strong>, câu sai sẽ tự động lưu vào đây.</p>
+          `;
+          return;
+        }
+
+        const cardsHtml = state.retryQueue.map((item, idx) => {
+          const q = getQuestionById(item.lessonId, item.questionId);
+          const l = lessons.find(x => x.id === item.lessonId);
+          if (!q) return "";
+          const key = `${item.lessonId}__${item.questionId}`;
+          const ok = g && Object.prototype.hasOwnProperty.call(g.results, key) ? g.results[key] : null;
+          const qWithCtx = Object.assign({}, q, {
+            label: `${l ? l.shortTitle : item.lessonId} — ${q.label}`
           });
-        });
+          return renderQuestionCard(qWithCtx, {
+            gradingOk: ok,
+            showClearCheckbox: true,
+            clearChecked: !!item.clearedChecked,
+            clearIdx: idx,
+            cardKey: key
+          });
+        }).join("");
 
-        const sumEl = document.getElementById("summaryBox");
-        sumEl.style.display = "block";
-        sumEl.className = `summary-box ${correct === total && total > 0 ? "feedback ok" : "feedback warn"}`;
-        sumEl.textContent = `Kết quả ${lesson.code} – ${tiet.name}: Đúng ${correct}/${total} mục.`;
+        mainEl.innerHTML = `
+          <div class="lesson-header">
+            <div>
+              <h2 class="lesson-title">HỌC LẠI (${state.retryQueue.length} câu)</h2>
+              <div class="lesson-meta">Làm lại câu sai và bấm Chấm bài. Câu đúng mới hiện ô tích bỏ học lại cho từng câu.</div>
+            </div>
+          </div>
+          ${bannerHtml}
+          ${cardsHtml}
+          <div class="submit-area">
+            <button class="btn-primary" onclick="gradeRetryQuestions()">Chấm bài</button>
+            <button class="btn-accent" onclick="saveClearedRetryItems()">Lưu các câu đã tích bỏ học lại</button>
+          </div>
+        `;
       }
+    }
 
-      function resetTiet() {
-        const container = document.getElementById("exercisesContainer");
-        container.querySelectorAll('input[type="text"]').forEach((i) => (i.value = ""));
-        container.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
-        container.querySelectorAll(".feedback").forEach((fb) => {
-          fb.style.display = "none";
-          fb.textContent = "";
-        });
-        document.getElementById("summaryBox").style.display = "none";
-      }
+    function render() {
+      document.getElementById("retryCount").textContent = state.retryQueue.length;
+      document.getElementById("btnModeReview").classList.toggle("active", state.mode === "review");
+      document.getElementById("btnModeRetry").classList.toggle("active", state.mode === "retry");
+      renderSidebar();
+      renderMain();
+    }
 
-      function renderAll() {
-        renderLessons();
-        renderCurrentTiet();
-      }
-
-      document.getElementById("gradeBtn").addEventListener("click", gradeTiet);
-      document.getElementById("resetBtn").addEventListener("click", resetTiet);
-
-      renderAll();
-    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      render();
+    });
   </script>
 </body>
 </html>
