@@ -3,104 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOÁN HỌC — KỲ 1</title>
+  <title>VBT Toán 4 Tập 1 — Bài 1 đến Bài 8 (batch-1.js)</title>
   <style>
     :root {
       --bg: #f4f7fb;
       --card: #ffffff;
       --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --accent: #0f766e;
+      --primary-light: #eff6ff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
+      --ok: #15803d;
       --ok-bg: #dcfce7;
-      --ok-border: #16a34a;
-      --ok-text: #14532d;
+      --err: #b91c1c;
       --err-bg: #fee2e2;
-      --err-border: #dc2626;
-      --err-text: #7f1d1d;
-      --learned-bg: #dbeafe;
-      --learned-text: #1e40af;
-      --unlearned-bg: #f1f5f9;
-      --unlearned-text: #475569;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
-
     header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
       padding: 18px 24px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
     }
-
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: 0.5px;
-    }
-    .brand-sub {
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-
-    .mode-switch {
-      display: flex;
-      gap: 10px;
-    }
-
-    .mode-btn {
-      border: 2px solid rgba(255, 255, 255, 0.55);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .mode-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .mode-btn.active {
-      background: #ffffff;
-      color: var(--primary-dark);
-      border-color: #ffffff;
-    }
-
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
     .container {
-      max-width: 1180px;
-      margin: 22px auto;
-      padding: 0 18px 60px;
+      max-width: 1100px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 270px 1fr;
       gap: 20px;
     }
-
-    @media (max-width: 900px) {
+    @media (max-width: 820px) {
       .container { grid-template-columns: 1fr; }
     }
-
     .sidebar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -110,806 +57,352 @@
       position: sticky;
       top: 86px;
     }
-
-    @media (max-width: 900px) {
-      .sidebar { position: static; }
-    }
-
-    .sidebar h2 {
-      margin: 0 0 10px;
-      font-size: 1.05rem;
-      color: var(--primary-dark);
-    }
-
-    .week-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .week-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #fff;
-      cursor: pointer;
+    .lesson-btn {
+      width: 100%;
       text-align: left;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      padding: 9px 12px;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text);
     }
-    .week-item:hover { border-color: var(--primary); background: #f8fafc; }
-    .week-item.selected {
+    .lesson-btn:hover { background: var(--primary-light); }
+    .lesson-btn.active {
+      background: var(--primary-light);
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
-      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
     }
-
-    .week-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .status-bar {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      width: fit-content;
-    }
-    .status-learned {
-      background: var(--learned-bg);
-      color: var(--learned-text);
-    }
-    .status-unlearned {
-      background: var(--unlearned-bg);
-      color: var(--unlearned-text);
-    }
-
-    .main-panel {
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
-    }
-
-    .lesson-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-    }
-
-    .lesson-title {
-      margin: 0;
-      font-size: 1.25rem;
-      color: var(--primary-dark);
-    }
-
-    .lesson-meta {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .score-banner {
-      padding: 14px 18px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1px solid #93c5fd;
-      margin-bottom: 18px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--primary-dark);
-    }
-
-    .question-card {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      padding: 18px 20px;
       margin-bottom: 16px;
-      background: #fff;
-      transition: all 0.2s ease;
     }
-    .question-card.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      border-width: 2px;
-    }
-    .question-card.wrong {
-      background: var(--err-bg);
-      border-color: var(--err-border);
-      border-width: 2px;
-    }
-
     .q-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
-    }
-    .q-badge {
-      font-weight: 700;
-      color: var(--primary-dark);
-      font-size: 0.95rem;
-    }
-    .q-result-tag {
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .correct .q-result-tag { background: #16a34a; color: #fff; }
-    .wrong .q-result-tag { background: #dc2626; color: #fff; }
-
-    .q-prompt {
-      font-weight: 600;
       margin-bottom: 10px;
-      white-space: pre-line;
     }
-
-    .visual-box {
-      margin: 10px 0 14px;
-      padding: 10px;
-      border: 1px dashed #94a3b8;
-      border-radius: 8px;
+    .q-tag { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+    .q-prompt { font-weight: 600; margin-bottom: 12px; }
+    .svg-box {
+      margin: 12px 0;
+      padding: 12px;
       background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
       overflow-x: auto;
     }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
+    table.grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.9rem;
     }
-
-    .option-label {
+    table.grid-table th, table.grid-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    table.grid-table th { background: #e0f2fe; }
+    .item-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .item-label { font-size: 0.92rem; }
+    input.ans-input {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      min-width: 140px;
+      background: #fff;
+    }
+    input.ans-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .unit-suffix { font-weight: 600; color: #334155; }
+    .opt-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .opt-btn {
+      padding: 7px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #fff;
       cursor: pointer;
-      font-weight: 500;
-    }
-
-    .fields-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .field-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 6px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-    }
-
-    .field-label {
       font-size: 0.9rem;
-      font-weight: 600;
-      flex: 1;
     }
-
-    .ans-input {
-      width: 130px;
-      padding: 6px 9px;
-      border: 1.5px solid #94a3b8;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      background: #fff;
-    }
-    .ans-input:focus {
-      outline: none;
+    .opt-btn.selected {
+      background: var(--primary);
+      color: #fff;
       border-color: var(--primary);
     }
-
-    .unit-tag {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #334155;
-      background: #e2e8f0;
-      padding: 3px 7px;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-
-    .word-steps-box {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .word-steps-box textarea {
-      width: 100%;
-      min-height: 78px;
-      padding: 9px 11px;
-      border: 1.5px solid #94a3b8;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #fff;
-    }
-
-    .solution-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: #ffffff;
-      border-left: 4px solid #dc2626;
-      color: var(--err-text);
-    }
-    .solution-box h4 {
-      margin: 0 0 6px;
-      font-size: 0.92rem;
-      color: #b91c1c;
-    }
-    .solution-box ol {
-      margin: 4px 0 6px 18px;
-      padding: 0;
-    }
-    .solution-final {
-      font-weight: 700;
-      color: #14532d;
-      background: #dcfce7;
-      padding: 5px 10px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 4px;
-    }
-
-    .review-remove-box {
-      margin-top: 10px;
-      padding: 9px 12px;
-      background: #ecfdf5;
-      border: 1px solid #10b981;
-      border-radius: 8px;
-      color: #065f46;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .submit-area {
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
+    .actions { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
     .btn-primary {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 12px 24px;
-      border-radius: 9px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 9px;
+      padding: 10px 20px;
+      border-radius: 8px;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
-    .btn-accent:hover { opacity: 0.92; }
-
-    /* Que diêm trực quan */
-    .matchstick-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      padding: 6px;
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
     }
-    .match-digit {
-      display: inline-block;
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
       padding: 4px 10px;
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: #b45309;
-      letter-spacing: 2px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
-
-    table.book-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      background: #fff;
-      font-size: 0.9rem;
+    .badge-err {
+      background: var(--err-bg);
+      color: var(--err);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
-    table.book-table th, table.book-table td {
-      border: 1px solid #94a3b8;
-      padding: 6px 8px;
-      text-align: center;
+    .explain-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      font-size: 0.88rem;
     }
-    table.book-table th { background: #e2e8f0; }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <div>
-        <h1 class="brand-title">TOÁN HỌC</h1>
-        <div class="brand-sub">KỲ 1 — Vở bài tập Toán 4 (Tập một) • Bài 1 – Bài 8</div>
-      </div>
-      <div class="mode-switch">
-        <button id="btnModeReview" class="mode-btn active" onclick="switchMode('review')">ÔN TẬP</button>
-        <button id="btnModeRetry" class="mode-btn" onclick="switchMode('retry')">HỌC LẠI (<span id="retryCount">0</span>)</button>
-      </div>
-    </div>
+    <h1>VBT Toán 4 Tập 1 (KNTTVCS) — Bài 1 đến Bài 8</h1>
+    <p>Không điền sẵn đáp án • Dựng que xếp &amp; hình học SVG • Chấm thông minh</p>
   </header>
 
   <div class="container">
-    <aside class="sidebar">
-      <h2 id="sidebarTitle">Danh sách Ôn tập (Bài 1 – Bài 8)</h2>
-      <div id="sidebarList" class="week-list"></div>
-    </aside>
-
-    <main class="main-panel" id="mainPanel"></main>
+    <aside class="sidebar" id="lessonNav"></aside>
+    <main id="mainContent"></main>
   </div>
 
   <script src="batch-1.js"></script>
   <script>
-    const STORAGE_KEY = "toan4_ky1_batch1_state_v1";
+    const state = {};
+    let graded = false;
+    let activeLessonId = window.BATCH_1_LESSONS[0].id;
 
-    let state = {
-      mode: "review", // "review" | "retry"
-      selectedLessonId: null,
-      learnedLessons: {}, // { [lessonId]: true }
-      retryQueue: [], // array of { lessonId, questionId, clearedChecked }
-      lastGrading: {} // { [lessonId]: { correctCount, totalCount, results: { [qid]: boolean } } }
-    };
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = Object.assign({}, state, parsed);
-        }
-      } catch (e) {}
-      const lessons = getAllLessons();
-      if (!state.selectedLessonId && lessons.length > 0) {
-        state.selectedLessonId = lessons[0].id;
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-
-    function getAllLessons() {
-      return Array.isArray(window.BATCH_1_LESSONS) ? window.BATCH_1_LESSONS : [];
-    }
-
-    function getQuestionById(lessonId, qId) {
-      const lesson = getAllLessons().find(l => l.id === lessonId);
-      if (!lesson) return null;
-      return lesson.questions.find(q => q.id === qId) || null;
-    }
-
-    // Hệ thống chấm đáp án thông minh, chống chấm oan
-    function normalizeNumberText(str) {
-      if (str === undefined || str === null) return "";
-      let s = String(str).trim().toLowerCase();
-      // Loại bỏ các ký tự phân cách hàng nghìn hoặc khoảng trắng xen giữa chữ số: "5 000", "5 0 00", "5.000", "5,000"
-      s = s.replace(/\s+/g, "");
-      // Nếu dạng dấu chấm/phẩy ngăn cách nghìn (vd 5.000 hoặc 183.730) thì bỏ dấu ngăn cách nghìn
-      if (/^-?\d{1,3}([.,]\d{3})+$/.test(s)) {
-        s = s.replace(/[.,]/g, "");
-      }
-      // Chuẩn hóa dấu so sánh
-      s = s.replace(/＝/g, "=").replace(/＞/g, ">").replace(/＜/g, "<");
-      return s;
-    }
-
-    function isAnswerMatch(userVal, acceptedList) {
-      const uNorm = normalizeNumberText(userVal);
-      if (!uNorm) return false;
-      return acceptedList.some(ans => normalizeNumberText(ans) === uNorm);
-    }
-
-    function evaluateQuestion(q) {
-      if (q.type === "mcq") {
-        const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
-        const val = checked ? checked.value : "";
-        return val === q.correctOption;
-      }
-
-      if (q.type === "fields") {
-        if (!Array.isArray(q.fields) || q.fields.length === 0) return true;
-        return q.fields.every((f, idx) => {
-          const el = document.getElementById(`inp_${q.id}_${idx}`);
-          return isAnswerMatch(el ? el.value : "", f.accepted);
-        });
-      }
-
-      if (q.type === "word_problem") {
-        const el = document.getElementById(`ans_final_${q.id}`);
-        return isAnswerMatch(el ? el.value : "", q.finalAccepted);
-      }
-
-      return true;
-    }
-
-    function addToRetryQueue(lessonId, questionId) {
-      const exists = state.retryQueue.some(item => item.lessonId === lessonId && item.questionId === questionId);
-      if (!exists) {
-        state.retryQueue.push({
-          lessonId,
-          questionId,
-          clearedChecked: false
-        });
-      } else {
-        state.retryQueue.forEach(item => {
-          if (item.lessonId === lessonId && item.questionId === questionId) {
-            item.clearedChecked = false;
-          }
-        });
-      }
-    }
-
-    function gradeCurrentLesson() {
-      const lessons = getAllLessons();
-      const lesson = lessons.find(l => l.id === state.selectedLessonId);
-      if (!lesson) return;
-
-      let correctCount = 0;
-      const results = {};
-
-      lesson.questions.forEach(q => {
-        const isOk = evaluateQuestion(q);
-        results[q.id] = isOk;
-        if (isOk) {
-          correctCount += 1;
-        } else {
-          addToRetryQueue(lesson.id, q.id);
-        }
-      });
-
-      state.learnedLessons[lesson.id] = true;
-      state.lastGrading[lesson.id] = {
-        correctCount,
-        totalCount: lesson.questions.length,
-        results
+    function renderMatchsticks39458() {
+      const segs = {
+        "3": ["t", "m", "b", "tr", "br"],
+        "9": ["t", "m", "b", "tl", "tr", "br"],
+        "4": ["m", "tl", "tr", "br"],
+        "5": ["t", "m", "b", "tl", "br"],
+        "8": ["t", "m", "b", "tl", "tr", "br"]
       };
-
-      saveState();
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function gradeRetryQuestions() {
-      const results = {};
-      let correctCount = 0;
-
-      state.retryQueue.forEach(item => {
-        const q = getQuestionById(item.lessonId, item.questionId);
-        if (!q) return;
-        const isOk = evaluateQuestion(q);
-        results[`${item.lessonId}__${item.questionId}`] = isOk;
-        if (isOk) {
-          correctCount += 1;
-        } else {
-          item.clearedChecked = false;
-        }
+      const digits = ["3", "9", "4", "5", "8"];
+      let out = `<svg width="430" height="105" viewBox="0 0 430 105" xmlns="http://www.w3.org/2000/svg">`;
+      digits.forEach((d, idx) => {
+        const x0 = 16 + idx * 82;
+        const y0 = 12;
+        const w = 52, h = 76;
+        const drawBar = (x1, y1, x2, y2) =>
+          `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0ea5e9" stroke-width="5.5" stroke-linecap="round"/>`;
+        const active = segs[d] || [];
+        if (active.includes("t")) out += drawBar(x0 + 4, y0, x0 + w - 4, y0);
+        if (active.includes("m")) out += drawBar(x0 + 4, y0 + h / 2, x0 + w - 4, y0 + h / 2);
+        if (active.includes("b")) out += drawBar(x0 + 4, y0 + h, x0 + w - 4, y0 + h);
+        if (active.includes("tl")) out += drawBar(x0, y0 + 4, x0, y0 + h / 2 - 3);
+        if (active.includes("tr")) out += drawBar(x0 + w, y0 + 4, x0 + w, y0 + h / 2 - 3);
+        if (active.includes("bl")) out += drawBar(x0, y0 + h / 2 + 3, x0, y0 + h - 4);
+        if (active.includes("br")) out += drawBar(x0 + w, y0 + h / 2 + 3, x0 + w, y0 + h - 4);
       });
-
-      state.lastGrading["__RETRY__"] = {
-        correctCount,
-        totalCount: state.retryQueue.length,
-        results
-      };
-      saveState();
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      out += `</svg>`;
+      return out;
     }
 
-    function toggleClearRetryItem(idx, checked) {
-      if (state.retryQueue[idx]) {
-        state.retryQueue[idx].clearedChecked = checked;
-        saveState();
+    function renderSvgForQuestion(q) {
+      if (q.svgType === "matchsticks_39458") {
+        return `<div class="svg-box">${renderMatchsticks39458()}</div>`;
       }
-    }
-
-    function saveClearedRetryItems() {
-      state.retryQueue = state.retryQueue.filter(item => !item.clearedChecked);
-      saveState();
-      render();
-    }
-
-    function switchMode(mode) {
-      state.mode = mode;
-      saveState();
-      render();
-    }
-
-    function selectLesson(lessonId) {
-      state.selectedLessonId = lessonId;
-      saveState();
-      render();
-    }
-
-    function renderVisual(visual) {
-      if (!visual) return "";
-      if (visual.kind === "matchsticks") {
-        const digitsHtml = visual.digits.map(d => `<span class="match-digit">${d}</span>`).join("");
-        return `<div class="visual-box"><div class="matchstick-row">${digitsHtml}</div></div>`;
+      if (q.svgType === "triangle_abc") {
+        return `<div class="svg-box">
+          <svg width="260" height="145" viewBox="0 0 260 145">
+            <polygon points="85,18 25,120 235,120" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+            <text x="80" y="13" font-size="14" font-weight="bold">A</text>
+            <text x="12" y="124" font-size="14" font-weight="bold">B</text>
+            <text x="240" y="124" font-size="14" font-weight="bold">C</text>
+          </svg>
+        </div>`;
       }
-      if (visual.kind === "svg") {
-        return `<div class="visual-box">${visual.svg}</div>`;
+      if (q.svgType === "quad_120_90_60_90") {
+        return `<div class="svg-box">
+          <svg width="240" height="140" viewBox="0 0 240 140">
+            <polygon points="45,25 195,25 195,115 80,115" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+            <text x="30" y="25" font-size="13" font-weight="bold">A (120°)</text>
+            <text x="200" y="25" font-size="13" font-weight="bold">B (90°)</text>
+            <text x="200" y="122" font-size="13" font-weight="bold">C (60°)</text>
+            <text x="20" y="122" font-size="13" font-weight="bold">D (90°)</text>
+          </svg>
+        </div>`;
       }
-      if (visual.kind === "table") {
-        const ths = visual.headers.map(h => `<th>${h}</th>`).join("");
-        const trs = visual.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
-        return `<div class="visual-box"><table class="book-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+      if (q.svgType === "crossroads_b8_c5") {
+        return `<div class="svg-box">
+          <svg width="260" height="170" viewBox="0 0 260 170">
+            <line x1="120" y1="15" x2="120" y2="155" stroke="#0284c7" stroke-width="3"/>
+            <line x1="20" y1="85" x2="120" y2="85" stroke="#1e293b" stroke-width="3"/>
+            <line x1="120" y1="85" x2="215" y2="145" stroke="#38bdf8" stroke-width="3"/>
+            <circle cx="120" cy="85" r="4" fill="#0f172a"/>
+            <text x="126" y="22" font-size="13" font-weight="bold">Bếp Sắt</text>
+            <text x="15" y="75" font-size="13" font-weight="bold">Suối Ếch</text>
+            <text x="126" y="152" font-size="13" font-weight="bold">Rồng</text>
+            <text x="180" y="158" font-size="13" font-weight="bold">Hoa Đỏ</text>
+          </svg>
+        </div>`;
       }
-      if (visual.kind === "note") {
-        return `<div class="visual-box">${visual.html}</div>`;
+      if (q.svgType) {
+        return `<div class="svg-box"><small>Hình minh họa đối chiếu trực tiếp trang VBT (${q.soCau}).</small></div>`;
       }
       return "";
     }
 
-    function renderQuestionCard(q, opts = {}) {
-      const { gradingOk = null, showClearCheckbox = false, clearChecked = false, clearIdx = -1, cardKey = "" } = opts;
-      let cardClass = "question-card";
-      let tagHtml = "";
-      if (gradingOk === true) {
-        cardClass += " correct";
-        tagHtml = `<span class="q-result-tag">ĐÚNG</span>`;
-      } else if (gradingOk === false) {
-        cardClass += " wrong";
-        tagHtml = `<span class="q-result-tag">SAI</span>`;
-      }
+    function renderNav() {
+      const nav = document.getElementById("lessonNav");
+      nav.innerHTML = `<div style="font-weight:700;margin-bottom:10px;color:#334155;">Danh sách tiết học (Bài 1 – 8)</div>`;
+      window.BATCH_1_LESSONS.forEach(l => {
+        const btn = document.createElement("button");
+        btn.className = "lesson-btn" + (l.id === activeLessonId ? " active" : "");
+        btn.textContent = `${l.bai.split(".")[0]}. ${l.bai.split(".")[1] || ""} — ${l.tiet} (tr.${l.trang})`;
+        btn.onclick = () => {
+          activeLessonId = l.id;
+          graded = false;
+          renderAll();
+        };
+        nav.appendChild(btn);
+      });
+    }
 
-      let bodyHtml = "";
-      if (q.type === "mcq") {
-        bodyHtml = `<div class="options-grid">` + q.options.map(opt => `
-          <label class="option-label">
-            <input type="radio" name="q_${q.id}" value="${opt.key}" />
-            <span><strong>${opt.key}.</strong> ${opt.text}</span>
-          </label>
-        `).join("") + `</div>`;
-      } else if (q.type === "fields") {
-        bodyHtml = `<div class="fields-grid">` + q.fields.map((f, idx) => `
-          <div class="field-row">
-            <span class="field-label">${f.label}</span>
-            <input type="text" class="ans-input" id="inp_${q.id}_${idx}" placeholder="Điền đáp án" />
-            ${f.unit ? `<span class="unit-tag">${f.unit}</span>` : ""}
-          </div>
-        `).join("") + `</div>`;
-      } else if (q.type === "word_problem") {
-        bodyHtml = `
-          <div class="word-steps-box">
-            <label for="steps_${q.id}"><strong>Các bước giải của em:</strong></label>
-            <textarea id="steps_${q.id}" placeholder="Viết các bước tính / lời giải của em tại đây..."></textarea>
-            <div class="field-row" style="max-width: 340px;">
-              <span class="field-label">Đáp án:</span>
-              <input type="text" class="ans-input" id="ans_final_${q.id}" placeholder="Nhập số" />
-              ${q.unit ? `<span class="unit-tag">${q.unit}</span>` : ""}
-            </div>
-          </div>
-        `;
-      }
+    function renderLesson() {
+      const main = document.getElementById("mainContent");
+      const lesson = window.BATCH_1_LESSONS.find(x => x.id === activeLessonId);
+      let html = `<div class="card"><h2 style="margin:0 0 4px;">${lesson.bai} — ${lesson.tiet}</h2><div style="color:var(--muted);font-size:0.9rem;">Trang sách VBT: ${lesson.trang}</div></div>`;
 
-      let solHtml = "";
-      if (gradingOk === false && Array.isArray(q.steps)) {
-        const stepsLi = q.steps.map(s => `<li>${s}</li>`).join("");
-        solHtml = `
-          <div class="solution-box">
-            <h4>Hướng dẫn cách làm từng bước:</h4>
-            <ol>${stepsLi}</ol>
-            <div class="solution-final">Đáp án đúng: ${q.answerDisplay}</div>
-          </div>
-        `;
-      }
-
-      let clearHtml = "";
-      if (showClearCheckbox && gradingOk === true) {
-        clearHtml = `
-          <div class="review-remove-box">
-            <input type="checkbox" id="clear_chk_${clearIdx}" ${clearChecked ? "checked" : ""} onchange="toggleClearRetryItem(${clearIdx}, this.checked)" />
-            <label for="clear_chk_${clearIdx}">Tích bỏ học lại câu này (đã làm đúng)</label>
-          </div>
-        `;
-      }
-
-      return `
-        <article class="${cardClass}" data-key="${cardKey}">
+      lesson.questions.forEach(q => {
+        const res = graded ? window.gradeQuestion(q, state) : null;
+        html += `<div class="card">
           <div class="q-header">
-            <span class="q-badge">${q.label}</span>
-            ${tagHtml}
+            <span class="q-tag">${q.soCau}</span>
+            ${graded ? (res.isCorrect
+              ? `<span class="badge-ok">Đúng (${res.correct}/${res.total})</span>`
+              : `<span class="badge-err">Chưa đúng (${res.correct}/${res.total})</span>`) : ""}
           </div>
           <div class="q-prompt">${q.prompt}</div>
-          ${renderVisual(q.visual)}
-          ${bodyHtml}
-          ${solHtml}
-          ${clearHtml}
-        </article>
-      `;
-    }
-
-    function renderSidebar() {
-      const listEl = document.getElementById("sidebarList");
-      const titleEl = document.getElementById("sidebarTitle");
-      const lessons = getAllLessons();
-
-      if (state.mode === "review") {
-        titleEl.textContent = "ÔN TẬP — Theo tuần & bài (Bài 1 – Bài 8)";
-        listEl.innerHTML = lessons.map(l => {
-          const isLearned = !!state.learnedLessons[l.id];
-          const isSelected = l.id === state.selectedLessonId;
-          return `
-            <button class="week-item ${isSelected ? "selected" : ""}" onclick="selectLesson('${l.id}')">
-              <div class="week-item-top">
-                <span>${l.weekLabel} • ${l.shortTitle}</span>
-                <span>Trang ${l.bookPages}</span>
-              </div>
-              <span class="status-bar ${isLearned ? "status-learned" : "status-unlearned"}">
-                ${isLearned ? "Đã học" : "Chưa học"}
-              </span>
-            </button>
-          `;
-        }).join("");
-      } else {
-        titleEl.textContent = "HỌC LẠI — Danh sách câu làm sai";
-        if (state.retryQueue.length === 0) {
-          listEl.innerHTML = `<div class="lesson-meta">Chưa có câu hỏi nào cần học lại.</div>`;
-        } else {
-          listEl.innerHTML = state.retryQueue.map((item, idx) => {
-            const l = lessons.find(x => x.id === item.lessonId);
-            const q = getQuestionById(item.lessonId, item.questionId);
-            return `
-              <div class="week-item">
-                <div class="week-item-top">
-                  <span>${l ? l.shortTitle : item.lessonId}</span>
-                  <span>#${idx + 1}</span>
-                </div>
-                <div class="lesson-meta">${q ? q.label : item.questionId}</div>
-                <span class="status-bar status-unlearned">${item.clearedChecked ? "Đã tích bỏ (chờ lưu)" : "Cần làm lại"}</span>
-              </div>
-            `;
-          }).join("");
-        }
-      }
-    }
-
-    function renderMain() {
-      const mainEl = document.getElementById("mainPanel");
-      const lessons = getAllLessons();
-
-      if (state.mode === "review") {
-        const lesson = lessons.find(l => l.id === state.selectedLessonId) || lessons[0];
-        if (!lesson) {
-          mainEl.innerHTML = "<p>Không có dữ liệu bài học.</p>";
-          return;
-        }
-        const g = state.lastGrading[lesson.id];
-        const isLearned = !!state.learnedLessons[lesson.id];
-
-        const bannerHtml = g
-          ? `<div class="score-banner">Kết quả chấm bài: ${g.correctCount}/${g.totalCount}</div>`
-          : "";
-
-        const qHtml = lesson.questions.map(q => {
-          const ok = g && Object.prototype.hasOwnProperty.call(g.results, q.id) ? g.results[q.id] : null;
-          return renderQuestionCard(q, { gradingOk: ok, cardKey: q.id });
-        }).join("");
-
-        mainEl.innerHTML = `
-          <div class="lesson-header">
-            <div>
-              <h2 class="lesson-title">${lesson.weekLabel}: ${lesson.title}</h2>
-              <div class="lesson-meta">VBT Toán 4 Tập 1 • Trang sách: ${lesson.bookPages} • Tổng số câu: ${lesson.questions.length}</div>
-            </div>
-            <span class="status-bar ${isLearned ? "status-learned" : "status-unlearned"}">
-              ${isLearned ? "Đã học" : "Chưa học"}
-            </span>
-          </div>
-          ${bannerHtml}
-          ${qHtml}
-          <div class="submit-area">
-            <button class="btn-primary" onclick="gradeCurrentLesson()">Chấm bài</button>
-          </div>
+          ${renderSvgForQuestion(q)}
         `;
-      } else {
-        const g = state.lastGrading["__RETRY__"];
-        const bannerHtml = g
-          ? `<div class="score-banner">Kết quả làm lại: ${g.correctCount}/${g.totalCount}</div>`
-          : "";
 
-        if (state.retryQueue.length === 0) {
-          mainEl.innerHTML = `
-            <div class="lesson-header">
-              <h2 class="lesson-title">HỌC LẠI</h2>
-            </div>
-            ${bannerHtml}
-            <p>Hiện tại không có câu hỏi nào trong danh sách Học lại. Khi làm bài ở <strong>ÔN TẬP</strong> và bấm <strong>Chấm bài</strong>, câu sai sẽ tự động lưu vào đây.</p>
-          `;
-          return;
+        if (q.type === "single_choice") {
+          html += `<div class="opt-group">`;
+          q.options.forEach(opt => {
+            const code = opt.trim()[0];
+            const sel = state[q.id] === code ? "selected" : "";
+            html += `<button type="button" class="opt-btn ${sel}" onclick="pickSingle('${q.id}','${code}')">${opt}</button>`;
+          });
+          html += `</div>`;
         }
 
-        const cardsHtml = state.retryQueue.map((item, idx) => {
-          const q = getQuestionById(item.lessonId, item.questionId);
-          const l = lessons.find(x => x.id === item.lessonId);
-          if (!q) return "";
-          const key = `${item.lessonId}__${item.questionId}`;
-          const ok = g && Object.prototype.hasOwnProperty.call(g.results, key) ? g.results[key] : null;
-          const qWithCtx = Object.assign({}, q, {
-            label: `${l ? l.shortTitle : item.lessonId} — ${q.label}`
+        if (q.type === "multi_choice") {
+          q.subQuestions.forEach(sq => {
+            const k = `${q.id}__${sq.key}`;
+            html += `<div style="margin-bottom:10px;"><div class="item-label">${sq.label}</div><div class="opt-group">`;
+            sq.options.forEach(opt => {
+              const code = opt.trim()[0];
+              const sel = state[k] === code ? "selected" : "";
+              html += `<button type="button" class="opt-btn ${sel}" onclick="pickSub('${k}','${code}')">${opt}</button>`;
+            });
+            html += `</div></div>`;
           });
-          return renderQuestionCard(qWithCtx, {
-            gradingOk: ok,
-            showClearCheckbox: true,
-            clearChecked: !!item.clearedChecked,
-            clearIdx: idx,
-            cardKey: key
-          });
-        }).join("");
+        }
 
-        mainEl.innerHTML = `
-          <div class="lesson-header">
-            <div>
-              <h2 class="lesson-title">HỌC LẠI (${state.retryQueue.length} câu)</h2>
-              <div class="lesson-meta">Làm lại câu sai và bấm Chấm bài. Câu đúng mới hiện ô tích bỏ học lại cho từng câu.</div>
-            </div>
-          </div>
-          ${bannerHtml}
-          ${cardsHtml}
-          <div class="submit-area">
-            <button class="btn-primary" onclick="gradeRetryQuestions()">Chấm bài</button>
-            <button class="btn-accent" onclick="saveClearedRetryItems()">Lưu các câu đã tích bỏ học lại</button>
-          </div>
-        `;
-      }
+        if (q.type === "multi_input") {
+          q.items.forEach(it => {
+            const k = `${q.id}__${it.key}`;
+            const v = state[k] || "";
+            html += `<div class="item-row">
+              <span class="item-label">${it.label}</span>
+              <input type="text" class="ans-input" value="${v.replace(/"/g, "&quot;")}" placeholder="${it.placeholder || ""}" oninput="setInput('${k}', this.value)" />
+              ${it.suffix ? `<span class="unit-suffix">${it.suffix}</span>` : ""}
+            </div>`;
+          });
+        }
+
+        if (q.type === "table_fill") {
+          html += `<table class="grid-table"><thead><tr>${q.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>`;
+          q.table.rows.forEach(r => {
+            html += `<tr>`;
+            r.cells.forEach(c => {
+              if (c.type === "text") {
+                html += `<td>${c.value}</td>`;
+              } else if (c.type === "input") {
+                const k = `${q.id}__${c.key}`;
+                const v = state[k] || "";
+                html += `<td><input type="text" class="ans-input" style="min-width:95px;" value="${v.replace(/"/g, "&quot;")}" placeholder="${c.placeholder || ""}" oninput="setInput('${k}', this.value)" /></td>`;
+              }
+            });
+            html += `</tr>`;
+          });
+          html += `</tbody></table>`;
+        }
+
+        if (graded && !res.isCorrect) {
+          html += `<div class="explain-box"><strong>Gợi ý / Hướng dẫn:</strong> ${q.explain}</div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      html += `<div class="actions">
+        <button type="button" class="btn-primary" onclick="submitGrade()">Chấm bài</button>
+        <button type="button" class="btn-secondary" onclick="clearAnswers()">Xóa bài làm</button>
+      </div>`;
+
+      main.innerHTML = html;
     }
 
-    function render() {
-      document.getElementById("retryCount").textContent = state.retryQueue.length;
-      document.getElementById("btnModeReview").classList.toggle("active", state.mode === "review");
-      document.getElementById("btnModeRetry").classList.toggle("active", state.mode === "retry");
-      renderSidebar();
-      renderMain();
+    window.pickSingle = (qid, code) => { state[qid] = code; graded = false; renderLesson(); };
+    window.pickSub = (k, code) => { state[k] = code; graded = false; renderLesson(); };
+    window.setInput = (k, val) => { state[k] = val; graded = false; };
+    window.submitGrade = () => { graded = true; renderLesson(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    window.clearAnswers = () => {
+      Object.keys(state).forEach(k => delete state[k]);
+      graded = false;
+      renderLesson();
+    };
+
+    function renderAll() {
+      renderNav();
+      renderLesson();
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      loadState();
-      render();
-    });
+    renderAll();
   </script>
 </body>
 </html>
