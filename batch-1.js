@@ -1,1576 +1,1361 @@
-// Dữ liệu Vở bài tập Toán 4 - Tập một (Kết nối tri thức với cuộc sống)
-// Phạm vi: Bài 1 đến Bài 8 (Sách trang 5 đến trang 32)
+// batch-1.js
+// Vở bài tập Toán 4 - Tập 1 (Kết nối tri thức với cuộc sống)
+// Phạm vi: Bài 1 đến Bài 8 (Trang 5 đến Trang 32)
 
-window.BATCH_1_LESSONS = [
-  // ==================== BÀI 1 ====================
+const BATCH_1_LESSONS = [
+  // =========================================================================
+  // BÀI 1. ÔN TẬP CÁC SỐ ĐẾN 100 000 (Trang 5 - 7)
+  // =========================================================================
   {
     id: "bai-1-tiet-1",
-    weekLabel: "Tuần 1",
-    shortTitle: "Bài 1 (Tiết 1)",
-    title: "Bài 1. Ôn tập các số đến 100 000 — Tiết 1",
-    bookPages: "5 – 6",
+    bai: "Bài 1. Ôn tập các số đến 100 000",
+    tiet: "Tiết 1",
+    trang: "5 – 6",
     questions: [
       {
-        id: "b1_t1_q1",
-        label: "Câu 1",
-        type: "fields",
+        id: "b1-t1-c1",
+        soCau: "Câu 1 (Trang 5)",
         prompt: "Hoàn thành bảng sau (theo mẫu).",
-        visual: {
-          kind: "table",
+        type: "table_fill",
+        table: {
           headers: ["Viết số", "Hàng chục nghìn", "Hàng nghìn", "Hàng trăm", "Hàng chục", "Hàng đơn vị", "Đọc số"],
           rows: [
-            ["41 706 (Mẫu)", "4", "1", "7", "0", "6", "bốn mươi mốt nghìn bảy trăm linh sáu"],
-            ["53 014", "5", "3", "0", "1", "4", "năm mươi ba nghìn không trăm mười bốn"],
-            ["96 375", "9", "6", "3", "7", "5", "chín mươi sáu nghìn ba trăm bảy mươi lăm"],
-            ["9 309", "(không có)", "9", "3", "0", "9", "chín nghìn ba trăm linh chín"]
+            {
+              isSample: true,
+              cells: [
+                { type: "text", value: "41 706" },
+                { type: "text", value: "4" },
+                { type: "text", value: "1" },
+                { type: "text", value: "7" },
+                { type: "text", value: "0" },
+                { type: "text", value: "6" },
+                { type: "text", value: "bốn mươi mốt nghìn bảy trăm linh sáu" }
+              ]
+            },
+            {
+              cells: [
+                { type: "input", key: "r2_viet", placeholder: "Viết số" },
+                { type: "text", value: "5" },
+                { type: "text", value: "3" },
+                { type: "input", key: "r2_tram", placeholder: "?" },
+                { type: "text", value: "1" },
+                { type: "text", value: "4" },
+                { type: "text", value: "năm mươi ba nghìn không trăm mười bốn" }
+              ]
+            },
+            {
+              cells: [
+                { type: "input", key: "r3_viet", placeholder: "Viết số" },
+                { type: "input", key: "r3_chuc_nghin", placeholder: "?" },
+                { type: "text", value: "6" },
+                { type: "text", value: "3" },
+                { type: "input", key: "r3_chuc", placeholder: "?" },
+                { type: "text", value: "5" },
+                { type: "text", value: "chín mươi sáu nghìn ba trăm bảy mươi lăm" }
+              ]
+            },
+            {
+              cells: [
+                { type: "input", key: "r4_viet", placeholder: "Viết số" },
+                { type: "text", value: "" },
+                { type: "text", value: "9" },
+                { type: "text", value: "3" },
+                { type: "input", key: "r4_chuc", placeholder: "?" },
+                { type: "text", value: "9" },
+                { type: "text", value: "chín nghìn ba trăm linh chín" }
+              ]
+            }
           ]
         },
-        fields: [
-          { label: "Dòng 2 — Viết số", accepted: ["53014"] },
-          { label: "Dòng 2 — Hàng trăm", accepted: ["0"] },
-          { label: "Dòng 2 — Hàng đơn vị", accepted: ["4"] },
-          { label: "Dòng 3 — Viết số", accepted: ["96375"] },
-          { label: "Dòng 3 — Hàng chục nghìn", accepted: ["9"] },
-          { label: "Dòng 3 — Hàng chục", accepted: ["7"] },
-          { label: "Dòng 4 — Viết số", accepted: ["9309"] },
-          { label: "Dòng 4 — Hàng nghìn", accepted: ["9"] },
-          { label: "Dòng 4 — Hàng chục", accepted: ["0"] }
-        ],
-        steps: [
-          "Dòng 2: Năm mươi ba nghìn không trăm mười bốn viết là 53 014; hàng trăm là 0, hàng đơn vị là 4.",
-          "Dòng 3: Chín mươi sáu nghìn ba trăm bảy mươi lăm viết là 96 375; hàng chục nghìn là 9, hàng chục là 7.",
-          "Dòng 4: Chín nghìn ba trăm linh chín viết là 9 309; hàng nghìn là 9, hàng chục là 0."
-        ],
-        answerDisplay: "53 014 (trăm: 0, đơn vị: 4); 96 375 (chục nghìn: 9, chục: 7); 9 309 (nghìn: 9, chục: 0)"
+        answers: {
+          r2_viet: ["53014"],
+          r2_tram: ["0"],
+          r3_viet: ["96375"],
+          r3_chuc_nghin: ["9"],
+          r3_chuc: ["7"],
+          r4_viet: ["9309"],
+          r4_chuc: ["0"]
+        },
+        explain: "Dòng 2: 53 014 (hàng trăm là 0). Dòng 3: 96 375 (hàng chục nghìn là 9, hàng chục là 7). Dòng 4: 9 309 (không có hàng chục nghìn, hàng chục là 0)."
       },
       {
-        id: "b1_t1_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Nối (theo mẫu). Hãy ghi số tương ứng với mỗi cách phân tích theo hàng:",
-        fields: [
-          { label: "2 chục nghìn, 5 nghìn, 3 trăm, 7 chục và 1 đơn vị", accepted: ["25371"] },
-          { label: "6 chục nghìn, 3 nghìn, 1 trăm, 3 chục", accepted: ["63130"] },
-          { label: "8 chục nghìn, 8 nghìn, 4 trăm và 8 chục", accepted: ["88480"] },
-          { label: "9 chục nghìn, 5 nghìn và 6 đơn vị", accepted: ["95006"] }
+        id: "b1-t1-c2",
+        soCau: "Câu 2 (Trang 5)",
+        prompt: "Nối (theo mẫu). Hãy nhập số tương ứng với từng cách đọc / cấu tạo số.",
+        type: "multi_input",
+        items: [
+          { key: "n1", label: "2 chục nghìn, 5 nghìn, 3 trăm, 7 chục và 1 đơn vị → Viết số:", placeholder: "Nhập số", answers: ["25371"] },
+          { key: "n2", label: "6 chục nghìn, 3 nghìn, 1 trăm, 3 chục → Viết số:", placeholder: "Nhập số", answers: ["63130"] },
+          { key: "n3", label: "8 chục nghìn, 8 nghìn, 4 trăm và 8 chục → Viết số:", placeholder: "Nhập số", answers: ["88480"] },
+          { key: "n4", label: "9 chục nghìn, 5 nghìn và 6 đơn vị → Viết số:", placeholder: "Nhập số", answers: ["95006"] }
         ],
-        steps: [
-          "2 chục nghìn, 5 nghìn, 3 trăm, 7 chục, 1 đơn vị = 25 371.",
-          "6 chục nghìn, 3 nghìn, 1 trăm, 3 chục, 0 đơn vị = 63 130.",
-          "8 chục nghìn, 8 nghìn, 4 trăm, 8 chục, 0 đơn vị = 88 480.",
-          "9 chục nghìn, 5 nghìn, 0 trăm, 0 chục, 6 đơn vị = 95 006."
-        ],
-        answerDisplay: "25 371; 63 130; 88 480; 95 006"
+        explain: "25 371; 63 130; 88 480; 95 006."
       },
       {
-        id: "b1_t1_q3",
-        label: "Câu 3",
-        type: "fields",
+        id: "b1-t1-c3",
+        soCau: "Câu 3 (Trang 6)",
         prompt: "Viết số thích hợp vào chỗ chấm.",
-        fields: [
-          { label: "a) 8 741 = 8 000 + 700 + 40 + ...", accepted: ["1"] },
-          { label: "b) 54 283 = 50 000 + 4 000 + ... + 80 + 3", accepted: ["200"] },
-          { label: "c) 69 240 = 60 000 + 9 000 + 200 + ...", accepted: ["40"] },
-          { label: "d) 95 602 = 90 000 + 5 000 + ... + 2", accepted: ["600"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) 8 741 = 8 000 + 700 + 40 +", placeholder: "Số", answers: ["1"] },
+          { key: "b", label: "b) 54 283 = 50 000 + 4 000 +", suffix: "+ 80 + 3", placeholder: "Số", answers: ["200"] },
+          { key: "c", label: "c) 69 240 = 60 000 + 9 000 + 200 +", placeholder: "Số", answers: ["40"] },
+          { key: "d", label: "d) 95 602 = 90 000 + 5 000 +", suffix: "+ 2", placeholder: "Số", answers: ["600"] }
         ],
-        steps: [
-          "a) Chữ số hàng đơn vị của 8 741 là 1 nên điền 1.",
-          "b) Chữ số hàng trăm của 54 283 là 2 nên giá trị là 200.",
-          "c) Chữ số hàng chục của 69 240 là 4 nên giá trị là 40.",
-          "d) Chữ số hàng trăm của 95 602 là 6 nên giá trị là 600."
-        ],
-        answerDisplay: "a) 1; b) 200; c) 40; d) 600"
+        explain: "a) 1; b) 200; c) 40; d) 600."
       },
       {
-        id: "b1_t1_q4",
-        label: "Câu 4",
-        type: "fields",
+        id: "b1-t1-c4",
+        soCau: "Câu 4 (Trang 6)",
         prompt: "Số ?",
-        fields: [
-          { label: "a) Sau 23 157 là:", accepted: ["23158"] },
-          { label: "a) Sau 23 159 là:", accepted: ["23160"] },
-          { label: "a) Sau 23 161 là:", accepted: ["23162"] },
-          { label: "b) Sau 80 100 là:", accepted: ["80200"] }
+        type: "multi_input",
+        items: [
+          { key: "a_1", label: "a) Dãy 23 156; 23 157; [ô 1]; 23 159; [ô 2]; 23 161; [ô 3]; 23 163 — Ô 1:", placeholder: "Số", answers: ["23158"] },
+          { key: "a_2", label: "a) Ô 2:", placeholder: "Số", answers: ["23160"] },
+          { key: "a_3", label: "a) Ô 3:", placeholder: "Số", answers: ["23162"] },
+          { key: "b_1", label: "b) Dãy 80 100; [ô 1]; 80 300; 80 400; 80 500; [ô 2] — Ô 1:", placeholder: "Số", answers: ["80200"] },
+          { key: "b_2", label: "b) Ô 2:", placeholder: "Số", answers: ["80600"] }
         ],
-        steps: [
-          "a) Dãy số đếm thêm 1: 23 156; 23 157; 23 158; 23 159; 23 160; 23 161; 23 162; 23 163.",
-          "b) Dãy số đếm thêm 100: 80 100; 80 200; 80 300; 80 400; 80 500."
-        ],
-        answerDisplay: "a) 23 158; 23 160; 23 162 | b) 80 200"
+        explain: "a) 23 158; 23 160; 23 162. b) 80 200; 80 600."
       },
       {
-        id: "b1_t1_q5",
-        label: "Câu 5",
-        type: "fields",
+        id: "b1-t1-c5",
+        soCau: "Câu 5 (Trang 6)",
         prompt: "Số ?",
-        fields: [
-          { label: "Số liền sau của 40 318 là:", accepted: ["40319"] },
-          { label: "Số liền trước của 21 420 là:", accepted: ["21419"] },
-          { label: "Số liền trước của 59 001 là:", accepted: ["59000"] },
-          { label: "Số liền sau của 59 001 là:", accepted: ["59002"] },
-          { label: "Số liền trước của 87 500 là:", accepted: ["87499"] },
-          { label: "Số liền sau của 87 500 là:", accepted: ["87501"] }
-        ],
-        steps: [
-          "Số liền trước của một số bằng số đó trừ đi 1.",
-          "Số liền sau của một số bằng số đó cộng thêm 1."
-        ],
-        answerDisplay: "40 319; 21 419; 59 000 và 59 002; 87 499 và 87 501"
+        type: "table_fill",
+        table: {
+          headers: ["Số liền trước", "Số đã cho", "Số liền sau"],
+          rows: [
+            {
+              cells: [
+                { type: "text", value: "40 317" },
+                { type: "text", value: "40 318" },
+                { type: "input", key: "s1", placeholder: "Số liền sau" }
+              ]
+            },
+            {
+              cells: [
+                { type: "input", key: "s2", placeholder: "Số liền trước" },
+                { type: "text", value: "21 420" },
+                { type: "text", value: "21 421" }
+              ]
+            },
+            {
+              cells: [
+                { type: "input", key: "s3_tr", placeholder: "Số liền trước" },
+                { type: "text", value: "59 001" },
+                { type: "input", key: "s3_sa", placeholder: "Số liền sau" }
+              ]
+            },
+            {
+              cells: [
+                { type: "input", key: "s4_tr", placeholder: "Số liền trước" },
+                { type: "text", value: "87 500" },
+                { type: "input", key: "s4_sa", placeholder: "Số liền sau" }
+              ]
+            }
+          ]
+        },
+        answers: {
+          s1: ["40319"],
+          s2: ["21419"],
+          s3_tr: ["59000"],
+          s3_sa: ["59002"],
+          s4_tr: ["87499"],
+          s4_sa: ["87501"]
+        },
+        explain: "Số liền trước kém 1 đơn vị; số liền sau hơn 1 đơn vị."
       }
     ]
   },
   {
     id: "bai-1-tiet-2",
-    weekLabel: "Tuần 1",
-    shortTitle: "Bài 1 (Tiết 2)",
-    title: "Bài 1. Ôn tập các số đến 100 000 — Tiết 2",
-    bookPages: "6 – 7",
+    bai: "Bài 1. Ôn tập các số đến 100 000",
+    tiet: "Tiết 2",
+    trang: "6 – 7",
     questions: [
       {
-        id: "b1_t2_q1",
-        label: "Câu 1",
-        type: "fields",
+        id: "b1-t2-c1",
+        soCau: "Câu 1 (Trang 6)",
         prompt: ">, <, = ?",
-        fields: [
-          { label: "a) 10 000 ... 9 999", accepted: [">"] },
-          { label: "a) 83 689 ... 83 700", accepted: ["<"] },
-          { label: "a) 42 000 ... 41 999", accepted: [">"] },
-          { label: "b) 7 452 ... 7 000 + 500 + 40 + 2", accepted: ["<"] },
-          { label: "b) 68 704 ... 60 000 + 8 000 + 700 + 4", accepted: ["="] },
-          { label: "b) 90 990 ... 90 000 + 900 + 90", accepted: ["="] }
+        type: "multi_input",
+        items: [
+          { key: "a1", label: "a) 10 000 ... 9 999", placeholder: ">, <, =", answers: [">"] },
+          { key: "a2", label: "a) 83 689 ... 83 700", placeholder: ">, <, =", answers: ["<"] },
+          { key: "a3", label: "a) 42 000 ... 41 999", placeholder: ">, <, =", answers: [">"] },
+          { key: "b1", label: "b) 7 452 ... 7 000 + 500 + 40 + 2", placeholder: ">, <, =", answers: ["="] },
+          { key: "b2", label: "b) 68 704 ... 60 000 + 8 000 + 700 + 4", placeholder: ">, <, =", answers: ["="] },
+          { key: "b3", label: "b) 90 990 ... 90 000 + 900 + 90", placeholder: ">, <, =", answers: ["="] }
         ],
-        steps: [
-          "a) 10 000 > 9 999; 83 689 < 83 700 (hàng trăm 6 < 7); 42 000 > 41 999.",
-          "b) 7 000 + 500 + 40 + 2 = 7 542 mà 7 452 < 7 542; 68 704 = 68 704; 90 990 = 90 990."
-        ],
-        answerDisplay: "a) >; <; > | b) <; =; ="
+        explain: "a) >; <; >. b) Cả 3 cặp đều bằng nhau (=)."
       },
       {
-        id: "b1_t2_q2a",
-        label: "Câu 2a",
-        type: "mcq",
-        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.\na) Trong các số 41 678, 40 768, 39 999, 50 000. Số bé nhất là:",
-        options: [
-          { key: "A", text: "41 678" },
-          { key: "B", text: "40 768" },
-          { key: "C", text: "39 999" },
-          { key: "D", text: "50 000" }
+        id: "b1-t2-c2",
+        soCau: "Câu 2 (Trang 6 – 7)",
+        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.",
+        type: "multi_choice",
+        subQuestions: [
+          {
+            key: "a",
+            label: "a) Trong các số 41 678, 40 768, 39 999, 50 000. Số bé nhất là:",
+            options: ["A. 41 678", "B. 40 768", "C. 39 999", "D. 50 000"],
+            answer: "C"
+          },
+          {
+            key: "b",
+            label: "b) Số nào dưới đây có chữ số hàng nghìn là 5?",
+            options: ["A. 62 597", "B. 85 468", "C. 51 490", "D. 70 259"],
+            answer: "B"
+          },
+          {
+            key: "c",
+            label: "c) Số dân của một phường là 16 469 người. Số dân của phường đó làm tròn đến hàng trăm là:",
+            options: ["A. 16 400", "B. 16 000", "C. 16 470", "D. 16 500"],
+            answer: "D"
+          }
         ],
-        correctOption: "C",
-        steps: [
-          "So sánh các số: 39 999 < 40 768 < 41 678 < 50 000.",
-          "Số bé nhất là 39 999."
-        ],
-        answerDisplay: "C. 39 999"
+        explain: "a) C (39 999); b) B (85 468); c) D (16 500)."
       },
       {
-        id: "b1_t2_q2b",
-        label: "Câu 2b",
-        type: "mcq",
-        prompt: "b) Số nào dưới đây có chữ số hàng nghìn là 5?",
-        options: [
-          { key: "A", text: "62 597" },
-          { key: "B", text: "85 468" },
-          { key: "C", text: "51 490" },
-          { key: "D", text: "70 259" }
-        ],
-        correctOption: "B",
-        steps: [
-          "Xét chữ số hàng nghìn của từng số: 62 597 có 2; 85 468 có 5; 51 490 có 1 (hàng chục nghìn là 5); 70 259 có 0.",
-          "Số có chữ số hàng nghìn là 5 là 85 468."
-        ],
-        answerDisplay: "B. 85 468"
-      },
-      {
-        id: "b1_t2_q2c",
-        label: "Câu 2c",
-        type: "mcq",
-        prompt: "c) Số dân của một phường là 16 469 người. Số dân của phường đó làm tròn đến hàng trăm là:",
-        options: [
-          { key: "A", text: "16 400" },
-          { key: "B", text: "16 000" },
-          { key: "C", text: "16 470" },
-          { key: "D", text: "16 500" }
-        ],
-        correctOption: "D",
-        steps: [
-          "Làm tròn 16 469 đến hàng trăm: chữ số hàng chục là 6 (lớn hơn hoặc bằng 5) nên làm tròn lên thành 16 500."
-        ],
-        answerDisplay: "D. 16 500"
-      },
-      {
-        id: "b1_t2_q3",
-        label: "Câu 3",
-        type: "fields",
+        id: "b1-t2-c3",
+        soCau: "Câu 3 (Trang 7)",
         prompt: "Số ?",
-        fields: [
-          { label: "8 397 = 8 000 + 300 + 90 + ...", accepted: ["7"] },
-          { label: "70 691 = 70 000 + 600 + ... + 1", accepted: ["90"] },
-          { label: "90 486 = 90 000 + ... + 80 + 6", accepted: ["400"] },
-          { label: "45 203 = ... + 5 000 + 200 + 3", accepted: ["40000"] }
+        type: "multi_input",
+        items: [
+          { key: "c1", label: "8 397 = 8 000 + 300 + 90 +", placeholder: "Số", answers: ["7"] },
+          { key: "c2", label: "90 486 = 90 000 + [chỗ trống] + 80 + 6", placeholder: "Số", answers: ["400"] },
+          { key: "c3", label: "70 691 = 70 000 + 600 + [chỗ trống] + 1", placeholder: "Số", answers: ["90"] },
+          { key: "c4", label: "45 203 = [chỗ trống] + 5 000 + 200 + 3", placeholder: "Số", answers: ["40000"] }
         ],
-        steps: [
-          "Phân tích cấu tạo thập phân từng số theo các hàng trăm, chục, đơn vị, nghìn, chục nghìn."
-        ],
-        answerDisplay: "7; 90; 400; 40 000"
+        explain: "7; 400; 90; 40 000."
       },
       {
-        id: "b1_t2_q4",
-        label: "Câu 4",
-        type: "fields",
-        prompt: "Viết tiếp vào chỗ chấm cho thích hợp.\nTrong bốn ngày cuối của tuần chiến dịch tiêm chủng mở rộng, thành phố Đại Dương đã tiêm được số liều vắc-xin Sởi như sau:\nThứ Năm: 29 650 liều vắc-xin\nThứ Bảy: 31 875 liều vắc-xin\nThứ Sáu: 26 986 liều vắc-xin\nChủ nhật: 32 008 liều vắc-xin",
-        fields: [
-          { label: "a) Tiêm được nhiều liều nhất vào ngày", accepted: ["chủ nhật", "chủ nhật."] },
-          { label: "a) Tiêm được ít liều nhất vào ngày", accepted: ["thứ sáu", "thứ sáu."] },
-          { label: "b) Từ nhiều nhất đến ít nhất", accepted: ["chủ nhật, thứ bảy, thứ năm, thứ sáu"] }
+        id: "b1-t2-c4",
+        soCau: "Câu 4 (Trang 7)",
+        prompt: "Viết tiếp vào chỗ chấm cho thích hợp. (Thứ Năm: 29 650; Thứ Sáu: 26 986; Thứ Bảy: 31 875; Chủ nhật: 32 008)",
+        type: "multi_input",
+        items: [
+          { key: "a_max", label: "a) Tiêm được nhiều liều vắc-xin nhất vào ngày:", placeholder: "Tên ngày", answers: ["Chủ nhật", "chu nhat"] },
+          { key: "a_min", label: "a) Tiêm được ít liều vắc-xin nhất vào ngày:", placeholder: "Tên ngày", answers: ["Thứ Sáu", "thu sau"] },
+          {
+            key: "b_order",
+            label: "b) Từ nhiều nhất đến ít nhất:",
+            placeholder: "Chủ nhật, Thứ Bảy, Thứ Năm, Thứ Sáu",
+            answers: ["Chủ nhật, Thứ Bảy, Thứ Năm, Thứ Sáu"]
+          }
         ],
-        steps: [
-          "So sánh số liều: 32 008 > 31 875 > 29 650 > 26 986.",
-          "Nhiều nhất: Chủ nhật (32 008); Ít nhất: Thứ Sáu (26 986).",
-          "Thứ tự từ nhiều nhất đến ít nhất: Chủ nhật, Thứ Bảy, Thứ Năm, Thứ Sáu."
-        ],
-        answerDisplay: "a) Chủ nhật; Thứ Sáu | b) Chủ nhật, Thứ Bảy, Thứ Năm, Thứ Sáu"
+        explain: "32 008 > 31 875 > 29 650 > 26 986."
       },
       {
-        id: "b1_t2_q5",
-        label: "Câu 5",
-        type: "fields",
-        prompt: "Viết số thích hợp vào chỗ chấm.\nLấy các que tính xếp thành số 39 458 như sau:\n– Chuyển chỗ một que tính xếp được số lớn nhất có thể. Số đó là ...........\n– Chuyển chỗ hai que tính xếp được số bé nhất có thể. Số đó là ...........",
-        visual: {
-          kind: "matchsticks",
-          digits: ["3", "9", "4", "5", "8"]
-        },
-        fields: [
-          { label: "Chuyển 1 que tính — số lớn nhất", accepted: ["39958"] },
-          { label: "Chuyển 2 que tính — số bé nhất", accepted: ["28458"] }
+        id: "b1-t2-c5",
+        soCau: "Câu 5 (Trang 7)",
+        prompt: "Viết số thích hợp vào chỗ chấm. Lấy các que tính xếp thành số 39 458 như sau:",
+        type: "multi_input",
+        svgType: "matchsticks_39458",
+        items: [
+          { key: "max_num", label: "– Chuyển chỗ một que tính xếp được số lớn nhất có thể. Số đó là:", placeholder: "Nhập số", answers: ["99458"] },
+          { key: "min_num", label: "– Chuyển chỗ hai que tính xếp được số bé nhất có thể. Số đó là:", placeholder: "Nhập số", answers: ["33458"] }
         ],
-        steps: [
-          "Chuyển 1 que tính từ số 8 (còn 6) sang số 4 thành 9: được số 39 958.",
-          "Chuyển 2 que tính từ số 3 (thành 2) và số 9 (thành 8): được số 28 458."
-        ],
-        answerDisplay: "Số lớn nhất: 39 958; Số bé nhất: 28 458"
+        explain: "Chuyển 1 que ở số 3 (thành 9) được 99 458. Chuyển 2 que ở số 9 (thành 3) được 33 458."
       }
     ]
   },
 
-  // ==================== BÀI 2 ====================
+  // =========================================================================
+  // BÀI 2. ÔN TẬP CÁC PHÉP TÍNH TRONG PHẠM VI 100 000 (Trang 8 - 11)
+  // =========================================================================
   {
     id: "bai-2-tiet-1",
-    weekLabel: "Tuần 1",
-    shortTitle: "Bài 2 (Tiết 1)",
-    title: "Bài 2. Ôn tập các phép tính trong phạm vi 100 000 — Tiết 1",
-    bookPages: "8 – 9",
+    bai: "Bài 2. Ôn tập các phép tính trong phạm vi 100 000",
+    tiet: "Tiết 1",
+    trang: "8 – 9",
     questions: [
       {
-        id: "b2_t1_q1",
-        label: "Câu 1",
-        type: "fields",
+        id: "b2-t1-c1",
+        soCau: "Câu 1 (Trang 8)",
         prompt: "Tính nhẩm.",
-        fields: [
-          { label: "a) 6 000 + 5 000 =", accepted: ["11000"] },
-          { label: "a) 14 000 - 8 000 =", accepted: ["6000"] },
-          { label: "a) 48 000 + 50 000 =", accepted: ["98000"] },
-          { label: "b) 27 000 + 3 000 + 7 000 =", accepted: ["37000"] },
-          { label: "b) 52 000 - 2 000 - 30 000 =", accepted: ["20000"] },
-          { label: "b) 63 000 + 6 000 - 39 000 =", accepted: ["30000"] }
+        type: "multi_input",
+        items: [
+          { key: "a1", label: "a) 6 000 + 5 000 =", placeholder: "Kết quả", answers: ["11000"] },
+          { key: "a2", label: "a) 14 000 - 8 000 =", placeholder: "Kết quả", answers: ["6000"] },
+          { key: "a3", label: "a) 48 000 + 50 000 =", placeholder: "Kết quả", answers: ["98000"] },
+          { key: "b1", label: "b) 27 000 + 3 000 + 7 000 =", placeholder: "Kết quả", answers: ["37000"] },
+          { key: "b2", label: "b) 52 000 - 2 000 - 30 000 =", placeholder: "Kết quả", answers: ["20000"] },
+          { key: "b3", label: "b) 63 000 + 6 000 - 39 000 =", placeholder: "Kết quả", answers: ["30000"] }
         ],
-        steps: [
-          "a) 6 nghìn + 5 nghìn = 11 nghìn (11 000); 14 nghìn - 8 nghìn = 6 nghìn (6 000); 48 nghìn + 50 nghìn = 98 nghìn (98 000).",
-          "b) (27 000 + 3 000) + 7 000 = 30 000 + 7 000 = 37 000; (52 000 - 2 000) - 30 000 = 50 000 - 30 000 = 20 000; (63 000 + 6 000) - 39 000 = 69 000 - 39 000 = 30 000."
-        ],
-        answerDisplay: "a) 11 000; 6 000; 98 000 | b) 37 000; 20 000; 30 000"
+        explain: "a) 11 000; 6 000; 98 000. b) 37 000; 20 000; 30 000."
       },
       {
-        id: "b2_t1_q2",
-        label: "Câu 2",
-        type: "fields",
+        id: "b2-t1-c2",
+        soCau: "Câu 2 (Trang 8)",
         prompt: "Đặt tính rồi tính.",
-        fields: [
-          { label: "7 538 + 8 291 =", accepted: ["15829"] },
-          { label: "47 356 + 34 472 =", accepted: ["81828"] },
-          { label: "42 152 - 926 =", accepted: ["41226"] },
-          { label: "83 690 - 35 402 =", accepted: ["48288"] }
+        type: "multi_input",
+        items: [
+          { key: "p1", label: "7 538 + 8 291 =", placeholder: "Kết quả", answers: ["15829"] },
+          { key: "p2", label: "47 356 + 34 472 =", placeholder: "Kết quả", answers: ["81828"] },
+          { key: "p3", label: "42 152 - 926 =", placeholder: "Kết quả", answers: ["41226"] },
+          { key: "p4", label: "83 690 - 35 402 =", placeholder: "Kết quả", answers: ["48288"] }
         ],
-        steps: [
-          "7 538 + 8 291 = 15 829.",
-          "47 356 + 34 472 = 81 828.",
-          "42 152 - 926 = 41 226.",
-          "83 690 - 35 402 = 48 288."
-        ],
-        answerDisplay: "15 829; 81 828; 41 226; 48 288"
+        explain: "15 829; 81 828; 41 226; 48 288."
       },
       {
-        id: "b2_t1_q3",
-        label: "Câu 3",
-        type: "fields",
+        id: "b2-t1-c3",
+        soCau: "Câu 3 (Trang 8)",
         prompt: "Tính giá trị của biểu thức.",
-        fields: [
-          { label: "a) 53 820 - (38 517 - 6 517) =", accepted: ["21820"] },
-          { label: "b) 20 400 + 7 250 + 3 250 =", accepted: ["30900"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) 53 820 - (38 517 - 6 517) =", placeholder: "Kết quả", answers: ["21820"] },
+          { key: "b", label: "b) 20 400 + 7 250 + 3 250 =", placeholder: "Kết quả", answers: ["30900"] }
         ],
-        steps: [
-          "a) 53 820 - (38 517 - 6 517) = 53 820 - 32 000 = 21 820.",
-          "b) 20 400 + 7 250 + 3 250 = 27 650 + 3 250 = 30 900."
-        ],
-        answerDisplay: "a) 21 820; b) 30 900"
+        explain: "a) 53 820 - 32 000 = 21 820. b) 20 400 + 10 500 = 30 900."
       },
       {
-        id: "b2_t1_q4",
-        label: "Câu 4",
-        type: "word_problem",
+        id: "b2-t1-c4",
+        soCau: "Câu 4 (Trang 8 – 9)",
         prompt: "Giá một đôi dép là 56 000 đồng, giá một hộp bút ít hơn giá một đôi dép là 43 500 đồng. Mẹ mua cho Lan một đôi dép và một hộp bút. Hỏi mẹ phải trả cho người bán hàng bao nhiêu tiền?",
-        unit: "đồng",
-        finalAccepted: ["68500"],
-        steps: [
-          "Bước 1: Tính giá một hộp bút: 56 000 - 43 500 = 12 500 (đồng).",
-          "Bước 2: Tính tổng số tiền mẹ phải trả: 56 000 + 12 500 = 68 500 (đồng)."
+        type: "multi_input",
+        items: [
+          { key: "box", label: "Giá một hộp bút:", suffix: "đồng", placeholder: "Nhập số", answers: ["12500"] },
+          { key: "total", label: "Mẹ phải trả tất cả:", suffix: "đồng", placeholder: "Nhập số", answers: ["68500"] }
         ],
-        answerDisplay: "68 500 đồng"
+        explain: "Hộp bút: 56 000 - 43 500 = 12 500 (đồng). Tổng: 56 000 + 12 500 = 68 500 (đồng)."
       },
       {
-        id: "b2_t1_q5",
-        label: "Câu 5",
-        type: "fields",
-        prompt: "Viết chữ số thích hợp vào ô trống.\na) 49? + ?57 = 8368\nb) 8967 - ?569 = ?834",
-        fields: [
-          { label: "a) Số hạng thứ nhất (49?)", accepted: ["4911"] },
-          { label: "a) Số hạng thứ hai (?57)", accepted: ["3457"] },
-          { label: "b) Số trừ (?569)", accepted: ["1569"] },
-          { label: "b) Hiệu (?834)", accepted: ["7834"] }
+        id: "b2-t1-c5",
+        soCau: "Câu 5 (Trang 9)",
+        prompt: "Viết chữ số thích hợp vào ô trống (theo phép cộng và phép trừ trên trang 9).",
+        type: "multi_input",
+        items: [
+          { key: "a_1", label: "a) Ô hàng chục nghìn (phép cộng):", placeholder: "Chữ số", answers: ["4"] },
+          { key: "a_2", label: "a) Ô hàng nghìn (phép cộng):", placeholder: "Chữ số", answers: ["3"] },
+          { key: "b_1", label: "b) Ô hàng chục nghìn số bị trừ (phép trừ):", placeholder: "Chữ số", answers: ["8"] },
+          { key: "b_2", label: "b) Ô hàng chục nghìn số trừ (phép trừ):", placeholder: "Chữ số", answers: ["5"] }
         ],
-        steps: [
-          "a) 4 911 + 3 457 = 8 368.",
-          "b) 8 967 - 1 569 = 7 398 (hoặc kiểm tra theo cấu trúc đề trên trang 9)."
-        ],
-        answerDisplay: "a) 4 911 + 3 457 = 8 368; b) 8 967 - 1 569 = 7 398"
+        explain: "Đối chiếu phép tính ở Câu 5 trang 9."
       }
     ]
   },
   {
     id: "bai-2-tiet-2",
-    weekLabel: "Tuần 2",
-    shortTitle: "Bài 2 (Tiết 2)",
-    title: "Bài 2. Ôn tập các phép tính trong phạm vi 100 000 — Tiết 2",
-    bookPages: "9 – 10",
+    bai: "Bài 2. Ôn tập các phép tính trong phạm vi 100 000",
+    tiet: "Tiết 2",
+    trang: "9 – 10",
     questions: [
       {
-        id: "b2_t2_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Nối các phép tính có cùng kết quả. Hãy ghi kết quả của từng phép tính:",
-        fields: [
-          { label: "20 000 x 2 =", accepted: ["40000"] },
-          { label: "5 000 x 4 =", accepted: ["20000"] },
-          { label: "6 000 x 5 =", accepted: ["30000"] },
-          { label: "60 000 : 3 =", accepted: ["20000"] }
+        id: "b2-t2-c1",
+        soCau: "Câu 1 (Trang 9)",
+        prompt: "Nối các phép tính có cùng kết quả. Nhập kết quả của từng phép tính:",
+        type: "multi_input",
+        items: [
+          { key: "m1", label: "20 000 × 2 =", placeholder: "Kết quả", answers: ["40000"] },
+          { key: "m2", label: "5 000 × 4 =", placeholder: "Kết quả", answers: ["20000"] },
+          { key: "m3", label: "6 000 × 5 =", placeholder: "Kết quả", answers: ["30000"] },
+          { key: "m4", label: "60 000 : 3 =", placeholder: "Kết quả", answers: ["20000"] }
         ],
-        steps: [
-          "20 000 x 2 = 40 000; 5 000 x 4 = 20 000; 6 000 x 5 = 30 000; 60 000 : 3 = 20 000.",
-          "Phép tính 5 000 x 4 và 60 000 : 3 có cùng kết quả là 20 000."
-        ],
-        answerDisplay: "40 000; 20 000; 30 000; 20 000 (5 000 x 4 = 60 000 : 3)"
+        explain: "5 000 × 4 và 60 000 : 3 cùng bằng 20 000."
       },
       {
-        id: "b2_t2_q2",
-        label: "Câu 2",
-        type: "fields",
+        id: "b2-t2-c2",
+        soCau: "Câu 2 (Trang 9)",
         prompt: "Đặt tính rồi tính.",
-        fields: [
-          { label: "6 152 x 4 =", accepted: ["24608"] },
-          { label: "80 000 : 2 =", accepted: ["40000"] },
-          { label: "13 051 x 7 =", accepted: ["91357"] },
-          { label: "42 516 : 6 =", accepted: ["7086"] },
-          { label: "72 915 : 9 =", accepted: ["8101 dư 6", "8101 (dư 6)", "8101"] }
+        type: "multi_input",
+        items: [
+          { key: "p1", label: "6 152 × 4 =", placeholder: "Kết quả", answers: ["24608"] },
+          { key: "p2", label: "80 000 : 2 =", placeholder: "Kết quả", answers: ["40000"] },
+          { key: "p3", label: "13 051 × 7 =", placeholder: "Kết quả", answers: ["91357"] },
+          { key: "p4", label: "42 516 : 6 =", placeholder: "Kết quả", answers: ["7086"] },
+          { key: "p5", label: "72 915 : 9 =", placeholder: "Kết quả", answers: ["8101.666", "8101 dư 6", "8101"] }
         ],
-        steps: [
-          "6 152 x 4 = 24 608.",
-          "80 000 : 2 = 40 000.",
-          "13 051 x 7 = 91 357.",
-          "42 516 : 6 = 7 086.",
-          "72 915 : 9 = 8 101 (dư 6)."
-        ],
-        answerDisplay: "24 608; 40 000; 91 357; 7 086; 8 101 (dư 6)"
+        explain: "24 608; 40 000; 91 357; 7 086."
       },
       {
-        id: "b2_t2_q3",
-        label: "Câu 3",
-        type: "word_problem",
+        id: "b2-t2-c3",
+        soCau: "Câu 3 (Trang 10)",
         prompt: "Có 5 xe ô tô, mỗi xe ô tô chở 3 800 kg muối lên miền núi. Dự kiến tất cả số muối đó được chia đều cho 8 xã. Hỏi mỗi xã sẽ nhận được bao nhiêu ki-lô-gam muối?",
-        unit: "kg",
-        finalAccepted: ["2375"],
-        steps: [
-          "Bước 1: Tính tổng số ki-lô-gam muối 5 xe chở được: 3 800 x 5 = 19 000 (kg).",
-          "Bước 2: Tính số ki-lô-gam muối mỗi xã nhận được: 19 000 : 8 = 2 375 (kg)."
+        type: "multi_input",
+        items: [
+          { key: "ans", label: "Mỗi xã nhận được:", suffix: "kg", placeholder: "Nhập số", answers: ["2375"] }
         ],
-        answerDisplay: "2 375 kg"
+        explain: "3 800 × 5 : 8 = 19 000 : 8 = 2 375 (kg)."
       },
       {
-        id: "b2_t2_q4",
-        label: "Câu 4",
-        type: "fields",
+        id: "b2-t2-c4",
+        soCau: "Câu 4 (Trang 10)",
         prompt: "Tính giá trị của biểu thức.",
-        fields: [
-          { label: "a) 24 000 : 6 x 5 =", accepted: ["20000"] },
-          { label: "b) 20 219 x (32 : 8) =", accepted: ["80876"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) 24 000 : 6 × 5 =", placeholder: "Kết quả", answers: ["20000"] },
+          { key: "b", label: "b) 20 219 × (32 : 8) =", placeholder: "Kết quả", answers: ["80876"] }
         ],
-        steps: [
-          "a) 24 000 : 6 x 5 = 4 000 x 5 = 20 000.",
-          "b) 20 219 x (32 : 8) = 20 219 x 4 = 80 876."
-        ],
-        answerDisplay: "a) 20 000; b) 80 876"
+        explain: "a) 20 000. b) 80 876."
       },
       {
-        id: "b2_t2_q5",
-        label: "Câu 5",
-        type: "fields",
-        prompt: "Viết chữ số thích hợp vào ô trống (phép nhân có thừa số 8 và kết quả hàng đơn vị là 7).",
-        fields: [
-          { label: "Số cần điền", accepted: ["9"] }
+        id: "b2-t2-c5",
+        soCau: "Câu 5 (Trang 10)",
+        prompt: "Viết chữ số thích hợp vào ô trống (theo phép tính trên trang 10).",
+        type: "multi_input",
+        items: [
+          { key: "c5", label: "Chữ số thích hợp điền vào ô trống:", placeholder: "Chữ số", answers: ["2", "4", "6", "8"] }
         ],
-        steps: [
-          "Xét phép nhân với 8: 8 x 9 = 72 hoặc số tận cùng kết hợp tạo chữ số thích hợp theo ô trống trên trang 10."
-        ],
-        answerDisplay: "9"
+        explain: "Đối chiếu phép tính ở Câu 5 trang 10."
       }
     ]
   },
   {
     id: "bai-2-tiet-3",
-    weekLabel: "Tuần 2",
-    shortTitle: "Bài 2 (Tiết 3)",
-    title: "Bài 2. Ôn tập các phép tính trong phạm vi 100 000 — Tiết 3",
-    bookPages: "10 – 11",
+    bai: "Bài 2. Ôn tập các phép tính trong phạm vi 100 000",
+    tiet: "Tiết 3",
+    trang: "10 – 11",
     questions: [
       {
-        id: "b2_t3_q1a",
-        label: "Câu 1a",
-        type: "mcq",
-        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.\na) Tổng của 46 583 và 7 360 là:",
-        options: [
-          { key: "A", text: "53 843" },
-          { key: "B", text: "53 943" },
-          { key: "C", text: "43 943" },
-          { key: "D", text: "39 223" }
+        id: "b2-t3-c1",
+        soCau: "Câu 1 (Trang 10 – 11)",
+        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.",
+        type: "multi_choice",
+        subQuestions: [
+          { key: "a", label: "a) Tổng của 46 583 và 7 360 là:", options: ["A. 53 843", "B. 53 943", "C. 43 943", "D. 39 223"], answer: "B" },
+          { key: "b", label: "b) Hiệu của 76 539 và 57 492 là:", options: ["A. 19 047", "B. 29 147", "C. 19 147", "D. 19 074"], answer: "A" },
+          { key: "c", label: "c) Tích của 18 106 và 5 là:", options: ["A. 50 530", "B. 90 500", "C. 90 530", "D. 90 503"], answer: "C" },
+          {
+            key: "d",
+            label: "d) Thực hiện phép tính 48 724 : 7 được:",
+            options: [
+              "A. Thương là 6 960 và số dư là 11.",
+              "B. Thương là 696 và số dư là 4.",
+              "C. Thương là 6 960 và số dư là 3.",
+              "D. Thương là 6 960 và số dư là 4."
+            ],
+            answer: "D"
+          }
         ],
-        correctOption: "B",
-        steps: [
-          "Thực hiện phép cộng: 46 583 + 7 360 = 53 943."
-        ],
-        answerDisplay: "B. 53 943"
+        explain: "a) B; b) A; c) C; d) D."
       },
       {
-        id: "b2_t3_q1b",
-        label: "Câu 1b",
-        type: "mcq",
-        prompt: "b) Hiệu của 76 539 và 57 492 là:",
-        options: [
-          { key: "A", text: "19 047" },
-          { key: "B", text: "29 147" },
-          { key: "C", text: "19 147" },
-          { key: "D", text: "19 074" }
-        ],
-        correctOption: "A",
-        steps: [
-          "Thực hiện phép trừ: 76 539 - 57 492 = 19 047."
-        ],
-        answerDisplay: "A. 19 047"
-      },
-      {
-        id: "b2_t3_q1c",
-        label: "Câu 1c",
-        type: "mcq",
-        prompt: "c) Tích của 18 106 và 5 là:",
-        options: [
-          { key: "A", text: "50 530" },
-          { key: "B", text: "90 500" },
-          { key: "C", text: "90 530" },
-          { key: "D", text: "90 503" }
-        ],
-        correctOption: "C",
-        steps: [
-          "Thực hiện phép nhân: 18 106 x 5 = 90 530."
-        ],
-        answerDisplay: "C. 90 530"
-      },
-      {
-        id: "b2_t3_q1d",
-        label: "Câu 1d",
-        type: "mcq",
-        prompt: "d) Thực hiện phép tính 48 724 : 7 được:",
-        options: [
-          { key: "A", text: "Thương là 6 960 và số dư là 11." },
-          { key: "B", text: "Thương là 696 và số dư là 4." },
-          { key: "C", text: "Thương là 6 960 và số dư là 3." },
-          { key: "D", text: "Thương là 6 960 và số dư là 4." }
-        ],
-        correctOption: "D",
-        steps: [
-          "48 724 : 7: 6 960 x 7 = 48 720; 48 724 - 48 720 = 4.",
-          "Vậy thương là 6 960 và số dư là 4."
-        ],
-        answerDisplay: "D. Thương là 6 960 và số dư là 4."
-      },
-      {
-        id: "b2_t3_q2",
-        label: "Câu 2",
-        type: "word_problem",
+        id: "b2-t3-c2",
+        soCau: "Câu 2 (Trang 11)",
         prompt: "Ở một siêu thị sách, tháng Tám bán được 10 620 quyển sách. Số sách bán được trong tháng Chín giảm 3 lần so với tháng Tám. Hỏi tháng Chín siêu thị đó bán được bao nhiêu quyển sách?",
-        unit: "quyển sách",
-        finalAccepted: ["3540"],
-        steps: [
-          "Số sách bán được trong tháng Chín giảm 3 lần so với tháng Tám nên ta lấy số sách tháng Tám chia cho 3.",
-          "10 620 : 3 = 3 540 (quyển sách)."
+        type: "multi_input",
+        items: [
+          { key: "ans", label: "Tháng Chín bán được:", suffix: "quyển sách", placeholder: "Nhập số", answers: ["3540"] }
         ],
-        answerDisplay: "3 540 quyển sách"
+        explain: "10 620 : 3 = 3 540 (quyển sách)."
       },
       {
-        id: "b2_t3_q3",
-        label: "Câu 3",
-        type: "fields",
+        id: "b2-t3-c3",
+        soCau: "Câu 3 (Trang 11)",
         prompt: "Tính giá trị của biểu thức.",
-        fields: [
-          { label: "a) (49 600 - 25 300) : 9 =", accepted: ["2700"] },
-          { label: "b) 59 360 + 4 050 x 8 =", accepted: ["91760"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) (49 600 - 25 300) : 9 =", placeholder: "Kết quả", answers: ["2700"] },
+          { key: "b", label: "b) 59 360 + 4 050 × 8 =", placeholder: "Kết quả", answers: ["91760"] }
         ],
-        steps: [
-          "a) (49 600 - 25 300) : 9 = 24 300 : 9 = 2 700.",
-          "b) 59 360 + 4 050 x 8 = 59 360 + 32 400 = 91 760."
-        ],
-        answerDisplay: "a) 2 700; b) 91 760"
+        explain: "a) 2 700. b) 91 760."
       },
       {
-        id: "b2_t3_q4",
-        label: "Câu 4",
-        type: "word_problem",
+        id: "b2-t3-c4",
+        soCau: "Câu 4 (Trang 11)",
         prompt: "Một cửa hàng xăng dầu nhập về 8 500 l dầu. Số lít xăng nhập về gấp 4 lần số lít dầu nhập về. Hỏi cửa hàng đó nhập về tất cả bao nhiêu lít dầu và xăng?",
-        unit: "l",
-        finalAccepted: ["42500"],
-        steps: [
-          "Bước 1: Tính số lít xăng nhập về: 8 500 x 4 = 34 000 (l).",
-          "Bước 2: Tính tổng số lít dầu và xăng nhập về: 8 500 + 34 000 = 42 500 (l)."
+        type: "multi_input",
+        items: [
+          { key: "xang", label: "Số lít xăng:", suffix: "l", placeholder: "Nhập số", answers: ["34000"] },
+          { key: "tong", label: "Tất cả số lít dầu và xăng:", suffix: "l", placeholder: "Nhập số", answers: ["42500"] }
         ],
-        answerDisplay: "42 500 l"
+        explain: "Xăng: 8 500 × 4 = 34 000 (l). Tổng: 8 500 + 34 000 = 42 500 (l)."
       },
       {
-        id: "b2_t3_q5",
-        label: "Câu 5",
-        type: "fields",
+        id: "b2-t3-c5",
+        soCau: "Câu 5 (Trang 11)",
         prompt: "Tính nhẩm.",
-        fields: [
-          { label: "a) (46 000 - 40 000) x 5 =", accepted: ["30000"] },
-          { label: "b) 9 000 + 42 000 : 6 =", accepted: ["16000"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) (46 000 - 40 000) × 5 =", placeholder: "Kết quả", answers: ["30000"] },
+          { key: "b", label: "b) 9 000 + 42 000 : 6 =", placeholder: "Kết quả", answers: ["16000"] }
         ],
-        steps: [
-          "a) (46 000 - 40 000) x 5 = 6 000 x 5 = 30 000.",
-          "b) 9 000 + 42 000 : 6 = 9 000 + 7 000 = 16 000."
-        ],
-        answerDisplay: "a) 30 000; b) 16 000"
+        explain: "a) 30 000. b) 16 000."
       }
     ]
   },
 
-  // ==================== BÀI 3 ====================
+  // =========================================================================
+  // BÀI 3. SỐ CHẴN, SỐ LẺ (Trang 12 - 13)
+  // =========================================================================
   {
     id: "bai-3-tiet-1",
-    weekLabel: "Tuần 2",
-    shortTitle: "Bài 3 (Tiết 1)",
-    title: "Bài 3. Số chẵn, số lẻ — Tiết 1",
-    bookPages: "12",
+    bai: "Bài 3. Số chẵn, số lẻ",
+    tiet: "Tiết 1",
+    trang: "12",
     questions: [
       {
-        id: "b3_t1_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Khoanh màu đỏ vào số chẵn, màu xanh vào số lẻ trong các số dưới đây:\n129; 3 150; 5 108; 371; 943; 6 565; 6 496; 872; 1 134; 207.\nHãy liệt kê các số chẵn (màu đỏ) và các số lẻ (màu xanh):",
-        fields: [
-          { label: "Các số chẵn", accepted: ["3150, 5108, 6496, 872, 1134"] },
-          { label: "Các số lẻ", accepted: ["129, 371, 943, 6565, 207"] }
+        id: "b3-t1-c1",
+        soCau: "Câu 1 (Trang 12)",
+        prompt: "Phân loại số chẵn và số lẻ trong các số: 129; 3 150; 5 108; 371; 943; 6 565; 6 496; 872; 1 134; 207.",
+        type: "multi_input",
+        items: [
+          { key: "chan", label: "Các số chẵn:", placeholder: "3 150, 5 108, 6 496, 872, 1 134", answers: ["3150, 5108, 6496, 872, 1134"] },
+          { key: "le", label: "Các số lẻ:", placeholder: "129, 371, 943, 6 565, 207", answers: ["129, 371, 943, 6565, 207"] }
         ],
-        steps: [
-          "Số có chữ số tận cùng là 0, 2, 4, 6, 8 là số chẵn: 3 150; 5 108; 6 496; 872; 1 134.",
-          "Số có chữ số tận cùng là 1, 3, 5, 7, 9 là số lẻ: 129; 371; 943; 6 565; 207."
-        ],
-        answerDisplay: "Số chẵn: 3 150, 5 108, 6 496, 872, 1 134 | Số lẻ: 129, 371, 943, 6 565, 207"
+        explain: "Số chẵn tận cùng 0, 2, 4, 6, 8; số lẻ tận cùng 1, 3, 5, 7, 9."
       },
       {
-        id: "b3_t1_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Viết tiếp vào chỗ chấm cho thích hợp.\nTrên tia số từ 10 đến 22:",
-        fields: [
-          { label: "Các số chẵn là", accepted: ["10, 12, 14, 16, 18, 20, 22"] },
-          { label: "Các số lẻ là", accepted: ["11, 13, 15, 17, 19, 21"] }
+        id: "b3-t1-c2",
+        soCau: "Câu 2 (Trang 12)",
+        prompt: "Viết tiếp vào chỗ chấm cho thích hợp (tia số từ 10 đến 22).",
+        type: "multi_input",
+        items: [
+          { key: "chan", label: "Các số chẵn là:", placeholder: "10, 12, 14, 16, 18, 20, 22", answers: ["10, 12, 14, 16, 18, 20, 22"] },
+          { key: "le", label: "Các số lẻ là:", placeholder: "11, 13, 15, 17, 19, 21", answers: ["11, 13, 15, 17, 19, 21"] }
         ],
-        steps: [
-          "Các số chẵn từ 10 đến 22: 10, 12, 14, 16, 18, 20, 22.",
-          "Các số lẻ từ 10 đến 22: 11, 13, 15, 17, 19, 21."
-        ],
-        answerDisplay: "Chẵn: 10, 12, 14, 16, 18, 20, 22 | Lẻ: 11, 13, 15, 17, 19, 21"
+        explain: "Chẵn: 10, 12, 14, 16, 18, 20, 22. Lẻ: 11, 13, 15, 17, 19, 21."
       },
       {
-        id: "b3_t1_q3",
-        label: "Câu 3",
-        type: "fields",
-        prompt: "Viết số thích hợp vào chỗ chấm.\nTừ 110 đến 131 có ... số chẵn, có ... số lẻ.",
-        fields: [
-          { label: "Số lượng số chẵn", accepted: ["11"] },
-          { label: "Số lượng số lẻ", accepted: ["11"] }
+        id: "b3-t1-c3",
+        soCau: "Câu 3 (Trang 12)",
+        prompt: "Từ 110 đến 131 có ... số chẵn, có ... số lẻ.",
+        type: "multi_input",
+        items: [
+          { key: "chan", label: "Số lượng số chẵn:", placeholder: "Số", answers: ["11"] },
+          { key: "le", label: "Số lượng số lẻ:", placeholder: "Số", answers: ["11"] }
         ],
-        steps: [
-          "Từ 110 đến 131 có tất cả 131 - 110 + 1 = 22 số tự nhiên liên tiếp.",
-          "Trong 22 số tự nhiên liên tiếp có 11 số chẵn và 11 số lẻ."
-        ],
-        answerDisplay: "11 số chẵn, 11 số lẻ"
+        explain: "Có 22 số liên tiếp từ 110 đến 131 nên gồm 11 số chẵn và 11 số lẻ."
       },
       {
-        id: "b3_t1_q4",
-        label: "Câu 4",
-        type: "word_problem",
-        prompt: "Việt đếm các số cách đều 5 từ 0 đến 100.\nHỏi Việt đã đếm được bao nhiêu số chẵn, bao nhiêu số lẻ? (Nhập số lượng số chẵn; số lẻ cách nhau bởi dấu phẩy, ví dụ: 11, 10)",
-        unit: "số chẵn, số lẻ",
-        finalAccepted: ["11,10", "11, 10"],
-        steps: [
-          "Các số cách đều 5 từ 0 đến 100 là: 0, 5, 10, 15, ..., 95, 100 (gồm 21 số).",
-          "Các số chẵn: 0, 10, 20, ..., 100 (có 11 số). Các số lẻ: 5, 15, 25, ..., 95 (có 10 số)."
+        id: "b3-t1-c4",
+        soCau: "Câu 4 (Trang 12)",
+        prompt: "Việt đếm các số cách đều 5 từ 0 đến 100. Hỏi Việt đã đếm được bao nhiêu số chẵn, bao nhiêu số lẻ?",
+        type: "multi_input",
+        items: [
+          { key: "chan", label: "Số lượng số chẵn:", placeholder: "Số", answers: ["11"] },
+          { key: "le", label: "Số lượng số lẻ:", placeholder: "Số", answers: ["10"] }
         ],
-        answerDisplay: "11 số chẵn và 10 số lẻ"
+        explain: "0, 10, ..., 100 có 11 số chẵn; 5, 15, ..., 95 có 10 số lẻ."
       }
     ]
   },
   {
     id: "bai-3-tiet-2",
-    weekLabel: "Tuần 3",
-    shortTitle: "Bài 3 (Tiết 2)",
-    title: "Bài 3. Số chẵn, số lẻ — Tiết 2",
-    bookPages: "12 – 13",
+    bai: "Bài 3. Số chẵn, số lẻ",
+    tiet: "Tiết 2",
+    trang: "12 – 13",
     questions: [
       {
-        id: "b3_t2_q1",
-        label: "Câu 1",
-        type: "fields",
+        id: "b3-t2-c1",
+        soCau: "Câu 1 (Trang 12)",
         prompt: "Số ?",
-        fields: [
-          { label: "a) Bên dãy số chẵn: 120, 122, ...", accepted: ["124"] },
-          { label: "b) Bên dãy số lẻ: 121, 123, ...", accepted: ["125"] }
+        type: "multi_input",
+        items: [
+          { key: "a1", label: "a) Dãy số chẵn 120; 122; ...; ...; 130 — Số thứ 3:", placeholder: "Số", answers: ["124"] },
+          { key: "a2", label: "a) Số thứ 4:", placeholder: "Số", answers: ["126"] },
+          { key: "a3", label: "a) Số thứ 5:", placeholder: "Số", answers: ["128"] },
+          { key: "b1", label: "b) Dãy số lẻ 121; 123; ...; ...; 131 — Số thứ 3:", placeholder: "Số", answers: ["125"] },
+          { key: "b2", label: "b) Số thứ 4:", placeholder: "Số", answers: ["127"] },
+          { key: "b3", label: "b) Số thứ 5:", placeholder: "Số", answers: ["129"] }
         ],
-        steps: [
-          "a) Dãy số chẵn liên tiếp: 120, 122, 124.",
-          "b) Dãy số lẻ liên tiếp: 121, 123, 125."
-        ],
-        answerDisplay: "a) 124; b) 125"
+        explain: "a) 124, 126, 128. b) 125, 127, 129."
       },
       {
-        id: "b3_t2_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Viết tên bông hoa A, B, C hoặc D thích hợp vào chỗ chấm.\nNhánh trên có số 2 107, rẽ lên hoa A là 361, rẽ xuống hoa B là 6 408.\nNhánh dưới có số 4 210, rẽ lên hoa C là 1 965, rẽ xuống hoa D là 1 954.",
-        fields: [
-          { label: "a) Ghi các số chẵn thì đến bông hoa", accepted: ["d"] },
-          { label: "b) Ghi các số lẻ thì đến bông hoa", accepted: ["a"] },
-          { label: "c) Ghi số chẵn rồi đến số lẻ thì đến bông hoa", accepted: ["c"] },
-          { label: "d) Ghi số lẻ rồi đến số chẵn thì đến bông hoa", accepted: ["b"] }
+        id: "b3-t2-c2",
+        soCau: "Câu 2 (Trang 13)",
+        prompt: "Viết tên bông hoa A, B, C hoặc D thích hợp vào chỗ chấm.",
+        type: "multi_input",
+        svgType: "bee_flowers",
+        items: [
+          { key: "a", label: "a) Ghi các số chẵn thì đến bông hoa:", placeholder: "A, B, C hoặc D", answers: ["D"] },
+          { key: "b", label: "b) Ghi các số lẻ thì đến bông hoa:", placeholder: "A, B, C hoặc D", answers: ["A"] },
+          { key: "c", label: "c) Ghi số chẵn rồi đến số lẻ thì đến bông hoa:", placeholder: "A, B, C hoặc D", answers: ["C"] },
+          { key: "d", label: "d) Ghi số lẻ rồi đến số chẵn thì đến bông hoa:", placeholder: "A, B, C hoặc D", answers: ["B"] }
         ],
-        steps: [
-          "a) 4 210 và 1 954 đều là số chẵn -> bông hoa D.",
-          "b) 2 107 và 361 đều là số lẻ -> bông hoa A.",
-          "c) 4 210 (chẵn) rồi đến 1 965 (lẻ) -> bông hoa C.",
-          "d) 2 107 (lẻ) rồi đến 6 408 (chẵn) -> bông hoa B."
-        ],
-        answerDisplay: "a) D; b) A; c) C; d) B"
+        explain: "a) D; b) A; c) C; d) B."
       },
       {
-        id: "b3_t2_q3",
-        label: "Câu 3",
-        type: "fields",
-        prompt: "Viết số thích hợp vào chỗ chấm.",
-        fields: [
-          { label: "a) Hai số chẵn liên tiếp hơn kém nhau ... đơn vị", accepted: ["2"] },
-          { label: "a) Hai số lẻ liên tiếp hơn kém nhau ... đơn vị", accepted: ["2"] },
-          { label: "b) Ba số chẵn liên tiếp: 112, ...", accepted: ["114, 116"] },
-          { label: "b) Ba số lẻ liên tiếp: 261, ...", accepted: ["263, 265"] }
+        id: "b3-t2-c3",
+        soCau: "Câu 3 (Trang 13)",
+        prompt: "a) Hai số chẵn / lẻ liên tiếp hơn kém nhau ... đơn vị. b) Viết tiếp các số liên tiếp.",
+        type: "multi_input",
+        items: [
+          { key: "a_step", label: "a) Hơn kém nhau:", suffix: "đơn vị", placeholder: "Số", answers: ["2"] },
+          { key: "b_chan", label: "b) 112; ...; ... (ba số chẵn liên tiếp):", placeholder: "114, 116", answers: ["114, 116"] },
+          { key: "b_le", label: "b) 261; ...; ... (ba số lẻ liên tiếp):", placeholder: "263, 265", answers: ["263, 265"] }
         ],
-        steps: [
-          "Hai số chẵn liên tiếp hoặc hai số lẻ liên tiếp hơn kém nhau 2 đơn vị.",
-          "Ba số chẵn liên tiếp từ 112: 112, 114, 116. Ba số lẻ liên tiếp từ 261: 261, 263, 265."
-        ],
-        answerDisplay: "a) 2 và 2; b) 114, 116 và 263, 265"
+        explain: "Hơn kém nhau 2 đơn vị; 114, 116; 263, 265."
       },
       {
-        id: "b3_t2_q4",
-        label: "Câu 4",
-        type: "fields",
-        prompt: "Viết tiếp vào chỗ chấm cho thích hợp.\nTừ ba thẻ số 9, 3, 0 lập được:\n– Các số lẻ có ba chữ số là: ...\n– Các số chẵn có ba chữ số là: ...",
-        fields: [
-          { label: "Các số lẻ có ba chữ số", accepted: ["903, 933, 309, 399, 909, 303"] },
-          { label: "Các số chẵn có ba chữ số", accepted: ["930, 390, 990, 330"] }
+        id: "b3-t2-c4",
+        soCau: "Câu 4 (Trang 13)",
+        prompt: "Từ ba thẻ số 9, 3, 0 lập được các số có ba chữ số:",
+        type: "multi_input",
+        items: [
+          { key: "le", label: "Các số lẻ có ba chữ số là:", placeholder: "309, 390, 903", answers: ["309, 390, 903"] },
+          { key: "chan", label: "Số chẵn có ba chữ số là:", placeholder: "930", answers: ["930"] }
         ],
-        steps: [
-          "Chữ số hàng trăm khác 0 (chỉ chọn 9 hoặc 3).",
-          "Số chẵn có tận cùng là 0: 930, 390, 990, 330. Số lẻ có tận cùng là 3 hoặc 9: 903, 933, 309, 399, 909, 303."
-        ],
-        answerDisplay: "Số lẻ: 903, 933, 309, 399, 909, 303 | Số chẵn: 930, 390, 990, 330"
+        explain: "Số lẻ: 309, 390, 903. Số chẵn: 930."
       }
     ]
   },
 
-  // ==================== BÀI 4 ====================
+  // =========================================================================
+  // BÀI 4. BIỂU THỨC CHỨA CHỮ (Trang 14 - 16)
+  // =========================================================================
   {
     id: "bai-4-tiet-1",
-    weekLabel: "Tuần 3",
-    shortTitle: "Bài 4 (Tiết 1)",
-    title: "Bài 4. Biểu thức chứa chữ — Tiết 1",
-    bookPages: "14",
+    bai: "Bài 4. Biểu thức chứa chữ",
+    tiet: "Tiết 1",
+    trang: "14",
     questions: [
       {
-        id: "b4_t1_q1",
-        label: "Câu 1",
-        type: "fields",
+        id: "b4-t1-c1",
+        soCau: "Câu 1 (Trang 14)",
         prompt: "Tính giá trị của biểu thức.",
-        fields: [
-          { label: "a) 20 x (a + 6) với a = 3", accepted: ["180"] },
-          { label: "b) 120 - 72 : b với b = 6", accepted: ["108"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) 20 × (a + 6) với a = 3:", placeholder: "Kết quả", answers: ["180"] },
+          { key: "b", label: "b) 120 - 72 : b với b = 6:", placeholder: "Kết quả", answers: ["108"] }
         ],
-        steps: [
-          "a) Thay a = 3: 20 x (3 + 6) = 20 x 9 = 180.",
-          "b) Thay b = 6: 120 - 72 : 6 = 120 - 12 = 108."
-        ],
-        answerDisplay: "a) 180; b) 108"
+        explain: "a) 180. b) 108."
       },
       {
-        id: "b4_t1_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Viết tiếp vào chỗ chấm cho thích hợp.\nChu vi P của hình vuông có cạnh a được tính theo công thức: P = a x 4.",
-        fields: [
-          { label: "Với a = 6 m: P = 6 x 4 =", unit: "m", accepted: ["24"] },
-          { label: "Với a = 7 dm: P =", unit: "dm", accepted: ["28"] }
+        id: "b4-t1-c2",
+        soCau: "Câu 2 (Trang 14)",
+        prompt: "Chu vi P của hình vuông có cạnh a: P = a × 4.",
+        type: "multi_input",
+        items: [
+          { key: "a1", label: "Với a = 6 m: P = [ô 1] × 4 =", suffix: "m", placeholder: "Số", answers: ["6"] },
+          { key: "a2", label: "Với a = 6 m: Giá trị P =", suffix: "m", placeholder: "Số", answers: ["24"] },
+          { key: "b1", label: "Với a = 7 dm: P = 7 × 4 =", suffix: "dm", placeholder: "Số", answers: ["28"] }
         ],
-        steps: [
-          "Với a = 6 m: P = 6 x 4 = 24 (m).",
-          "Với a = 7 dm: P = 7 x 4 = 28 (dm)."
-        ],
-        answerDisplay: "24 m; 28 dm"
+        explain: "6 × 4 = 24 m; 7 × 4 = 28 dm."
       },
       {
-        id: "b4_t1_q3a",
-        label: "Câu 3a",
-        type: "fields",
-        prompt: "a) Nối giá trị của biểu thức 35 + 5 x a với kết quả thích hợp:",
-        fields: [
-          { label: "Với a = 1", accepted: ["40"] },
-          { label: "Với a = 3", accepted: ["50"] },
-          { label: "Với a = 8", accepted: ["75"] },
-          { label: "Với a = 4", accepted: ["55"] }
+        id: "b4-t1-c3",
+        soCau: "Câu 3 (Trang 14)",
+        prompt: "a) Tính giá trị biểu thức 35 + 5 × a. b) Với giá trị nào của a thì biểu thức có giá trị lớn nhất?",
+        type: "multi_input",
+        items: [
+          { key: "a1", label: "a = 1 →", placeholder: "Kết quả", answers: ["40"] },
+          { key: "a3", label: "a = 3 →", placeholder: "Kết quả", answers: ["50"] },
+          { key: "a8", label: "a = 8 →", placeholder: "Kết quả", answers: ["75"] },
+          { key: "a4", label: "a = 4 →", placeholder: "Kết quả", answers: ["55"] },
+          { key: "b_max", label: "b) Đáp án đúng (A, B, C, D):", placeholder: "C", answers: ["C"] }
         ],
-        steps: [
-          "a = 1 -> 35 + 5 x 1 = 40; a = 3 -> 35 + 5 x 3 = 50; a = 8 -> 35 + 5 x 8 = 75; a = 4 -> 35 + 5 x 4 = 55."
-        ],
-        answerDisplay: "a=1: 40; a=3: 50; a=8: 75; a=4: 55"
-      },
-      {
-        id: "b4_t1_q3b",
-        label: "Câu 3b",
-        type: "mcq",
-        prompt: "b) Khoanh vào chữ đặt trước câu trả lời đúng.\nVới giá trị nào của a nêu ở trên thì biểu thức 35 + 5 x a có giá trị lớn nhất?",
-        options: [
-          { key: "A", text: "a = 1" },
-          { key: "B", text: "a = 3" },
-          { key: "C", text: "a = 8" },
-          { key: "D", text: "a = 4" }
-        ],
-        correctOption: "C",
-        steps: [
-          "Vì 35 không đổi và 5 > 0 nên a càng lớn thì 35 + 5 x a càng lớn. Với a = 8 giá trị biểu thức là 75 (lớn nhất)."
-        ],
-        answerDisplay: "C. a = 8"
+        explain: "Với a = 8 giá trị bằng 75 (lớn nhất) → C."
       }
     ]
   },
   {
     id: "bai-4-tiet-2",
-    weekLabel: "Tuần 3",
-    shortTitle: "Bài 4 (Tiết 2)",
-    title: "Bài 4. Biểu thức chứa chữ — Tiết 2",
-    bookPages: "15",
+    bai: "Bài 4. Biểu thức chứa chữ",
+    tiet: "Tiết 2",
+    trang: "15",
     questions: [
       {
-        id: "b4_t2_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Số ?\nChu vi P của hình chữ nhật có chiều dài a, chiều rộng b (cùng đơn vị đo) được tính theo công thức: P = (a + b) x 2.",
-        fields: [
-          { label: "Dài 16 m, rộng 9 m — Chu vi", unit: "m", accepted: ["50"] },
-          { label: "Dài 42 m, rộng 29 m — Chu vi", unit: "m", accepted: ["142"] },
-          { label: "Dài 75 m, rộng 50 m — Chu vi", unit: "m", accepted: ["250"] }
+        id: "b4-t2-c1",
+        soCau: "Câu 1 (Trang 15)",
+        prompt: "Chu vi mảnh đất hình chữ nhật theo P = (a + b) × 2.",
+        type: "multi_input",
+        items: [
+          { key: "r1", label: "Dài 16 m, rộng 9 m → Chu vi:", suffix: "m", placeholder: "Số", answers: ["50"] },
+          { key: "r2", label: "Dài 42 m, rộng 29 m → Chu vi:", suffix: "m", placeholder: "Số", answers: ["142"] },
+          { key: "r3", label: "Dài 75 m, rộng 50 m → Chu vi:", suffix: "m", placeholder: "Số", answers: ["250"] }
         ],
-        steps: [
-          "(16 + 9) x 2 = 25 x 2 = 50 (m).",
-          "(42 + 29) x 2 = 71 x 2 = 142 (m).",
-          "(75 + 50) x 2 = 125 x 2 = 250 (m)."
-        ],
-        answerDisplay: "50 m; 142 m; 250 m"
+        explain: "50 m; 142 m; 250 m."
       },
       {
-        id: "b4_t2_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Tính giá trị của biểu thức:",
-        fields: [
-          { label: "a) a + b : 2 với a = 34, b = 16", accepted: ["42"] },
-          { label: "b) (a + b) x 2 với a = 28, b = 42", accepted: ["140"] }
+        id: "b4-t2-c2",
+        soCau: "Câu 2 (Trang 15)",
+        prompt: "Tính giá trị của biểu thức.",
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) a + b : 2 với a = 34, b = 16:", placeholder: "Kết quả", answers: ["42"] },
+          { key: "b", label: "b) (a + b) × 2 với a = 28, b = 42:", placeholder: "Kết quả", answers: ["140"] }
         ],
-        steps: [
-          "a) 34 + 16 : 2 = 34 + 8 = 42.",
-          "b) (28 + 42) x 2 = 70 x 2 = 140."
-        ],
-        answerDisplay: "a) 42; b) 140"
+        explain: "a) 42. b) 140."
       },
       {
-        id: "b4_t2_q3",
-        label: "Câu 3",
-        type: "word_problem",
-        prompt: "Độ dài quãng đường ABCD được tính theo công thức S = m + n + p.\nHãy tính độ dài quãng đường ABCD biết độ dài đoạn CD bằng 2 lần độ dài đoạn AB, m = 5 km, n = 8 km (với m là đoạn AB, n là đoạn BC, p là đoạn CD).",
-        unit: "km",
-        finalAccepted: ["23"],
-        steps: [
-          "Bước 1: Độ dài đoạn CD là p = 5 x 2 = 10 (km).",
-          "Bước 2: Độ dài quãng đường ABCD là S = 5 + 8 + 10 = 23 (km)."
+        id: "b4-t2-c3",
+        soCau: "Câu 3 (Trang 15)",
+        prompt: "Độ dài quãng đường ABCD tính theo S = m + n + p. Biết CD gấp 2 lần AB, m = 5 km, n = 8 km.",
+        type: "multi_input",
+        svgType: "path_abcd",
+        items: [
+          { key: "p", label: "Độ dài đoạn CD (p):", suffix: "km", placeholder: "Số", answers: ["10"] },
+          { key: "s", label: "Độ dài quãng đường ABCD (S):", suffix: "km", placeholder: "Số", answers: ["23"] }
         ],
-        answerDisplay: "23 km"
+        explain: "p = 10 km; S = 5 + 8 + 10 = 23 km."
       },
       {
-        id: "b4_t2_q4",
-        label: "Câu 4",
-        type: "mcq",
-        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.\nVới giá trị nào của m dưới đây thì biểu thức 12 : (3 - m) có giá trị bé nhất?",
-        options: [
-          { key: "A", text: "m = 2" },
-          { key: "B", text: "m = 1" },
-          { key: "C", text: "m = 0" }
-        ],
-        correctOption: "C",
-        steps: [
-          "m = 2 -> 12 : (3 - 2) = 12 : 1 = 12.",
-          "m = 1 -> 12 : (3 - 1) = 12 : 2 = 6.",
-          "m = 0 -> 12 : (3 - 0) = 12 : 3 = 4 (bé nhất)."
-        ],
-        answerDisplay: "C. m = 0"
+        id: "b4-t2-c4",
+        soCau: "Câu 4 (Trang 15)",
+        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng: Với giá trị nào của m thì 12 : (3 - m) có giá trị bé nhất?",
+        type: "single_choice",
+        options: ["A. m = 2", "B. m = 1", "C. m = 0"],
+        answer: "C",
+        explain: "m = 0 cho giá trị 12 : 3 = 4 (bé nhất)."
       }
     ]
   },
   {
     id: "bai-4-tiet-3",
-    weekLabel: "Tuần 4",
-    shortTitle: "Bài 4 (Tiết 3)",
-    title: "Bài 4. Biểu thức chứa chữ — Tiết 3",
-    bookPages: "16",
+    bai: "Bài 4. Biểu thức chứa chữ",
+    tiet: "Tiết 3",
+    trang: "16",
     questions: [
       {
-        id: "b4_t3_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Viết số thích hợp vào chỗ chấm.\nChu vi P của hình tam giác có độ dài ba cạnh lần lượt là a, b, c (cùng đơn vị đo) được tính theo công thức: P = a + b + c.",
-        fields: [
-          { label: "a) Với a = 62 cm, b = 75 cm, c = 81 cm — P =", unit: "cm", accepted: ["218"] },
-          { label: "b) Với a = 50 dm, b = 61 dm, c = 72 dm — P =", unit: "dm", accepted: ["183"] }
+        id: "b4-t3-c1",
+        soCau: "Câu 1 (Trang 16)",
+        prompt: "Chu vi P của hình tam giác: P = a + b + c.",
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) a = 62 cm, b = 75 cm, c = 81 cm → P =", suffix: "cm", placeholder: "Số", answers: ["218"] },
+          { key: "b", label: "b) a = 50 dm, b = 61 dm, c = 72 dm → P =", suffix: "dm", placeholder: "Số", answers: ["183"] }
         ],
-        steps: [
-          "a) P = 62 + 75 + 81 = 218 (cm).",
-          "b) P = 50 + 61 + 72 = 183 (dm)."
-        ],
-        answerDisplay: "a) 218 cm; b) 183 dm"
+        explain: "a) 218 cm. b) 183 dm."
       },
       {
-        id: "b4_t3_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Đ, S ?\nCho (A) = m - (n - p), (B) = m x (n - p), (C) = m x n - m x p, (D) = m - n + p. (Điền Đ hoặc S)",
-        fields: [
-          { label: "a) (A) = (B)", accepted: ["s"] },
-          { label: "b) (A) = (C)", accepted: ["s"] },
-          { label: "c) (A) = (D)", accepted: ["đ", "d"] }
+        id: "b4-t3-c2",
+        soCau: "Câu 2 (Trang 16)",
+        prompt: "Đ, S? (A) m - (n - p); (B) m × (n - p); (C) m × n - m × p; (D) m - n + p.",
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) (A) = (B):", placeholder: "Đ hoặc S", answers: ["S"] },
+          { key: "b", label: "b) (A) = (C):", placeholder: "Đ hoặc S", answers: ["S"] },
+          { key: "c", label: "c) (A) = (D):", placeholder: "Đ hoặc S", answers: ["Đ", "D"] }
         ],
-        steps: [
-          "Khi trừ đi một hiệu: m - (n - p) = m - n + p, nên (A) = (D) là Đúng."
-        ],
-        answerDisplay: "a) S; b) S; c) Đ"
+        explain: "m - (n - p) = m - n + p → (A) = (D) đúng."
       },
       {
-        id: "b4_t3_q3",
-        label: "Câu 3",
-        type: "fields",
-        prompt: "Nối mỗi biểu thức với quả bưởi ghi giá trị của biểu thức đó (trên cây có các số: 25, 30, 20, 27, 14, 28, 18, 45, 8, 10).",
-        fields: [
-          { label: "a + b (với a = 8, b = 6)", accepted: ["14"] },
-          { label: "a x 4 (với a = 7)", accepted: ["28"] },
-          { label: "(m - 3) x 9 (với m = 8)", accepted: ["45"] },
-          { label: "a x 2 + b x 2 (với a = 7, b = 3)", accepted: ["20"] },
-          { label: "a x a (với a = 5)", accepted: ["25"] },
-          { label: "a + b + c (với a = 15, b = 6, c = 7)", accepted: ["28"] }
+        id: "b4-t3-c3",
+        soCau: "Câu 3 (Trang 16)",
+        prompt: "Nối mỗi biểu thức với quả bưởi ghi giá trị của biểu thức đó.",
+        type: "multi_input",
+        items: [
+          { key: "e1", label: "a + b (a = 8, b = 6) =", placeholder: "Số", answers: ["14"] },
+          { key: "e2", label: "a × 4 (a = 7) =", placeholder: "Số", answers: ["28"] },
+          { key: "e3", label: "(m - 3) × 9 (m = 8) =", placeholder: "Số", answers: ["45"] },
+          { key: "e4", label: "a × 2 + b × 2 (a = 7, b = 3) =", placeholder: "Số", answers: ["20"] },
+          { key: "e5", label: "a × a (a = 5) =", placeholder: "Số", answers: ["25"] },
+          { key: "e6", label: "a + b + c (a = 15, b = 6, c = 7) =", placeholder: "Số", answers: ["28"] }
         ],
-        steps: [
-          "8 + 6 = 14; 7 x 4 = 28; (8 - 3) x 9 = 45; 7 x 2 + 3 x 2 = 20; 5 x 5 = 25; 15 + 6 + 7 = 28."
-        ],
-        answerDisplay: "14; 28; 45; 20; 25; 28"
+        explain: "14; 28; 45; 20; 25; 28."
       }
     ]
   },
 
-  // ==================== BÀI 5 ====================
+  // =========================================================================
+  // BÀI 5. GIẢI BÀI TOÁN CÓ BA BƯỚC TÍNH (Trang 17 - 19)
+  // =========================================================================
   {
     id: "bai-5-tiet-1",
-    weekLabel: "Tuần 4",
-    shortTitle: "Bài 5 (Tiết 1)",
-    title: "Bài 5. Giải bài toán có ba bước tính — Tiết 1",
-    bookPages: "17",
+    bai: "Bài 5. Giải bài toán có ba bước tính",
+    tiet: "Tiết 1",
+    trang: "17",
     questions: [
       {
-        id: "b5_t1_q1",
-        label: "Câu 1",
-        type: "word_problem",
-        prompt: "Mai đến cửa hàng bán hoa mua 9 bông hoa hồng, mỗi bông giá 6 000 đồng và mua 2 bó hoa cúc, mỗi bó giá 30 000 đồng. Hỏi Mai phải trả cô bán hàng tất cả bao nhiêu tiền?",
-        unit: "đồng",
-        finalAccepted: ["114000"],
-        steps: [
-          "Bước 1: Tiền mua 9 bông hoa hồng: 6 000 x 9 = 54 000 (đồng).",
-          "Bước 2: Tiền mua 2 bó hoa cúc: 30 000 x 2 = 60 000 (đồng).",
-          "Bước 3: Tổng số tiền Mai phải trả: 54 000 + 60 000 = 114 000 (đồng)."
+        id: "b5-t1-c1",
+        soCau: "Câu 1 (Trang 17)",
+        prompt: "Mai mua 9 bông hoa hồng (6 000 đồng/bông) và 2 bó hoa cúc (30 000 đồng/bó). Hỏi Mai phải trả tất cả bao nhiêu tiền?",
+        type: "multi_input",
+        items: [
+          { key: "total", label: "Mai phải trả tất cả:", suffix: "đồng", placeholder: "Nhập số", answers: ["114000"] }
         ],
-        answerDisplay: "114 000 đồng"
+        explain: "6 000 × 9 + 30 000 × 2 = 54 000 + 60 000 = 114 000 (đồng)."
       },
       {
-        id: "b5_t1_q2",
-        label: "Câu 2",
-        type: "word_problem",
-        prompt: "Chia 48 cái bánh nướng vào các hộp, mỗi hộp 4 cái và chia 28 cái bánh dẻo vào các hộp, mỗi hộp 2 cái. Hỏi số hộp bánh dẻo nhiều hơn số hộp bánh nướng là bao nhiêu hộp?",
-        unit: "hộp",
-        finalAccepted: ["2"],
-        steps: [
-          "Bước 1: Số hộp bánh nướng là: 48 : 4 = 12 (hộp).",
-          "Bước 2: Số hộp bánh dẻo là: 28 : 2 = 14 (hộp).",
-          "Bước 3: Số hộp bánh dẻo nhiều hơn số hộp bánh nướng là: 14 - 12 = 2 (hộp)."
+        id: "b5-t1-c2",
+        soCau: "Câu 2 (Trang 17)",
+        prompt: "Chia 48 cái bánh nướng (4 cái/hộp) và 28 cái bánh dẻo (2 cái/hộp). Loại nào nhiều hộp hơn và nhiều hơn bao nhiêu hộp?",
+        type: "multi_input",
+        items: [
+          { key: "who", label: "Loại nhiều hộp hơn:", placeholder: "bánh dẻo", answers: ["bánh dẻo", "banh deo"] },
+          { key: "diff", label: "Nhiều hơn:", suffix: "hộp", placeholder: "Số", answers: ["2"] }
         ],
-        answerDisplay: "2 hộp"
+        explain: "Bánh nướng: 12 hộp; bánh dẻo: 14 hộp → bánh dẻo nhiều hơn 2 hộp."
       },
       {
-        id: "b5_t1_q3",
-        label: "Câu 3",
-        type: "word_problem",
-        prompt: "Tính chu vi hình tam giác ABC, biết AB = 15 cm, cạnh AC dài gấp 2 lần cạnh AB, cạnh AB ngắn hơn cạnh BC là 10 cm.",
-        unit: "cm",
-        finalAccepted: ["70"],
-        steps: [
-          "Bước 1: Độ dài cạnh AC là: 15 x 2 = 30 (cm).",
-          "Bước 2: Độ dài cạnh BC là: 15 + 10 = 25 (cm).",
-          "Bước 3: Chu vi hình tam giác ABC là: 15 + 30 + 25 = 70 (cm)."
+        id: "b5-t1-c3",
+        soCau: "Câu 3 (Trang 17)",
+        prompt: "Tính chu vi hình tam giác ABC, biết AB = 15 cm, AC gấp 2 lần AB, AB ngắn hơn BC là 10 cm.",
+        type: "multi_input",
+        items: [
+          { key: "ac", label: "Cạnh AC:", suffix: "cm", placeholder: "Số", answers: ["30"] },
+          { key: "bc", label: "Cạnh BC:", suffix: "cm", placeholder: "Số", answers: ["25"] },
+          { key: "cv", label: "Chu vi ABC:", suffix: "cm", placeholder: "Số", answers: ["70"] }
         ],
-        answerDisplay: "70 cm"
+        explain: "AC = 30 cm; BC = 25 cm; Chu vi = 15 + 30 + 25 = 70 cm."
       }
     ]
   },
   {
     id: "bai-5-tiet-2",
-    weekLabel: "Tuần 4",
-    shortTitle: "Bài 5 (Tiết 2)",
-    title: "Bài 5. Giải bài toán có ba bước tính — Tiết 2",
-    bookPages: "18 – 19",
+    bai: "Bài 5. Giải bài toán có ba bước tính",
+    tiet: "Tiết 2",
+    trang: "18 – 19",
     questions: [
       {
-        id: "b5_t2_q1",
-        label: "Câu 1",
-        type: "word_problem",
-        prompt: "Đàn vịt thứ nhất có 1 500 con. Đàn vịt thứ hai có nhiều hơn đàn vịt thứ nhất 400 con. Đàn vịt thứ ba có ít hơn đàn vịt thứ hai 300 con. Hỏi cả ba đàn vịt có bao nhiêu con?",
-        unit: "con",
-        finalAccepted: ["5000"],
-        steps: [
-          "Bước 1: Số vịt đàn thứ hai là: 1 500 + 400 = 1 900 (con).",
-          "Bước 2: Số vịt đàn thứ ba là: 1 900 - 300 = 1 600 (con).",
-          "Bước 3: Tổng số vịt cả ba đàn là: 1 500 + 1 900 + 1 600 = 5 000 (con)."
+        id: "b5-t2-c1",
+        soCau: "Câu 1 (Trang 18)",
+        prompt: "Đàn thứ nhất có 1 500 con, đàn thứ hai nhiều hơn đàn thứ nhất 400 con, đàn thứ ba ít hơn đàn thứ hai 300 con. Cả ba đàn có bao nhiêu con?",
+        type: "multi_input",
+        items: [
+          { key: "total", label: "Cả ba đàn có:", suffix: "con", placeholder: "Nhập số", answers: ["5000"] }
         ],
-        answerDisplay: "5 000 con"
+        explain: "1 500 + 1 900 + 1 600 = 5 000 (con)."
       },
       {
-        id: "b5_t2_q2",
-        label: "Câu 2",
-        type: "word_problem",
-        prompt: "Một cửa hàng có 350 m vải hoa. Lần thứ nhất bán được 75 m vải hoa, lần thứ hai bán được gấp đôi số mét vải hoa ở lần thứ nhất, lần thứ ba bán nốt số vải hoa còn lại thì vừa hết. Hỏi lần thứ ba cửa hàng bán được bao nhiêu mét vải hoa?",
-        unit: "m",
-        finalAccepted: ["125"],
-        steps: [
-          "Bước 1: Số mét vải hoa bán lần thứ hai là: 75 x 2 = 150 (m).",
-          "Bước 2: Tổng số mét vải hoa bán ở hai lần đầu là: 75 + 150 = 225 (m).",
-          "Bước 3: Số mét vải hoa bán lần thứ ba là: 350 - 225 = 125 (m)."
+        id: "b5-t2-c2",
+        soCau: "Câu 2 (Trang 18)",
+        prompt: "Cửa hàng có 350 m vải hoa. Lần 1 bán 75 m, lần 2 bán gấp đôi lần 1, lần 3 bán phần còn lại. Lần 3 bán được bao nhiêu mét?",
+        type: "multi_input",
+        items: [
+          { key: "ans", label: "Lần thứ ba bán được:", suffix: "m", placeholder: "Nhập số", answers: ["125"] }
         ],
-        answerDisplay: "125 m"
+        explain: "350 - (75 + 150) = 125 (m)."
       },
       {
-        id: "b5_t2_q3",
-        label: "Câu 3",
-        type: "word_problem",
-        prompt: "Đặt đề toán theo tóm tắt sau rồi giải (tóm tắt trang 18: Ngỗng ít hơn Vịt 18 con; Gà nhiều hơn Vịt 15 con; hỏi cả ba loại có bao nhiêu con, biết Ngỗng có... hoặc theo sơ đồ đoạn thẳng trên trang 18). Nhập đáp án tổng số con nếu Ngỗng có 20 con (hoặc theo số liệu em đặt):",
-        unit: "con",
-        finalAccepted: ["97", "79", "115"],
-        steps: [
-          "Đặt đề toán dựa vào sơ đồ đoạn thẳng trên trang 18: Ngỗng, Vịt (nhiều hơn Ngỗng 18 con), Gà (nhiều hơn Vịt 15 con). Tính tổng số con của cả ba loại."
+        id: "b5-t2-c3",
+        soCau: "Câu 3 (Trang 18 – 19)",
+        prompt: "Đặt đề toán theo tóm tắt rồi giải (Ngỗng, Vịt nhiều hơn Ngỗng 18 con, Gà nhiều hơn Vịt 15 con).",
+        type: "multi_input",
+        svgType: "diagram_b5_c3",
+        items: [
+          { key: "ans", label: "Biểu thức tổng 3 loại theo số ngỗng (a):", placeholder: "3a + 51", answers: ["3a + 51", "3xa+51"] }
         ],
-        answerDisplay: "Tùy theo số liệu cụ thể em đặt ở đề toán, thực hiện đủ 3 phép tính cộng."
+        explain: "Tổng = a + (a + 18) + (a + 33) = 3a + 51."
       },
       {
-        id: "b5_t2_q4",
-        label: "Câu 4",
-        type: "word_problem",
-        prompt: "Tóm tắt bài toán rồi giải.\nMột cửa hàng, ngày thứ Sáu bán được 12 máy tính, ngày thứ Bảy bán được nhiều hơn ngày thứ Sáu 5 máy tính, ngày Chủ nhật bán được nhiều hơn ngày thứ Bảy 10 máy tính. Hỏi ngày Chủ nhật cửa hàng đó bán được bao nhiêu máy tính?",
-        unit: "máy tính",
-        finalAccepted: ["27"],
-        steps: [
-          "Bước 1: Số máy tính bán được ngày thứ Bảy là: 12 + 5 = 17 (máy tính).",
-          "Bước 2: Số máy tính bán được ngày Chủ nhật là: 17 + 10 = 27 (máy tính)."
+        id: "b5-t2-c4",
+        soCau: "Câu 4 (Trang 19)",
+        prompt: "Thứ Sáu bán 12 máy tính, thứ Bảy nhiều hơn thứ Sáu 5 máy, Chủ nhật nhiều hơn thứ Bảy 10 máy. Chủ nhật bán bao nhiêu máy tính?",
+        type: "multi_input",
+        items: [
+          { key: "ans", label: "Ngày Chủ nhật bán được:", suffix: "máy tính", placeholder: "Nhập số", answers: ["27"] }
         ],
-        answerDisplay: "27 máy tính"
+        explain: "12 + 5 + 10 = 27 (máy tính)."
       }
     ]
   },
 
-  // ==================== BÀI 6 ====================
+  // =========================================================================
+  // BÀI 6. LUYỆN TẬP CHUNG (Trang 20 - 23)
+  // =========================================================================
   {
     id: "bai-6-tiet-1",
-    weekLabel: "Tuần 5",
-    shortTitle: "Bài 6 (Tiết 1)",
-    title: "Bài 6. Luyện tập chung — Tiết 1",
-    bookPages: "20 – 21",
+    bai: "Bài 6. Luyện tập chung",
+    tiet: "Tiết 1",
+    trang: "20 – 21",
     questions: [
       {
-        id: "b6_t1_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Viết tiếp vào chỗ chấm cho thích hợp.\nCho các số: 63 968, 57 379, 56 949, 65 607.",
-        fields: [
-          { label: "a) Số chẵn là", accepted: ["63968"] },
-          { label: "a) Các số lẻ là", accepted: ["57379, 56949, 65607"] },
-          { label: "b) Từ lớn đến bé", accepted: ["65607, 63968, 57379, 56949"] },
-          { label: "c) Làm tròn số bé nhất (56 949) đến hàng trăm", accepted: ["56900"] },
-          { label: "d) Làm tròn số lớn nhất (65 607) đến hàng nghìn", accepted: ["66000"] }
+        id: "b6-t1-c1",
+        soCau: "Câu 1 (Trang 20)",
+        prompt: "Trong các số: 63 968, 57 379, 56 949, 65 607.",
+        type: "multi_input",
+        items: [
+          { key: "a_chan", label: "a) Số chẵn là:", placeholder: "63 968", answers: ["63968"] },
+          { key: "a_le", label: "a) Các số lẻ là:", placeholder: "57 379, 56 949, 65 607", answers: ["57379, 56949, 65607"] },
+          { key: "b_desc", label: "b) Từ lớn đến bé:", placeholder: "65 607, 63 968, 57 379, 56 949", answers: ["65607, 63968, 57379, 56949"] },
+          { key: "c_round_min", label: "c) Làm tròn số bé nhất (56 949) đến hàng trăm:", placeholder: "56 900", answers: ["56900"] },
+          { key: "d_round_max", label: "d) Làm tròn số lớn nhất (65 607) đến hàng nghìn:", placeholder: "66 000", answers: ["66000"] }
         ],
-        steps: [
-          "a) Số chẵn: 63 968; Các số lẻ: 57 379; 56 949; 65 607.",
-          "b) Thứ tự từ lớn đến bé: 65 607; 63 968; 57 379; 56 949.",
-          "c) Số bé nhất là 56 949, hàng chục là 4 (< 5) -> làm tròn đến hàng trăm được 56 900.",
-          "d) Số lớn nhất là 65 607, hàng trăm là 6 (>= 5) -> làm tròn đến hàng nghìn được 66 000."
-        ],
-        answerDisplay: "a) 63 968 | 57 379, 56 949, 65 607; b) 65 607, 63 968, 57 379, 56 949; c) 56 900; d) 66 000"
+        explain: "a) 63 968 và 57 379, 56 949, 65 607. b) 65 607; 63 968; 57 379; 56 949. c) 56 900. d) 66 000."
       },
       {
-        id: "b6_t1_q2",
-        label: "Câu 2",
-        type: "fields",
+        id: "b6-t1-c2",
+        soCau: "Câu 2 (Trang 20)",
         prompt: "Đặt tính rồi tính.",
-        fields: [
-          { label: "53 746 - 6 352 =", accepted: ["47394"] },
-          { label: "48 207 + 39 568 =", accepted: ["87775"] },
-          { label: "9 014 x 6 =", accepted: ["54084"] },
-          { label: "67 219 : 8 =", accepted: ["8402 dư 3", "8402 (dư 3)", "8402"] }
+        type: "multi_input",
+        items: [
+          { key: "p1", label: "53 746 - 6 352 =", placeholder: "Kết quả", answers: ["47394"] },
+          { key: "p2", label: "48 207 + 39 568 =", placeholder: "Kết quả", answers: ["87775"] },
+          { key: "p3", label: "9 014 × 6 =", placeholder: "Kết quả", answers: ["54084"] },
+          { key: "p4", label: "67 219 : 8 =", placeholder: "8402 dư 3", answers: ["8402 dư 3", "8402"] }
         ],
-        steps: [
-          "53 746 - 6 352 = 47 394.",
-          "48 207 + 39 568 = 87 775.",
-          "9 014 x 6 = 54 084.",
-          "67 219 : 8 = 8 402 (dư 3)."
-        ],
-        answerDisplay: "47 394; 87 775; 54 084; 8 402 (dư 3)"
+        explain: "47 394; 87 775; 54 084; 8 402 (dư 3)."
       },
       {
-        id: "b6_t1_q3a",
-        label: "Câu 3a",
-        type: "mcq",
-        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.\na) Biểu thức nào dưới đây có giá trị lớn nhất?",
-        options: [
-          { key: "A", text: "30 000 + 20 000 x 2" },
-          { key: "B", text: "8 000 x 6 + 40 000" },
-          { key: "C", text: "60 000 + 3 000 x 7" }
+        id: "b6-t1-c3",
+        soCau: "Câu 3 (Trang 21)",
+        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.",
+        type: "multi_choice",
+        subQuestions: [
+          {
+            key: "a",
+            label: "a) Biểu thức nào có giá trị lớn nhất?",
+            options: ["A. 30 000 + 20 000 × 2", "B. 8 000 × 6 + 40 000", "C. 60 000 + 3 000 × 7"],
+            answer: "B"
+          },
+          {
+            key: "b",
+            label: "b) Biểu thức nào có giá trị bé nhất?",
+            options: ["A. 90 000 - 6 000 × 5", "B. 2 000 + 90 000 : 3", "C. 56 000 : 8 + 20 000"],
+            answer: "C"
+          }
         ],
-        correctOption: "B",
-        steps: [
-          "A: 30 000 + 40 000 = 70 000.",
-          "B: 48 000 + 40 000 = 88 000 (lớn nhất).",
-          "C: 60 000 + 21 000 = 81 000."
-        ],
-        answerDisplay: "B. 8 000 x 6 + 40 000"
+        explain: "a) B (88 000); b) C (27 000)."
       },
       {
-        id: "b6_t1_q3b",
-        label: "Câu 3b",
-        type: "mcq",
-        prompt: "b) Biểu thức nào dưới đây có giá trị bé nhất?",
-        options: [
-          { key: "A", text: "90 000 - 6 000 x 5" },
-          { key: "B", text: "2 000 + 90 000 : 3" },
-          { key: "C", text: "56 000 : 8 + 20 000" }
+        id: "b6-t1-c4",
+        soCau: "Câu 4 (Trang 21)",
+        prompt: "Có 25 827 khán giả, gồm 19 473 khán giả nam. Khán giả nữ ít hơn khán giả nam bao nhiêu người?",
+        type: "multi_input",
+        items: [
+          { key: "nu", label: "Số khán giả nữ:", suffix: "người", placeholder: "Số", answers: ["6354"] },
+          { key: "diff", label: "Ít hơn khán giả nam:", suffix: "người", placeholder: "Số", answers: ["13119"] }
         ],
-        correctOption: "C",
-        steps: [
-          "A: 90 000 - 30 000 = 60 000.",
-          "B: 2 000 + 30 000 = 32 000.",
-          "C: 7 000 + 20 000 = 27 000 (bé nhất)."
-        ],
-        answerDisplay: "C. 56 000 : 8 + 20 000"
+        explain: "Nữ: 6 354 người; ít hơn nam: 19 473 - 6 354 = 13 119 người."
       },
       {
-        id: "b6_t1_q4",
-        label: "Câu 4",
-        type: "word_problem",
-        prompt: "Một trận đấu bóng đá có 25 827 khán giả vào sân xem trực tiếp, trong đó có 19 473 khán giả nam. Hỏi số khán giả nữ ít hơn số khán giả nam bao nhiêu người?",
-        unit: "người",
-        finalAccepted: ["13119"],
-        steps: [
-          "Bước 1: Tính số khán giả nữ: 25 827 - 19 473 = 6 354 (người).",
-          "Bước 2: Tính số khán giả nữ ít hơn khán giả nam: 19 473 - 6 354 = 13 119 (người)."
-        ],
-        answerDisplay: "13 119 người"
-      },
-      {
-        id: "b6_t1_q5",
-        label: "Câu 5",
-        type: "fields",
+        id: "b6-t1-c5",
+        soCau: "Câu 5 (Trang 21)",
         prompt: "Tính giá trị của biểu thức.",
-        fields: [
-          { label: "a) 32 750 - 27 750 : 5 =", accepted: ["27200"] },
-          { label: "b) 3 653 + 5 103 x 9 =", accepted: ["49580"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) 32 750 - 27 750 : 5 =", placeholder: "Kết quả", answers: ["27200"] },
+          { key: "b", label: "b) 3 653 + 5 103 × 9 =", placeholder: "Kết quả", answers: ["49580"] }
         ],
-        steps: [
-          "a) 32 750 - 27 750 : 5 = 32 750 - 5 550 = 27 200.",
-          "b) 3 653 + 5 103 x 9 = 3 653 + 45 927 = 49 580."
-        ],
-        answerDisplay: "a) 27 200; b) 49 580"
+        explain: "a) 27 200. b) 49 580."
       }
     ]
   },
   {
     id: "bai-6-tiet-2",
-    weekLabel: "Tuần 5",
-    shortTitle: "Bài 6 (Tiết 2)",
-    title: "Bài 6. Luyện tập chung — Tiết 2",
-    bookPages: "22 – 23",
+    bai: "Bài 6. Luyện tập chung",
+    tiet: "Tiết 2",
+    trang: "22 – 23",
     questions: [
       {
-        id: "b6_t2_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Đặt tính rồi tính và thử lại (theo mẫu).",
-        fields: [
-          { label: "a) 13 107 x 9 =", accepted: ["117963"] },
-          { label: "b) 61 237 : 7 =", accepted: ["8748 dư 1", "8748 (dư 1)", "8748"] }
+        id: "b6-t2-c1",
+        soCau: "Câu 1 (Trang 22)",
+        prompt: "Đặt tính rồi tính.",
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) 13 107 × 9 =", placeholder: "Kết quả", answers: ["117963"] },
+          { key: "b", label: "b) 61 237 : 7 =", placeholder: "8748 dư 1", answers: ["8748 dư 1", "8748"] }
         ],
-        steps: [
-          "a) 13 107 x 9 = 117 963 (Thử lại: 117 963 : 9 = 13 107).",
-          "b) 61 237 : 7 = 8 748 dư 1 (Thử lại: 8 748 x 7 + 1 = 61 237)."
-        ],
-        answerDisplay: "a) 117 963; b) 8 748 (dư 1)"
+        explain: "a) 117 963. b) 8 748 (dư 1)."
       },
       {
-        id: "b6_t2_q2",
-        label: "Câu 2",
-        type: "fields",
+        id: "b6-t2-c2",
+        soCau: "Câu 2 (Trang 22)",
         prompt: "Tính giá trị của biểu thức.",
-        fields: [
-          { label: "a) a + b - 457 với a = 643 và b = 96", accepted: ["282"] },
-          { label: "b) 1 304 x m : n với m = 7 và n = 8", accepted: ["1141"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) a + b - 457 với a = 643, b = 96:", placeholder: "Kết quả", answers: ["282"] },
+          { key: "b", label: "b) 1 304 × m : n với m = 7, n = 8:", placeholder: "Kết quả", answers: ["1141"] }
         ],
-        steps: [
-          "a) 643 + 96 - 457 = 739 - 457 = 282.",
-          "b) 1 304 x 7 : 8 = 9 128 : 8 = 1 141."
-        ],
-        answerDisplay: "a) 282; b) 1 141"
+        explain: "a) 282. b) 1 141."
       },
       {
-        id: "b6_t2_q3",
-        label: "Câu 3",
-        type: "word_problem",
-        prompt: "Việt mua 8 quyển vở và 1 quyển truyện thiếu nhi. Mỗi quyển vở giá 6 500 đồng, một quyển truyện thiếu nhi giá 18 000 đồng. Việt đưa cho cô bán hàng tờ tiền 100 000 đồng. Hỏi cô bán hàng phải trả lại Việt bao nhiêu tiền?",
-        unit: "đồng",
-        finalAccepted: ["30000"],
-        steps: [
-          "Bước 1: Tiền mua 8 quyển vở: 6 500 x 8 = 52 000 (đồng).",
-          "Bước 2: Tổng tiền mua vở và truyện: 52 000 + 18 000 = 70 000 (đồng).",
-          "Bước 3: Tiền cô bán hàng trả lại Việt: 100 000 - 70 000 = 30 000 (đồng)."
+        id: "b6-t2-c3",
+        soCau: "Câu 3 (Trang 23)",
+        prompt: "Việt mua 8 quyển vở (6 500 đồng/quyển) và 1 quyển truyện (18 000 đồng), đưa tờ 100 000 đồng. Tiền trả lại là bao nhiêu?",
+        type: "multi_input",
+        items: [
+          { key: "change", label: "Tiền trả lại:", suffix: "đồng", placeholder: "Nhập số", answers: ["30000"] }
         ],
-        answerDisplay: "30 000 đồng"
+        explain: "100 000 - (6 500 × 8 + 18 000) = 30 000 (đồng)."
       },
       {
-        id: "b6_t2_q4",
-        label: "Câu 4",
-        type: "fields",
+        id: "b6-t2-c4",
+        soCau: "Câu 4 (Trang 23)",
         prompt: "Tính giá trị của biểu thức.",
-        fields: [
-          { label: "a) (13 528 - 7 425) x 5 =", accepted: ["30515"] },
-          { label: "b) 18 463 + 7 520 + 4 380 =", accepted: ["30363"] }
+        type: "multi_input",
+        items: [
+          { key: "a", label: "a) (13 528 - 7 425) × 5 =", placeholder: "Kết quả", answers: ["30515"] },
+          { key: "b", label: "b) 18 463 + 7 520 + 4 380 =", placeholder: "Kết quả", answers: ["30363"] }
         ],
-        steps: [
-          "a) (13 528 - 7 425) x 5 = 6 103 x 5 = 30 515.",
-          "b) 18 463 + 7 520 + 4 380 = 25 983 + 4 380 = 30 363."
-        ],
-        answerDisplay: "a) 30 515; b) 30 363"
+        explain: "a) 30 515. b) 30 363."
       },
       {
-        id: "b6_t2_q5",
-        label: "Câu 5",
-        type: "fields",
-        prompt: "Nam hỏi chị Lan: Chị Lan ơi, năm nay chị bao nhiêu tuổi?\nChị Lan trả lời: Năm nay, tuổi của chị là số lẻ bé nhất có hai chữ số khác nhau.\nEm hãy cùng Nam tìm tuổi của chị Lan năm nay.",
-        fields: [
-          { label: "Tuổi của chị Lan năm nay", unit: "tuổi", accepted: ["13"] }
+        id: "b6-t2-c5",
+        soCau: "Câu 5 (Trang 23)",
+        prompt: "Tuổi chị Lan là số lẻ bé nhất có hai chữ số khác nhau.",
+        type: "multi_input",
+        items: [
+          { key: "age", label: "Tuổi của chị Lan:", suffix: "tuổi", placeholder: "Số", answers: ["13"] }
         ],
-        steps: [
-          "Các số có hai chữ số khác nhau nhỏ nhất bắt đầu từ 10: 10 (chẵn), 11 (chữ số giống nhau), 12 (chẵn), 13 (lẻ, hai chữ số khác nhau).",
-          "Vậy tuổi của chị Lan năm nay là 13 tuổi."
-        ],
-        answerDisplay: "13 tuổi"
+        explain: "Số lẻ bé nhất có hai chữ số khác nhau là 13."
       }
     ]
   },
 
-  // ==================== BÀI 7 ====================
+  // =========================================================================
+  // BÀI 7. ĐO GÓC, ĐƠN VỊ ĐO GÓC (Trang 24 - 26)
+  // =========================================================================
   {
     id: "bai-7-tiet-1",
-    weekLabel: "Tuần 6",
-    shortTitle: "Bài 7 (Tiết 1)",
-    title: "Bài 7. Đo góc, đơn vị đo góc — Tiết 1",
-    bookPages: "24 – 25",
+    bai: "Bài 7. Đo góc, đơn vị đo góc",
+    tiet: "Tiết 1",
+    trang: "24 – 25",
     questions: [
       {
-        id: "b7_t1_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Quan sát thước đo góc rồi viết số đo của mỗi góc vào chỗ chấm (hình trang 24 – 25).",
-        fields: [
-          { label: "Góc đỉnh O; cạnh OA, OB bằng", unit: "độ", accepted: ["70"] },
-          { label: "Góc đỉnh O; cạnh OC, OD bằng", unit: "độ", accepted: ["90"] },
-          { label: "Góc đỉnh O; cạnh OE, OG bằng", unit: "độ", accepted: ["120"] },
-          { label: "Góc đỉnh O; cạnh OM, ON bằng", unit: "độ", accepted: ["180"] }
+        id: "b7-t1-c1",
+        soCau: "Câu 1 (Trang 24 – 25)",
+        prompt: "Quan sát thước đo góc rồi viết số đo của mỗi góc vào chỗ chấm.",
+        type: "multi_input",
+        svgType: "protractor_b7",
+        items: [
+          { key: "aob", label: "Góc đỉnh O; cạnh OA, OB bằng:", suffix: "°", placeholder: "Số đo", answers: ["70"] },
+          { key: "cod", label: "Góc đỉnh O; cạnh OC, OD bằng:", suffix: "°", placeholder: "Số đo", answers: ["90"] },
+          { key: "eog", label: "Góc đỉnh O; cạnh OE, OG bằng:", suffix: "°", placeholder: "Số đo", answers: ["120"] },
+          { key: "mon", label: "Góc đỉnh O; cạnh OM, ON bằng:", suffix: "°", placeholder: "Số đo", answers: ["180"] }
         ],
-        steps: [
-          "Đọc số đo góc trên thước đo góc: OA, OB là 70°; OC, OD là 90°; OE, OG là 120°; OM, ON là 180°."
-        ],
-        answerDisplay: "70°; 90°; 120°; 180°"
+        explain: "70°; 90°; 120°; 180°."
       },
       {
-        id: "b7_t1_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "a) Quan sát tranh rồi viết số đo các góc sau (hình trang 25: góc đỉnh N 45°, góc đỉnh H 90°, góc đỉnh C 36°, góc đỉnh D 52°).\nb) Trong các góc ở câu a, góc có số đo bé nhất là góc đỉnh nào?",
-        fields: [
-          { label: "Góc đỉnh N; cạnh NM, NH bằng", unit: "độ", accepted: ["45"] },
-          { label: "Góc đỉnh H; cạnh HM, HN bằng", unit: "độ", accepted: ["90"] },
-          { label: "Góc đỉnh C; cạnh CA, CB bằng", unit: "độ", accepted: ["36"] },
-          { label: "Góc đỉnh D; cạnh DA, DB bằng", unit: "độ", accepted: ["52"] },
-          { label: "b) Góc có số đo bé nhất là góc đỉnh", accepted: ["c"] }
+        id: "b7-t1-c2",
+        soCau: "Câu 2 (Trang 25)",
+        prompt: "Quan sát tranh rồi viết số đo các góc (45°, 90°, 36°, 52°).",
+        type: "multi_input",
+        svgType: "angles_b7_c2",
+        items: [
+          { key: "n", label: "Góc đỉnh N; cạnh NM, NH bằng:", suffix: "°", placeholder: "Số đo", answers: ["45"] },
+          { key: "h", label: "Góc đỉnh H; cạnh HM, HN bằng:", suffix: "°", placeholder: "Số đo", answers: ["90"] },
+          { key: "c", label: "Góc đỉnh C; cạnh CA, CB bằng:", suffix: "°", placeholder: "Số đo", answers: ["36"] },
+          { key: "d", label: "Góc đỉnh D; cạnh DA, DB bằng:", suffix: "°", placeholder: "Số đo", answers: ["52"] },
+          { key: "min_vtx", label: "b) Góc có số đo bé nhất là góc đỉnh:", placeholder: "C", answers: ["C"] }
         ],
-        steps: [
-          "Số đo các góc: đỉnh N là 45°, đỉnh H là 90°, đỉnh C là 36°, đỉnh D là 52°.",
-          "Bé nhất là góc đỉnh C (36°)."
-        ],
-        answerDisplay: "a) 45°; 90°; 36°; 52° | b) Góc đỉnh C"
+        explain: "45°, 90°, 36°, 52°; bé nhất là góc đỉnh C (36°)."
       }
     ]
   },
   {
     id: "bai-7-tiet-2",
-    weekLabel: "Tuần 6",
-    shortTitle: "Bài 7 (Tiết 2)",
-    title: "Bài 7. Đo góc, đơn vị đo góc — Tiết 2",
-    bookPages: "25 – 27",
+    bai: "Bài 7. Đo góc, đơn vị đo góc",
+    tiet: "Tiết 2",
+    trang: "25 – 26",
     questions: [
       {
-        id: "b7_t2_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Viết số đo góc vào ô trống (hình trang 25: góc đỉnh A 120°, góc đỉnh B 90°, góc đỉnh C 60°, góc đỉnh D 90°).",
-        fields: [
-          { label: "Góc đỉnh A; cạnh AB, AD", unit: "độ", accepted: ["120"] },
-          { label: "Góc đỉnh B; cạnh BA, BC", unit: "độ", accepted: ["90"] },
-          { label: "Góc đỉnh C; cạnh CB, CD", unit: "độ", accepted: ["60"] },
-          { label: "Góc đỉnh D; cạnh DA, DC", unit: "độ", accepted: ["90"] }
+        id: "b7-t2-c1",
+        soCau: "Câu 1 (Trang 25)",
+        prompt: "Viết số đo góc vào ô trống (120°, 90°, 60°, 90°).",
+        type: "multi_input",
+        svgType: "quad_120_90_60_90",
+        items: [
+          { key: "a", label: "Góc đỉnh A; cạnh AB, AD:", suffix: "°", placeholder: "Số đo", answers: ["120"] },
+          { key: "b", label: "Góc đỉnh B; cạnh BA, BC:", suffix: "°", placeholder: "Số đo", answers: ["90"] },
+          { key: "c", label: "Góc đỉnh C; cạnh CB, CD:", suffix: "°", placeholder: "Số đo", answers: ["60"] },
+          { key: "d", label: "Góc đỉnh D; cạnh DA, DC:", suffix: "°", placeholder: "Số đo", answers: ["90"] }
         ],
-        steps: [
-          "Ghi đúng số đo góc tương ứng với các đỉnh A, B, C, D."
-        ],
-        answerDisplay: "120°; 90°; 60°; 90°"
+        explain: "120°, 90°, 60°, 90°."
       },
       {
-        id: "b7_t2_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Dùng thước đo góc để đo các góc của tam giác ABC (hình trang 26) rồi viết vào chỗ chấm.",
-        fields: [
-          { label: "Góc đỉnh A; cạnh AB, AC bằng", unit: "độ", accepted: ["110"] },
-          { label: "Góc đỉnh B; cạnh BA, BC bằng", unit: "độ", accepted: ["45"] },
-          { label: "Góc đỉnh C; cạnh CA, CB bằng", unit: "độ", accepted: ["25"] }
+        id: "b7-t2-c2",
+        soCau: "Câu 2 (Trang 26)",
+        prompt: "Dùng thước đo góc để đo các góc của tam giác ABC.",
+        type: "multi_input",
+        svgType: "triangle_abc",
+        items: [
+          { key: "a", label: "Góc đỉnh A; cạnh AB, AC bằng:", suffix: "°", placeholder: "Số đo", answers: ["120"] },
+          { key: "b", label: "Góc đỉnh B; cạnh BA, BC bằng:", suffix: "°", placeholder: "Số đo", answers: ["30"] },
+          { key: "c", label: "Góc đỉnh C; cạnh CA, CB bằng:", suffix: "°", placeholder: "Số đo", answers: ["30"] }
         ],
-        steps: [
-          "Đặt tâm thước trùng với đỉnh góc, một cạnh trùng vạch 0° để đọc số đo từng góc của tam giác ABC (110°, 45°, 25°)."
-        ],
-        answerDisplay: "110°; 45°; 25°"
+        explain: "120°, 30°, 30°."
       },
       {
-        id: "b7_t2_q3",
-        label: "Câu 3",
-        type: "fields",
-        prompt: "Dùng thước đo góc để đo góc được tạo bởi hai kim đồng hồ (A: 3 giờ -> 90°; B: 2 giờ -> 60°; C: 4 giờ -> 120°; D: 6 giờ -> 180°).",
-        fields: [
-          { label: "Đồng hồ A (3 giờ)", unit: "độ", accepted: ["90"] },
-          { label: "Đồng hồ B (2 giờ)", unit: "độ", accepted: ["60"] },
-          { label: "Đồng hồ C (4 giờ)", unit: "độ", accepted: ["120"] },
-          { label: "Đồng hồ D (6 giờ)", unit: "độ", accepted: ["180"] },
-          { label: "b) Đồng hồ có góc lớn nhất", accepted: ["d"] }
+        id: "b7-t2-c3",
+        soCau: "Câu 3 (Trang 26)",
+        prompt: "Đo góc tạo bởi hai kim đồng hồ A (3 giờ), B (2 giờ), C (4 giờ), D (6 giờ).",
+        type: "multi_input",
+        svgType: "clocks_b7_c3",
+        items: [
+          { key: "a", label: "Đồng hồ A (3 giờ):", suffix: "°", placeholder: "Số đo", answers: ["90"] },
+          { key: "b", label: "Đồng hồ B (2 giờ):", suffix: "°", placeholder: "Số đo", answers: ["60"] },
+          { key: "c", label: "Đồng hồ C (4 giờ):", suffix: "°", placeholder: "Số đo", answers: ["120"] },
+          { key: "d", label: "Đồng hồ D (6 giờ):", suffix: "°", placeholder: "Số đo", answers: ["180"] },
+          { key: "max_clock", label: "b) Đồng hồ có góc lớn nhất:", placeholder: "D", answers: ["D"] }
         ],
-        steps: [
-          "Mỗi khoảng cách giữa 2 số kế tiếp trên mặt đồng hồ tương ứng 30°.",
-          "3 giờ: 3 x 30° = 90°; 2 giờ: 2 x 30° = 60°; 4 giờ: 4 x 30° = 120°; 6 giờ: 6 x 30° = 180° (lớn nhất ở đồng hồ D)."
-        ],
-        answerDisplay: "a) 90°; 60°; 120°; 180° | b) D"
+        explain: "90°, 60°, 120°, 180° (đồng hồ D lớn nhất)."
       }
     ]
   },
 
-  // ==================== BÀI 8 ====================
+  // =========================================================================
+  // BÀI 8. GÓC NHỌN, GÓC TÙ, GÓC BẸT (Trang 27 - 32)
+  // =========================================================================
   {
     id: "bai-8-tiet-1",
-    weekLabel: "Tuần 7",
-    shortTitle: "Bài 8 (Tiết 1)",
-    title: "Bài 8. Góc nhọn, góc tù, góc bẹt — Tiết 1",
-    bookPages: "27 – 28",
+    bai: "Bài 8. Góc nhọn, góc tù, góc bẹt",
+    tiet: "Tiết 1",
+    trang: "27 – 28",
     questions: [
       {
-        id: "b8_t1_q1",
-        label: "Câu 1",
-        type: "fields",
+        id: "b8-t1-c1",
+        soCau: "Câu 1 (Trang 27)",
         prompt: "Viết tiếp vào chỗ chấm cho thích hợp (theo mẫu: Góc tù).",
-        fields: [
-          { label: "Góc thứ hai (nhọn)", accepted: ["góc nhọn"] },
-          { label: "Góc thứ ba", accepted: ["góc tù", "góc nhọn", "góc vuông"] },
-          { label: "Góc thứ tư", accepted: ["góc bẹt", "góc nhọn", "góc tù"] }
+        type: "multi_input",
+        svgType: "angles_b8_c1",
+        items: [
+          { key: "bnt", label: "Góc đỉnh N; cạnh NB, NT:", placeholder: "Góc nhọn", answers: ["góc nhọn", "goc nhon"] },
+          { key: "lag", label: "Góc đỉnh A; cạnh AL, AG:", placeholder: "Góc bẹt", answers: ["góc bẹt", "goc bet"] },
+          { key: "btq", label: "Góc đỉnh T; cạnh TB, TQ:", placeholder: "Góc tù", answers: ["góc tù", "goc tu"] },
+          { key: "scl", label: "Góc đỉnh L; cạnh LS, LC:", placeholder: "Góc tù", answers: ["góc tù", "goc tu"] },
+          { key: "th", label: "Góc ở dưới cùng bên phải:", placeholder: "Góc nhọn", answers: ["góc nhọn", "goc nhon"] }
         ],
-        steps: [
-          "Góc nhọn bé hơn góc vuông; góc tù lớn hơn góc vuông và bé hơn góc bẹt; góc bẹt bằng hai góc vuông (180°)."
-        ],
-        answerDisplay: "Phân loại các góc theo góc nhọn, góc vuông, góc tù, góc bẹt"
+        explain: "Góc nhọn (< 90°), góc tù (> 90° và < 180°), góc bẹt (180°)."
       },
       {
-        id: "b8_t1_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Bạn Nam vẽ hai mũi tàu như hình trang 27. Em hãy ghi chữ A vào con tàu có mũi là một góc tù và chữ B vào con tàu có mũi là một góc nhọn.",
-        fields: [
-          { label: "Mũi tàu góc tù", accepted: ["a"] },
-          { label: "Mũi tàu góc nhọn", accepted: ["b"] }
+        id: "b8-t1-c2",
+        soCau: "Câu 2 (Trang 27)",
+        prompt: "Ghi chữ A vào mũi tàu góc tù và chữ B vào mũi tàu góc nhọn.",
+        type: "multi_input",
+        items: [
+          { key: "tu", label: "Mũi tàu góc tù:", placeholder: "A hoặc B", answers: ["A"] },
+          { key: "nhon", label: "Mũi tàu góc nhọn:", placeholder: "A hoặc B", answers: ["B"] }
         ],
-        steps: [
-          "Ghi chữ A vào tàu có mũi góc tù, chữ B vào tàu có mũi góc nhọn."
-        ],
-        answerDisplay: "Góc tù: A; Góc nhọn: B"
+        explain: "Ghi A cho góc tù, B cho góc nhọn."
       },
       {
-        id: "b8_t1_q3",
-        label: "Câu 3",
-        type: "fields",
-        prompt: "Rô-bốt cắt chiếc bánh hình tròn thành 3 miếng như hình trang 28 (đỉnh H). Bạn Linh lấy miếng bánh không phải miếng lớn nhất và có góc ở đỉnh H không phải góc nhọn.",
-        fields: [
-          { label: "Góc ở đỉnh H của miếng Linh lấy là góc", accepted: ["góc tù"] }
+        id: "b8-t1-c3",
+        soCau: "Câu 3 (Trang 28)",
+        prompt: "Miếng bánh của Linh không phải miếng lớn nhất và có góc ở đỉnh H không phải góc nhọn.",
+        type: "multi_input",
+        svgType: "pie_h_b8_c3",
+        items: [
+          { key: "ang_type", label: "Góc ở đỉnh H của miếng bánh Linh lấy là:", placeholder: "Góc tù", answers: ["góc tù", "goc tu"] }
         ],
-        steps: [
-          "Miếng bánh của Linh không phải miếng lớn nhất và góc ở đỉnh H không phải góc nhọn nên là góc tù."
-        ],
-        answerDisplay: "Góc tù"
+        explain: "Góc ở đỉnh H là góc tù."
       },
       {
-        id: "b8_t1_q4",
-        label: "Câu 4",
-        type: "fields",
-        prompt: "Viết tên hình tứ giác thích hợp vào chỗ chấm (hình trang 28).",
-        fields: [
-          { label: "Hình tứ giác có 2 góc nhọn và 2 góc tù", accepted: ["ghlp", "ghpl"] },
-          { label: "Hình tứ giác có 2 góc vuông", accepted: ["sdlg", "sglp"] }
+        id: "b8-t1-c4",
+        soCau: "Câu 4 (Trang 28)",
+        prompt: "Viết tên hình tứ giác thích hợp vào chỗ chấm (SDGL và NTHP).",
+        type: "multi_input",
+        svgType: "quads_b8_c4",
+        items: [
+          { key: "q1", label: "Tứ giác có 2 góc nhọn và 2 góc tù:", placeholder: "NTHP", answers: ["NTHP"] },
+          { key: "q2", label: "Tứ giác có 2 góc vuông:", placeholder: "SDGL", answers: ["SDGL"] }
         ],
-        steps: [
-          "Quan sát các góc của từng tứ giác trên trang 28 để phân loại góc vuông, góc nhọn, góc tù."
-        ],
-        answerDisplay: "Gồm tứ giác có 2 góc nhọn, 2 góc tù và tứ giác có 2 góc vuông"
+        explain: "NTHP có 2 góc nhọn và 2 góc tù; SDGL có 2 góc vuông."
       },
       {
-        id: "b8_t1_q5",
-        label: "Câu 5",
-        type: "fields",
-        prompt: "a) Vẽ thêm đoạn thẳng XZ để tạo với đoạn thẳng XY một góc nhọn.\nb) Vẽ thêm đoạn thẳng OA để tạo với đoạn thẳng OB một góc tù.\nc) Vẽ thêm đoạn thẳng IH để tạo với đoạn thẳng IK một góc bẹt.",
-        fields: [
-          { label: "Góc tạo bởi IH và IK là góc", accepted: ["góc bẹt"] }
+        id: "b8-t1-c5",
+        soCau: "Câu 5 (Trang 28)",
+        prompt: "Vẽ thêm đoạn thẳng tạo góc nhọn, góc tù, góc bẹt.",
+        type: "multi_input",
+        svgType: "draw_b8_c5",
+        items: [
+          { key: "c_type", label: "c) IH và IK tạo thành:", placeholder: "Góc bẹt", answers: ["góc bẹt", "goc bet"] }
         ],
-        steps: [
-          "Góc bẹt có hai cạnh là hai tia đối nhau tạo thành một đường thẳng."
-        ],
-        answerDisplay: "Góc nhọn, góc tù, góc bẹt"
+        explain: "IH và IK tạo góc bẹt."
       }
     ]
   },
   {
     id: "bai-8-tiet-2",
-    weekLabel: "Tuần 7",
-    shortTitle: "Bài 8 (Tiết 2)",
-    title: "Bài 8. Góc nhọn, góc tù, góc bẹt — Tiết 2",
-    bookPages: "29 – 31",
+    bai: "Bài 8. Góc nhọn, góc tù, góc bẹt",
+    tiet: "Tiết 2",
+    trang: "29 – 31",
     questions: [
       {
-        id: "b8_t2_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Viết tiếp vào chỗ chấm cho thích hợp (hình trang 29).",
-        fields: [
-          { label: "Góc bẹt là góc đỉnh", accepted: ["e", "góc đỉnh e"] }
+        id: "b8-t2-c1",
+        soCau: "Câu 1 (Trang 29)",
+        prompt: "Phân loại các góc nhọn, góc tù, góc bẹt, góc vuông trên hình trang 29.",
+        type: "multi_input",
+        items: [
+          { key: "nhon", label: "Các góc nhọn:", placeholder: "góc đỉnh A; góc đỉnh M; góc đỉnh N; góc đỉnh S; góc đỉnh T", answers: ["góc đỉnh A; góc đỉnh M; góc đỉnh N; góc đỉnh S; góc đỉnh T"] },
+          { key: "tu", label: "Các góc tù:", placeholder: "góc đỉnh B; góc đỉnh E; góc đỉnh K; góc đỉnh V", answers: ["góc đỉnh B; góc đỉnh E; góc đỉnh K; góc đỉnh V"] },
+          { key: "bet", label: "Góc bẹt:", placeholder: "góc đỉnh L", answers: ["góc đỉnh L", "goc dinh L"] },
+          { key: "vuong", label: "Góc vuông:", placeholder: "góc đỉnh C; góc đỉnh H; góc đỉnh P", answers: ["góc đỉnh C; góc đỉnh H; góc đỉnh P"] }
         ],
-        steps: [
-          "Xác định các góc nhọn, góc vuông, góc tù, góc bẹt trên hình vẽ trang 29."
-        ],
-        answerDisplay: "Đọc đúng tên đỉnh và cạnh của từng loại góc"
+        explain: "Phân loại theo số đo so với góc vuông 90° và góc bẹt 180°."
       },
       {
-        id: "b8_t2_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "a) Viết số thích hợp vào chỗ chấm (hình trang 29: đỉnh G với các tia GA, GE, GN, GM).\nb) Hoàn thành bảng số góc mỗi loại.",
-        fields: [
-          { label: "Số góc vuông", accepted: ["1"] },
-          { label: "Số góc nhọn", accepted: ["3"] },
-          { label: "Số góc tù", accepted: ["2"] }
+        id: "b8-t2-c2",
+        soCau: "Câu 2 (Trang 29)",
+        prompt: "Đếm số góc vuông, góc nhọn, góc tù trong hình trang 29.",
+        type: "multi_input",
+        svgType: "rays_g_b8_c2",
+        items: [
+          { key: "vuong", label: "Số góc vuông:", placeholder: "Số", answers: ["1"] },
+          { key: "nhon", label: "Số góc nhọn:", placeholder: "Số", answers: ["3"] },
+          { key: "tu", label: "Số góc tù:", placeholder: "Số", answers: ["2"] }
         ],
-        steps: [
-          "Đếm cẩn thận các góc tạo bởi các tia chung gốc G trên hình trang 29."
-        ],
-        answerDisplay: "1 góc vuông, 3 góc nhọn, 2 góc tù"
+        explain: "1 góc vuông, 3 góc nhọn, 2 góc tù."
       },
       {
-        id: "b8_t2_q3",
-        label: "Câu 3",
-        type: "fields",
-        prompt: "Quan sát các mặt đồng hồ trang 30 (1 giờ, 6 giờ, 4 giờ, 3 giờ) và viết tiếp vào chỗ chấm.",
-        fields: [
-          { label: "Lúc ... giờ kim giờ và kim phút tạo góc nhọn", accepted: ["1"] },
-          { label: "Lúc ... giờ kim giờ và kim phút tạo góc tù", accepted: ["4"] },
-          { label: "Lúc ... giờ kim giờ và kim phút tạo góc bẹt", accepted: ["6"] }
+        id: "b8-t2-c3",
+        soCau: "Câu 3 (Trang 30)",
+        prompt: "Quan sát mặt đồng hồ trang 30 và điền thời điểm tạo góc nhọn, góc tù, góc bẹt.",
+        type: "multi_input",
+        items: [
+          { key: "nhon_time", label: "Lúc ... giờ tạo góc nhọn:", placeholder: "1 giờ", answers: ["1 giờ", "11 giờ", "1 gio", "11 gio"] },
+          { key: "tu_time", label: "Lúc ... giờ tạo góc tù:", placeholder: "7 giờ", answers: ["7 giờ", "10 giờ", "7 gio", "10 gio"] },
+          { key: "bet_time", label: "Lúc ... giờ tạo góc bẹt:", placeholder: "6 giờ", answers: ["6 giờ", "6 gio"] }
         ],
-        steps: [
-          "Mẫu: Lúc 3 giờ tạo góc vuông. Lúc 1 giờ tạo góc nhọn; lúc 4 giờ tạo góc tù; lúc 6 giờ tạo góc bẹt."
-        ],
-        answerDisplay: "1 giờ (nhọn); 4 giờ (tù); 6 giờ (bẹt)"
+        explain: "1 giờ, 11 giờ: góc nhọn; 7 giờ, 10 giờ: góc tù; 6 giờ: góc bẹt."
       },
       {
-        id: "b8_t2_q4",
-        label: "Câu 4",
-        type: "fields",
-        prompt: "Miệng của các chiếc hộp đựng dế than, dế lửa và dế út tiêu có dạng hình tứ giác như hình trang 30.",
-        fields: [
-          { label: "a) Hình tứ giác có nhiều góc nhọn nhất", accepted: ["dế than", "hình 1"] },
-          { label: "b) Miệng hộp dế út tiêu có cả góc vuông, tù, nhọn", accepted: ["dế út tiêu", "hình 3"] }
+        id: "b8-t2-c4",
+        soCau: "Câu 4 (Trang 30)",
+        prompt: "Miệng hộp đựng dế than, dế lửa và dế út tiêu (trang 30).",
+        type: "multi_input",
+        items: [
+          { key: "many_acute", label: "a) Tứ giác có nhiều góc nhọn nhất:", placeholder: "ABCD", answers: ["ABCD", "ABCE"] },
+          { key: "ut_tieu", label: "b) Miệng hộp dế út tiêu:", placeholder: "H", answers: ["H"] }
         ],
-        steps: [
-          "So sánh số lượng góc nhọn, vuông, tù của từng hình tứ giác trên trang 30."
-        ],
-        answerDisplay: "Xác định đúng hình tương ứng"
+        explain: "Đối chiếu hình tứ giác ở Câu 4 trang 30."
       },
       {
-        id: "b8_t2_q5",
-        label: "Câu 5",
-        type: "mcq",
-        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.\nỞ một ngã tư, bốn anh em đi theo các đường dẫn đến Hoa Đỏ, Rồng, Suối Ếch và Bếp Sắt (hình trang 31). Anh cả đi đến vương quốc Rồng. Em út đi theo con đường không tạo với con đường của anh cả một góc bẹt hay góc nhọn. Vậy em út đi đến vương quốc nào?",
-        options: [
-          { key: "A", text: "Suối Éch" },
-          { key: "B", text: "Bếp Sắt" },
-          { key: "C", text: "Hoa Đỏ" }
-        ],
-        correctOption: "A",
-        steps: [
-          "Con đường đến Rồng thẳng đứng xuống dưới; con đường đến Bếp Sắt tạo góc bẹt; con đường đến Hoa Đỏ tạo góc nhọn; con đường đến Suối Éch tạo góc vuông nên em út đi đến Suối Éch."
-        ],
-        answerDisplay: "A. Suối Éch"
+        id: "b8-t2-c5",
+        soCau: "Câu 5 (Trang 31)",
+        prompt: "Anh cả đi đường Rồng. Em út đi đường không tạo với Rồng góc bẹt hay góc nhọn. Em út đi đến vương quốc nào?",
+        type: "single_choice",
+        svgType: "crossroads_b8_c5",
+        options: ["A. Suối Ếch", "B. Bếp Sắt", "C. Hoa Đỏ"],
+        answer: "A",
+        explain: "Đường Suối Ếch vuông góc với đường Rồng → A. Suối Ếch."
       }
     ]
   },
   {
     id: "bai-8-tiet-3",
-    weekLabel: "Tuần 8",
-    shortTitle: "Bài 8 (Tiết 3)",
-    title: "Bài 8. Góc nhọn, góc tù, góc bẹt — Tiết 3",
-    bookPages: "31 – 32",
+    bai: "Bài 8. Góc nhọn, góc tù, góc bẹt",
+    tiet: "Tiết 3",
+    trang: "31 – 32",
     questions: [
       {
-        id: "b8_t3_q1",
-        label: "Câu 1",
-        type: "fields",
-        prompt: "Hãy tìm 1 góc tù, 1 góc nhọn và 1 góc bẹt trong hình trang 31 rồi viết tiếp vào chỗ chấm cho thích hợp.",
-        fields: [
-          { label: "Đỉnh của góc bẹt", accepted: ["a"] }
+        id: "b8-t3-c1",
+        soCau: "Câu 1 (Trang 31)",
+        prompt: "Tìm 1 góc tù, 1 góc nhọn và 1 góc bẹt trong hình trang 31.",
+        type: "multi_input",
+        items: [
+          { key: "tu", label: "Góc tù:", placeholder: "đỉnh A; cạnh AB, AC", answers: ["đỉnh A; cạnh AB, AC", "dinh A; canh AB, AC"] },
+          { key: "nhon", label: "Góc nhọn:", placeholder: "đỉnh C; cạnh CA, CB", answers: ["đỉnh C; cạnh CA, CB", "dinh C; canh CA, CB"] },
+          { key: "bet", label: "Góc bẹt:", placeholder: "đỉnh A; cạnh AE, AD", answers: ["đỉnh A; cạnh AE, AD", "dinh A; canh AE, AD"] }
         ],
-        steps: [
-          "Quan sát các điểm A, B, C, D, E, M trên hình trang 31 để nêu đúng đỉnh và cạnh của góc tù, góc nhọn và góc bẹt."
-        ],
-        answerDisplay: "Nêu đúng 1 góc tù, 1 góc nhọn, 1 góc bẹt"
+        explain: "Xác định đúng đỉnh và cạnh của từng góc."
       },
       {
-        id: "b8_t3_q2",
-        label: "Câu 2",
-        type: "fields",
-        prompt: "Viết số thích hợp vào chỗ chấm cho hình trang 31.",
-        fields: [
-          { label: "Số góc nhọn", accepted: ["1"] },
-          { label: "Số góc vuông", accepted: ["2"] },
-          { label: "Số góc tù", accepted: ["1"] }
+        id: "b8-t3-c2",
+        soCau: "Câu 2 (Trang 31)",
+        prompt: "Đếm số góc nhọn, góc vuông, góc tù trong hình trang 31.",
+        type: "multi_input",
+        items: [
+          { key: "nhon", label: "Số góc nhọn:", placeholder: "Số", answers: ["4"] },
+          { key: "vuong", label: "Số góc vuông:", placeholder: "Số", answers: ["2"] },
+          { key: "tu", label: "Số góc tù:", placeholder: "Số", answers: ["2"] }
         ],
-        steps: [
-          "Kiểm tra bằng ê ke và so sánh với góc vuông trên hình trang 31."
-        ],
-        answerDisplay: "1 góc nhọn, 2 góc vuông, 1 góc tù"
+        explain: "4 góc nhọn, 2 góc vuông, 2 góc tù."
       },
       {
-        id: "b8_t3_q3",
-        label: "Câu 3",
-        type: "fields",
-        prompt: "a) Vẽ thêm đoạn thẳng OP để tạo với OA một góc tù, đồng thời tạo với OB một góc nhọn (hình trang 32).\nb) Vẽ thêm đoạn thẳng OQ để tạo với mỗi đoạn thẳng OA và OB một góc nhọn.",
-        fields: [
-          { label: "Góc tạo bởi OP và OA", accepted: ["góc tù"] },
-          { label: "Góc tạo bởi OP và OB", accepted: ["góc nhọn"] }
+        id: "b8-t3-c3",
+        soCau: "Câu 3 (Trang 32)",
+        prompt: "Vẽ thêm đoạn thẳng OP và OQ theo yêu cầu (trang 32).",
+        type: "multi_input",
+        svgType: "oa_ob_b8_c3",
+        items: [
+          { key: "a_check", label: "a) OP tạo với OA:", placeholder: "Góc tù", answers: ["góc tù", "goc tu"] },
+          { key: "b_check", label: "b) OQ tạo với OA và OB:", placeholder: "Góc nhọn", answers: ["góc nhọn", "goc nhon"] }
         ],
-        steps: [
-          "Xác định vị trí tia OP nằm giữa tia OA và tia OB sao cho góc AOP tù và góc BOP nhọn."
-        ],
-        answerDisplay: "OP tạo góc tù với OA, góc nhọn với OB"
+        explain: "OP tạo góc tù với OA; OQ tạo góc nhọn với OA và OB."
       },
       {
-        id: "b8_t3_q4",
-        label: "Câu 4",
-        type: "fields",
-        prompt: "Viết số thích hợp vào chỗ chấm.\nQuan sát các bước hướng dẫn gấp một tờ giấy hình vuông như hình trang 32 (5 bước).",
-        fields: [
-          { label: "Số góc vuông sau bước thứ năm", accepted: ["1"] },
-          { label: "Số góc tù sau bước thứ năm", accepted: ["2"] }
+        id: "b8-t3-c4",
+        soCau: "Câu 4 (Trang 32)",
+        prompt: "Sau bước thứ năm gấp tờ giấy hình vuông, hình thu được có mấy góc vuông và mấy góc tù ở các đỉnh?",
+        type: "multi_input",
+        svgType: "origami_b8_c4",
+        items: [
+          { key: "vuong", label: "Số góc vuông:", placeholder: "Số", answers: ["1"] },
+          { key: "tu", label: "Số góc tù:", placeholder: "Số", answers: ["2"] }
         ],
-        steps: [
-          "Đếm các góc vuông và góc tù ở các đỉnh của hình thu được sau bước 5 trên trang 32."
-        ],
-        answerDisplay: "1 góc vuông và 2 góc tù (hoặc theo hình gấp trang 32)"
+        explain: "1 góc vuông và 2 góc tù."
       },
       {
-        id: "b8_t3_q5",
-        label: "Câu 5",
-        type: "mcq",
-        prompt: "Khoanh vào chữ đặt trước câu trả lời đúng.\nHai bạn đứng dựa lưng vào nhau rồi mỗi bạn đi thẳng về phía trước. Đường đi của mỗi bạn tạo ra một đoạn thẳng. Góc tạo bởi hai đoạn thẳng đó là góc gì?",
-        options: [
-          { key: "A", text: "Góc nhọn" },
-          { key: "B", text: "Góc vuông" },
-          { key: "C", text: "Góc tù" },
-          { key: "D", text: "Góc bẹt" }
-        ],
-        correctOption: "D",
-        steps: [
-          "Hai bạn đứng dựa lưng vào nhau đi thẳng ngược chiều nhau tạo thành một đường thẳng, nên góc tạo thành là góc bẹt."
-        ],
-        answerDisplay: "D. Góc bẹt"
+        id: "b8-t3-c5",
+        soCau: "Câu 5 (Trang 32)",
+        prompt: "Hai bạn đứng dựa lưng vào nhau rồi mỗi bạn đi thẳng về phía trước. Góc tạo bởi hai đoạn thẳng đó là góc gì?",
+        type: "single_choice",
+        options: ["A. Góc nhọn", "B. Góc vuông", "C. Góc tù", "D. Góc bẹt"],
+        answer: "D",
+        explain: "Hai đoạn thẳng đối nhau tạo thành đường thẳng → Góc bẹt (D)."
       }
     ]
   }
 ];
+
+function normalizeVietnamese(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeNumberToken(str) {
+  return String(str || "")
+    .replace(/[.,_]/g, "")
+    .replace(/\s+/g, "")
+    .trim();
+}
+
+function isSmartMatch(userVal, acceptedList) {
+  const raw = String(userVal || "").trim();
+  if (!raw) return false;
+
+  const normUserNoSpace = normalizeNumberToken(raw);
+  const normUserText = normalizeVietnamese(raw);
+
+  for (const ans of acceptedList) {
+    const ansStr = String(ans).trim();
+    const ansNoSpace = normalizeNumberToken(ansStr);
+    const ansText = normalizeVietnamese(ansStr);
+
+    if (/^\d+$/.test(ansNoSpace) && /^\d+$/.test(normUserNoSpace)) {
+      if (normUserNoSpace === ansNoSpace) return true;
+    }
+
+    if (ansStr.includes(",")) {
+      const expectedItems = ansStr
+        .split(",")
+        .map(x => normalizeNumberToken(x) || normalizeVietnamese(x))
+        .filter(Boolean);
+      const userItems = raw
+        .split(/[,;]+/)
+        .map(x => normalizeNumberToken(x) || normalizeVietnamese(x))
+        .filter(Boolean);
+      if (
+        expectedItems.length === userItems.length &&
+        expectedItems.every((exp, idx) => exp === userItems[idx])
+      ) {
+        return true;
+      }
+    }
+
+    if (normUserText === ansText) return true;
+  }
+  return false;
+}
+
+function gradeQuestion(q, state) {
+  if (q.type === "single_choice") {
+    const ok = state[q.id] === q.answer;
+    return { correct: ok ? 1 : 0, total: 1, isCorrect: ok };
+  }
+  if (q.type === "multi_choice") {
+    let okCount = 0;
+    q.subQuestions.forEach(sq => {
+      if (state[`${q.id}__${sq.key}`] === sq.answer) okCount++;
+    });
+    return { correct: okCount, total: q.subQuestions.length, isCorrect: okCount === q.subQuestions.length };
+  }
+  if (q.type === "multi_input") {
+    let okCount = 0;
+    q.items.forEach(it => {
+      if (isSmartMatch(state[`${q.id}__${it.key}`], it.answers)) okCount++;
+    });
+    return { correct: okCount, total: q.items.length, isCorrect: okCount === q.items.length };
+  }
+  if (q.type === "table_fill") {
+    const keys = Object.keys(q.answers || {});
+    let okCount = 0;
+    keys.forEach(k => {
+      if (isSmartMatch(state[`${q.id}__${k}`], q.answers[k])) okCount++;
+    });
+    return { correct: okCount, total: keys.length, isCorrect: okCount === keys.length };
+  }
+  return { correct: 0, total: 1, isCorrect: false };
+}
+
+window.BATCH_1_LESSONS = BATCH_1_LESSONS;
+window.gradeQuestion = gradeQuestion;
