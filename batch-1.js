@@ -2,14 +2,14 @@
  * batch-1.js
  * Dữ liệu đầy đủ Vở bài tập Toán 4 - Tập 1 (Kết nối tri thức với cuộc sống)
  * Phạm vi: Bài 1 đến Bài 8
- * Phiên bản nạp qua <script src="batch-1.js"></script> (không dùng từ khóa export)
+ * Tương thích 100% với <script src="./batch-1.js"></script> (không dùng export).
  */
 
 (function (globalScope) {
   "use strict";
 
   const DISPLAY_CAPABILITIES = {
-    version: "1.0.0",
+    version: "1.1.0",
     rendererTypes: [
       "fill_blank",
       "sequence_list",
@@ -41,12 +41,12 @@
       const issues = [];
       for (const lesson of lessons || []) {
         if (!Array.isArray(lesson.sessions) || lesson.sessions.length === 0) {
-          issues.push(`Thiếu tiết học ở ${lesson.lessonId}`);
+          issues.push("Thiếu tiết học ở " + lesson.lessonId);
           continue;
         }
         for (const session of lesson.sessions) {
           if (!Array.isArray(session.exercises) || session.exercises.length === 0) {
-            issues.push(`Thiếu bài tập ở ${lesson.lessonId} - ${session.sessionTitle}`);
+            issues.push("Thiếu bài tập ở " + lesson.lessonId + " - " + session.sessionTitle);
           }
         }
       }
@@ -55,14 +55,14 @@
   };
 
   const SMART_GRADER = {
-    normalizeText(str = "") {
-      return String(str)
+    normalizeText(str) {
+      return String(str === undefined || str === null ? "" : str)
         .trim()
         .toLowerCase()
         .replace(/\s+/g, " ");
     },
 
-    removeDiacritics(str = "") {
+    removeDiacritics(str) {
       return this.normalizeText(str)
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -73,17 +73,27 @@
       return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     },
 
-    parseSpacedNumber(rawInput, unitSuffix = "") {
+    /**
+     * Chuẩn hóa số có khoảng trắng ngắt quãng ("5 000", "5 0 00", "5000")
+     * hoặc có kèm đơn vị ("10 kg") thành giá trị số chuẩn.
+     */
+    parseSpacedNumber(rawInput, unitSuffix) {
       if (rawInput === null || rawInput === undefined) return null;
       let cleaned = String(rawInput).trim().toLowerCase();
       if (!cleaned) return null;
 
       if (unitSuffix) {
-        const unitPattern = new RegExp(`\\s*${this.escapeRegex(String(unitSuffix).toLowerCase())}\\s*$`, "i");
+        const unitPattern = new RegExp(
+          "\\s*" + this.escapeRegex(String(unitSuffix).toLowerCase()) + "\\s*$",
+          "i"
+        );
         cleaned = cleaned.replace(unitPattern, "").trim();
       }
       cleaned = cleaned
-        .replace(/\s*(kg|g|gam|tạ|yến|tấn|cm|mm|dm|m|km|ml|l|lít|đồng|d|giờ|phút|giây|độ|°|que)\s*$/i, "")
+        .replace(
+          /\s*(kg|g|gam|tạ|yến|tấn|cm|mm|dm|m|km|ml|l|lít|đồng|d|giờ|phút|giây|độ|°|que|quyển vở|cây|trang)\s*$/i,
+          ""
+        )
         .trim();
 
       const compactDigits = cleaned.replace(/\s+/g, "");
@@ -100,11 +110,12 @@
       return null;
     },
 
+    /**
+     * Tách dãy số liệt kê: hỗ trợ mảng ["24640", "24650"] hoặc chuỗi "24 640, 24 650" / "24640; 24650"
+     */
     parseSequenceList(input) {
       if (Array.isArray(input)) {
-        return input
-          .map((v) => String(v).trim())
-          .filter((v) => v.length > 0);
+        return input.map((v) => String(v === undefined || v === null ? "" : v).trim()).filter(Boolean);
       }
       if (input === null || input === undefined) return [];
       const str = String(input).trim();
@@ -117,11 +128,19 @@
           .filter(Boolean);
       }
 
+      // Gom các cụm chữ số và khoảng trắng bên trong mỗi số (vd: "24 640   24 650")
+      const matches = str.match(/\d+(?:\s+\d+)*/g);
+      if (matches && matches.length > 0) {
+        return matches.map((m) => m.trim());
+      }
+
       return str.split(/\s+/).filter(Boolean);
     },
 
-    compareSingle(userVal, expectedVal, options = {}) {
-      const { unitSuffix = "", allowAnyOrder = false } = options;
+    compareSingle(userVal, expectedVal, options) {
+      const opts = options || {};
+      const unitSuffix = opts.unitSuffix || "";
+      const allowAnyOrder = Boolean(opts.allowAnyOrder);
 
       if (Array.isArray(expectedVal)) {
         const userList = this.parseSequenceList(userVal);
@@ -130,22 +149,24 @@
 
         if (allowAnyOrder) {
           const used = new Array(expList.length).fill(false);
-          for (const u of userList) {
-            const idx = expList.findIndex((e, i) => !used[i] && this.compareSingle(u, e, { unitSuffix }));
-            if (idx === -1) return false;
-            used[idx] = true;
+          for (let i = 0; i < userList.length; i++) {
+            const u = userList[i];
+            const foundIdx = expList.findIndex(
+              (e, idx) => !used[idx] && this.compareSingle(u, e, { unitSuffix: unitSuffix })
+            );
+            if (foundIdx === -1) return false;
+            used[foundIdx] = true;
           }
           return true;
         }
 
         return expList.every((expItem, i) =>
-          this.compareSingle(userList[i], expItem, { unitSuffix })
+          this.compareSingle(userList[i], expItem, { unitSuffix: unitSuffix })
         );
       }
 
       const uNum = this.parseSpacedNumber(userVal, unitSuffix);
       const eNum = this.parseSpacedNumber(expectedVal, unitSuffix);
-
       if (uNum !== null && eNum !== null) {
         return uNum === eNum;
       }
@@ -166,20 +187,30 @@
           isCorrect: ok,
           score: ok ? 1 : 0,
           total: 1,
-          details: [{ key: "mcq", expected: exercise.answer, user: userSubmission, isCorrect: ok }]
+          details: [
+            {
+              key: "mcq",
+              label: "Đáp án lựa chọn",
+              expected: exercise.answer,
+              user: userSubmission,
+              isCorrect: ok
+            }
+          ]
         };
       }
 
       if (Array.isArray(exercise.items)) {
         let correctCount = 0;
         exercise.items.forEach((item, idx) => {
-          const key = item.id || `item_${idx}`;
-          const uVal =
-            userSubmission && typeof userSubmission === "object" && !Array.isArray(userSubmission)
-              ? userSubmission[key]
-              : Array.isArray(userSubmission)
-              ? userSubmission[idx]
-              : userSubmission;
+          const key = item.id || "item_" + idx;
+          let uVal;
+          if (userSubmission && typeof userSubmission === "object" && !Array.isArray(userSubmission)) {
+            uVal = userSubmission[key];
+          } else if (Array.isArray(userSubmission)) {
+            uVal = userSubmission[idx];
+          } else {
+            uVal = userSubmission;
+          }
 
           const ok = this.compareSingle(uVal, item.answer, {
             unitSuffix: item.unitSuffix || exercise.unitSuffix || "",
@@ -188,11 +219,11 @@
 
           if (ok) correctCount++;
           details.push({
-            key,
+            key: key,
             label: item.label,
-            expected: item.answer,
+            expected: Array.isArray(item.answer) ? item.answer.join(", ") : item.answer,
             unitSuffix: item.unitSuffix || exercise.unitSuffix || "",
-            user: uVal,
+            user: Array.isArray(uVal) ? uVal.join(", ") : uVal,
             isCorrect: ok
           });
         });
@@ -201,14 +232,15 @@
           isCorrect: exercise.items.length > 0 && correctCount === exercise.items.length,
           score: correctCount,
           total: exercise.items.length,
-          details
+          details: details
         };
       }
 
       if (exercise.expectedAnswers && typeof exercise.expectedAnswers === "object") {
         const keys = Object.keys(exercise.expectedAnswers);
         let correctCount = 0;
-        for (const k of keys) {
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
           const uVal = userSubmission && typeof userSubmission === "object" ? userSubmission[k] : undefined;
           const ok = this.compareSingle(uVal, exercise.expectedAnswers[k], {
             unitSuffix: exercise.unitSuffix || ""
@@ -216,6 +248,7 @@
           if (ok) correctCount++;
           details.push({
             key: k,
+            label: k,
             expected: exercise.expectedAnswers[k],
             user: uVal,
             isCorrect: ok
@@ -225,18 +258,15 @@
           isCorrect: keys.length > 0 && correctCount === keys.length,
           score: correctCount,
           total: keys.length,
-          details
+          details: details
         };
       }
 
-      return { isCorrect: false, score: 0, total: 1, details };
+      return { isCorrect: false, score: 0, total: 1, details: details };
     }
   };
 
   const BATCH_1_LESSONS = [
-    // =========================================================================
-    // BÀI 1. ÔN TẬP CÁC SỐ ĐẾN 100 000
-    // =========================================================================
     {
       lessonId: "bai-1",
       lessonNumber: 1,
@@ -275,7 +305,7 @@
               id: "b1-t1-ex2",
               number: 2,
               rendererType: "fill_blank",
-              prompt: "Viết số thích hợp vào chỗ chấm (chữ số giá trị theo hàng).",
+              prompt: "Viết số thích hợp vào chỗ chấm.",
               items: [
                 { id: "a", label: "a) Giá trị của chữ số 5 trong số 54 128 là", unitSuffix: "", answer: "50000" },
                 { id: "b", label: "b) Giá trị của chữ số 7 trong số 18 732 là", unitSuffix: "", answer: "700" },
@@ -286,7 +316,7 @@
               id: "b1-t1-ex3",
               number: 3,
               rendererType: "fill_blank",
-              prompt: "Viết số thành tổng các nghìn, trăm, chục, đơn vị.",
+              prompt: "Viết số thành tổng các nghìn, trăm, chục, đơn vị (cách nhau bởi dấu phẩy hoặc điền đủ các thành phần).",
               items: [
                 {
                   id: "a",
@@ -358,7 +388,7 @@
               id: "b1-t2-ex4",
               number: 4,
               rendererType: "matchstick",
-              prompt: "Dùng que diêm xếp thành số có năm chữ số. Quan sát cách xếp que diêm các chữ số (bỏ qua tranh nền, hiển thị rõ từng que diêm và chữ số) rồi trả lời câu hỏi.",
+              prompt: "Dùng que diêm xếp thành số có năm chữ số. Quan sát sơ đồ que diêm bên dưới (bỏ tranh nền, hiển thị rõ từng que diêm) rồi trả lời câu hỏi.",
               visualData: {
                 omitComplexBackground: true,
                 digitsShown: [5, 0, 0, 0, 0],
@@ -373,10 +403,6 @@
         }
       ]
     },
-
-    // =========================================================================
-    // BÀI 2. ÔN TẬP CÁC PHÉP TÍNH TRONG PHẠM VI 100 000
-    // =========================================================================
     {
       lessonId: "bai-2",
       lessonNumber: 2,
@@ -467,7 +493,7 @@
               id: "b2-t2-ex4",
               number: 4,
               rendererType: "visual_diagram",
-              prompt: "Sơ đồ đoạn thẳng minh họa bài toán (bỏ qua hình vẽ trang trí, giữ nguyên số liệu trên sơ đồ).",
+              prompt: "Sơ đồ đoạn thẳng minh họa bài toán (bỏ qua tranh trang trí, giữ rõ các số liệu).",
               visualData: {
                 omitComplexIllustration: true,
                 segments: [
@@ -483,10 +509,6 @@
         }
       ]
     },
-
-    // =========================================================================
-    // BÀI 3. SỐ CHẴN, SỐ LẺ
-    // =========================================================================
     {
       lessonId: "bai-3",
       lessonNumber: 3,
@@ -574,17 +596,12 @@
               id: "b3-t2-ex4",
               number: 4,
               rendererType: "matchstick",
-              prompt: "Xếp các que diêm tạo thành phép tính hoặc chữ số (hiển thị rõ từng que diêm, bỏ nền trang trí).",
+              prompt: "Xếp các que diêm tạo thành chữ số (hiển thị rõ từng que diêm, bỏ nền trang trí).",
               visualData: {
                 omitComplexBackground: true,
-                sticks: [
-                  { id: "s1", x1: 10, y1: 20, x2: 60, y2: 20 },
-                  { id: "s2", x1: 60, y1: 20, x2: 60, y2: 70 },
-                  { id: "s3", x1: 10, y1: 70, x2: 60, y2: 70 },
-                  { id: "s4", x1: 10, y1: 70, x2: 10, y2: 120 },
-                  { id: "s5", x1: 10, y1: 120, x2: 60, y2: 120 }
-                ],
-                representedDigit: 2
+                digitsShown: [2],
+                sticksPerDigit: [5],
+                totalSticks: 5
               },
               items: [
                 { id: "parity", label: "Chữ số được xếp (2) là số chẵn hay số lẻ?", answer: "số chẵn" }
@@ -594,10 +611,6 @@
         }
       ]
     },
-
-    // =========================================================================
-    // BÀI 4. BIỂU THỨC CHỨA CHỮ
-    // =========================================================================
     {
       lessonId: "bai-4",
       lessonNumber: 4,
@@ -693,7 +706,7 @@
               id: "b4-t2-ex4",
               number: 4,
               rendererType: "visual_diagram",
-              prompt: "Hình chữ nhật có chiều dài a (cm), chiều rộng b (cm). Viết công thức và tính chu vi khi a = 15, b = 10 (bỏ hình minh họa nền, hiển thị rõ kích thước).",
+              prompt: "Hình chữ nhật có chiều dài a (cm), chiều rộng b (cm). Tính chu vi khi a = 15, b = 10 (bỏ hình trang trí, hiện kích thước rõ ràng).",
               visualData: {
                 omitComplexIllustration: true,
                 shape: "rectangle",
@@ -709,10 +722,6 @@
         }
       ]
     },
-
-    // =========================================================================
-    // BÀI 5. GIẢI BÀI TOÁN CÓ BA BƯỚC TÍNH
-    // =========================================================================
     {
       lessonId: "bai-5",
       lessonNumber: 5,
@@ -824,10 +833,6 @@
         }
       ]
     },
-
-    // =========================================================================
-    // BÀI 6. ĐO GÓC. ĐƠN VỊ ĐO GÓC
-    // =========================================================================
     {
       lessonId: "bai-6",
       lessonNumber: 6,
@@ -851,7 +856,7 @@
               id: "b6-t1-ex2",
               number: 2,
               rendererType: "visual_diagram",
-              prompt: "Quan sát thước đo góc (chỉ giữ vạch chia độ và số đo rõ ràng, bỏ hình trang trí) và đọc số đo góc.",
+              prompt: "Quan sát vạch đo góc (bỏ hình trang trí, hiển thị rõ số đo góc 60°).",
               visualData: {
                 omitComplexIllustration: true,
                 protractorMarks: [0, 30, 60, 90, 120, 150, 180],
@@ -916,7 +921,7 @@
               id: "b6-t2-ex3",
               number: 3,
               rendererType: "visual_diagram",
-              prompt: "Hình vẽ góc với các tia có số đo đánh dấu rõ ràng (bỏ nền trang trí).",
+              prompt: "Hình vẽ góc vuông aOb (bỏ nền trang trí, hiện số đo rõ ràng).",
               visualData: {
                 omitComplexIllustration: true,
                 rays: [
@@ -932,11 +937,13 @@
               id: "b6-t2-ex4",
               number: 4,
               rendererType: "matchstick",
-              prompt: "Dùng que diêm xếp tạo thành các góc hoặc hình (hiển thị rõ từng que diêm).",
+              prompt: "Dùng que diêm xếp tạo thành hình tam giác đều (hiển thị rõ từng que diêm).",
               visualData: {
                 omitComplexBackground: true,
-                sticksCount: 3,
-                formation: "tam giác đều (mỗi góc 60°)"
+                digitsShown: [3],
+                sticksPerDigit: [3],
+                totalSticks: 3,
+                formation: "tam giác đều (3 que diêm)"
               },
               items: [
                 { id: "sticks", label: "Số que diêm xếp hình tam giác đều là", unitSuffix: "que", answer: "3" }
@@ -946,10 +953,6 @@
         }
       ]
     },
-
-    // =========================================================================
-    // BÀI 7. ĐO GÓC VÀ MỘT SỐ GÓC ĐẶC BIỆT
-    // =========================================================================
     {
       lessonId: "bai-7",
       lessonNumber: 7,
@@ -998,7 +1001,7 @@
               id: "b7-t1-ex4",
               number: 4,
               rendererType: "visual_diagram",
-              prompt: "Quan sát hình vẽ (bỏ tranh minh họa phức tạp, hiển thị rõ số đo góc trên hình).",
+              prompt: "Quan sát sơ đồ góc (bỏ tranh minh họa phức tạp, hiển thị rõ số đo 60° và 30°).",
               visualData: {
                 omitComplexIllustration: true,
                 labeledAngles: [
@@ -1031,7 +1034,7 @@
               id: "b7-t2-ex2",
               number: 2,
               rendererType: "fill_blank",
-              prompt: "Điền số thích hợp vào chỗ chấm.",
+              prompt: "Điền tên loại góc thích hợp vào chỗ chấm.",
               items: [
                 { id: "a", label: "a) Góc 180° là góc ...", answer: "bẹt" },
                 { id: "b", label: "b) Góc 90° là góc ...", answer: "vuông" }
@@ -1056,10 +1059,12 @@
               id: "b7-t2-ex4",
               number: 4,
               rendererType: "matchstick",
-              prompt: "Xếp que diêm tạo thành các góc (hiển thị rõ từng que diêm).",
+              prompt: "Xếp que diêm tạo thành 1 góc vuông (hiển thị rõ từng que diêm).",
               visualData: {
                 omitComplexBackground: true,
-                sticksCount: 2,
+                digitsShown: [2],
+                sticksPerDigit: [2],
+                totalSticks: 2,
                 angleDeg: 90
               },
               items: [
@@ -1070,10 +1075,6 @@
         }
       ]
     },
-
-    // =========================================================================
-    // BÀI 8. ĐỘ DÀI CỦA ĐOẠN THẲNG. ĐƠN VỊ ĐO ĐỘ DÀI
-    // =========================================================================
     {
       lessonId: "bai-8",
       lessonNumber: 8,
@@ -1109,7 +1110,7 @@
               id: "b8-t1-ex3",
               number: 3,
               rendererType: "visual_diagram",
-              prompt: "Đọc độ dài đoạn thẳng trên thước thẳng (bỏ hình minh họa nền, hiển thị vạch chia số rõ ràng).",
+              prompt: "Đọc độ dài đoạn thẳng trên thước thẳng (bỏ tranh nền, hiển thị vạch chia 0 đến 12 cm, đoạn thẳng đến 8 cm).",
               visualData: {
                 omitComplexIllustration: true,
                 rulerStart: 0,
@@ -1174,10 +1175,12 @@
               id: "b8-t2-ex4",
               number: 4,
               rendererType: "matchstick",
-              prompt: "Xếp que diêm tạo thành đoạn thẳng hoặc hình (hiển thị rõ từng que diêm).",
+              prompt: "Xếp 4 que diêm nối tiếp, mỗi que dài 5 cm (hiển thị rõ từng que diêm).",
               visualData: {
                 omitComplexBackground: true,
-                sticksCount: 4,
+                digitsShown: [4],
+                sticksPerDigit: [4],
+                totalSticks: 4,
                 stickLengthCm: 5
               },
               items: [
@@ -1193,12 +1196,14 @@
   globalScope.DISPLAY_CAPABILITIES = DISPLAY_CAPABILITIES;
   globalScope.SMART_GRADER = SMART_GRADER;
   globalScope.BATCH_1_LESSONS = BATCH_1_LESSONS;
+  globalScope.LESSONS_K1 = BATCH_1_LESSONS;
+  globalScope.LESSONS = BATCH_1_LESSONS;
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
-      DISPLAY_CAPABILITIES,
-      SMART_GRADER,
-      BATCH_1_LESSONS,
+      DISPLAY_CAPABILITIES: DISPLAY_CAPABILITIES,
+      SMART_GRADER: SMART_GRADER,
+      BATCH_1_LESSONS: BATCH_1_LESSONS,
       default: BATCH_1_LESSONS
     };
   }
