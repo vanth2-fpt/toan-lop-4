@@ -252,7 +252,7 @@
       font-weight: 600;
     }
 
-    .svg-box, .vbt-visual-box {
+    .svg-box {
       margin: 12px 0;
       padding: 10px;
       background: #f8fafc;
@@ -260,19 +260,6 @@
       border-radius: 8px;
       overflow-x: auto;
       text-align: center;
-    }
-    .vbt-visual-caption, .vbt-fallback-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-    .vbt-fallback-list {
-      list-style: none;
-      padding: 0;
-      margin: 4px 0 0;
-      font-size: 0.88rem;
-      color: var(--muted);
     }
 
     /* Bảng trong đề bài */
@@ -523,174 +510,10 @@
   <div id="viewRetry" style="display:none;"></div>
 </div>
 
-<!-- Nạp dữ liệu batch-1.js đến batch-5.js -->
+<!-- Nạp dữ liệu Bài 1 - Bài 8 -->
 <script src="batch-1.js"></script>
-<script src="batch-2.js"></script>
-<script src="batch-3.js"></script>
-<script src="batch-4.js"></script>
-<script src="batch-5.js"></script>
 
 <script>
-  // =========================================================================
-  // 0. GỘP & CHUẨN HÓA DỮ LIỆU TỪ BATCH-1.JS ĐẾN BATCH-5.JS
-  // =========================================================================
-  function getAllBatchLessons() {
-    const rawSources = [
-      ...(window.BATCH_1_DATA || window.BATCH_1_LESSONS || []),
-      ...(window.BATCH_2_DATA || window.BATCH_2_LESSONS || []),
-      ...(window.BATCH_3_DATA || window.BATCH_3_LESSONS || []),
-      ...(window.BATCH_4_DATA || window.BATCH_4_LESSONS || []),
-      ...(window.BATCH_5_DATA || window.BATCH_5_LESSONS || [])
-    ];
-
-    return rawSources.map((lesson, idx) => {
-      const pagesText = Array.isArray(lesson.pages) ? lesson.pages.join(', ') : (lesson.pages || '');
-      const weekLabel =
-        lesson.week ||
-        (lesson.bai ? `Bài ${lesson.bai} (Trang ${pagesText})` : `Cụm bài #${idx + 1}`);
-
-      if (Array.isArray(lesson.sections) && lesson.sections.length > 0) {
-        return {
-          ...lesson,
-          week: weekLabel,
-          pages: pagesText
-        };
-      }
-
-      const convertedQuestions = (lesson.questions || []).map((q) => {
-        const inputs = [];
-        let layoutHtml = '';
-
-        if (q.options && q.options.length > 0) {
-          return {
-            id: q.id,
-            title: q.number || q.title || 'Câu hỏi',
-            page: q.page || pagesText,
-            prompt: q.prompt || '',
-            kind: 'mcq',
-            diagram: q.diagram || null,
-            options: q.options.map((opt) => ({
-              value: opt.value,
-              label: opt.text || opt.label || opt.value
-            })),
-            inputs: [
-              {
-                rule: {
-                  type: 'text',
-                  answer: (q.fields && q.fields[0] && q.fields[0].accept) || []
-                }
-              }
-            ],
-            explanation: q.explanation || ''
-          };
-        }
-
-        const fieldMap = new Map((q.fields || []).map((f) => [f.id, f]));
-
-        if (q.subItems && q.subItems.length > 0) {
-          layoutHtml = q.subItems
-            .map((item) => {
-              let line = item.prefix || '';
-              const slotKeys = ['input', 'input2', 'input3', 'input4'];
-              const sufKeys = ['suffix', 'suffix2', 'suffix3', 'suffix4'];
-
-              slotKeys.forEach((sk, i) => {
-                if (item[sk]) {
-                  const match = String(item[sk]).match(/\{\{input:([a-zA-Z0-9_-]+)\}\}/);
-                  if (match) {
-                    const fid = match[1];
-                    const fObj = fieldMap.get(fid);
-                    const idxSlot = inputs.length;
-                    const acceptSpec = fObj ? fObj.accept : [];
-                    const isListRule =
-                      Array.isArray(acceptSpec) &&
-                      acceptSpec.length > 0 &&
-                      typeof acceptSpec[0] === 'object' &&
-                      acceptSpec[0].type === 'list';
-
-                    inputs.push({
-                      fieldId: fid,
-                      unit: (fObj && fObj.unitAfter) || '',
-                      rule: isListRule
-                        ? {
-                            type: acceptSpec[0].unordered ? 'set' : 'ordered_list',
-                            answer: acceptSpec[0].items || []
-                          }
-                        : {
-                            type: 'text',
-                            answer: acceptSpec
-                          }
-                    });
-                    line += ` {{${idxSlot}}}`;
-                  }
-                }
-                if (item[sufKeys[i]]) {
-                  line += ` ${item[sufKeys[i]]}`;
-                }
-              });
-
-              return `<div class="sub-item">${line.trim()}</div>`;
-            })
-            .join('');
-        } else if (q.fields && q.fields.length > 0) {
-          layoutHtml = q.fields
-            .map((fObj) => {
-              const idxSlot = inputs.length;
-              const acceptSpec = fObj.accept || [];
-              const isListRule =
-                Array.isArray(acceptSpec) &&
-                acceptSpec.length > 0 &&
-                typeof acceptSpec[0] === 'object' &&
-                acceptSpec[0].type === 'list';
-
-              inputs.push({
-                fieldId: fObj.id,
-                unit: fObj.unitAfter || '',
-                rule: isListRule
-                  ? {
-                      type: acceptSpec[0].unordered ? 'set' : 'ordered_list',
-                      answer: acceptSpec[0].items || []
-                    }
-                  : {
-                      type: 'text',
-                      answer: acceptSpec
-                    }
-              });
-
-              return `<div class="sub-item"><span>${fObj.label || ''}:</span> {{${idxSlot}}}</div>`;
-            })
-            .join('');
-        }
-
-        return {
-          id: q.id,
-          title: q.number || q.title || 'Câu hỏi',
-          page: q.page || pagesText,
-          prompt: q.prompt || '',
-          kind: 'fill',
-          diagram: q.diagram || null,
-          layoutHtml,
-          inputs,
-          explanation: q.explanation || ''
-        };
-      });
-
-      return {
-        id: lesson.id,
-        week: weekLabel,
-        title: lesson.title,
-        pages: pagesText,
-        sections: [
-          {
-            title: lesson.tiet ? `Tiết ${lesson.tiet}` : lesson.title,
-            page: pagesText,
-            questions: convertedQuestions
-          }
-        ]
-      };
-    });
-  }
-
   // =========================================================================
   // 1. QUẢN LÝ TRẠNG THÁI (LOCAL STORAGE)
   // =========================================================================
@@ -698,7 +521,7 @@
   const STORAGE_RETRY = 'toan4_k1_retry_v1';
 
   let learnedMap = JSON.parse(localStorage.getItem(STORAGE_LEARNED) || '{}');
-  let retryMap = JSON.parse(localStorage.getItem(STORAGE_RETRY) || '{}');
+  let retryMap = JSON.parse(localStorage.getItem(STORAGE_RETRY) || '{}'); // { questionId: { lessonId, questionId, savedAt } }
 
   let currentTab = 'review';
   let activeLessonId = null;
@@ -761,6 +584,7 @@
   // =========================================================================
   function normalizeNumberStr(str) {
     if (str === null || str === undefined) return '';
+    // Bỏ toàn bộ khoảng trắng giữa các chữ số (vd: "5 000", "5 0 00", "5000" -> "5000")
     return String(str).trim().replace(/\s+/g, '').replace(/,/g, '.').toLowerCase();
   }
 
@@ -773,17 +597,18 @@
       .replace(/[.;,]+$/g, '');
   }
 
+  // So sánh danh sách không phân biệt thứ tự (dùng cho liệt kê dãy số, tên các góc, tên hình...)
   function compareSetItems(userRaw, expectedArr) {
     const cleanTokens = (s) =>
       String(s)
         .split(/[,;]+|\s+và\s+/i)
-        .map((t) => normalizeNumberStr(t).replace(/°|độ/g, ''))
+        .map(t => normalizeNumberStr(t).replace(/°|độ/g, ''))
         .filter(Boolean);
 
     const userTokens = cleanTokens(userRaw);
     if (userTokens.length !== expectedArr.length) return false;
 
-    const expNorm = expectedArr.map((x) => normalizeNumberStr(x).replace(/°|độ/g, '')).sort();
+    const expNorm = expectedArr.map(x => normalizeNumberStr(x).replace(/°|độ/g, '')).sort();
     const usrNorm = [...userTokens].sort();
     return expNorm.every((val, idx) => val === usrNorm[idx]);
   }
@@ -797,17 +622,12 @@
       case 'number': {
         const u = normalizeNumberStr(raw).replace(/°|độ/g, '');
         const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
-        return accepted.some((ans) => normalizeNumberStr(ans).replace(/°|độ/g, '') === u);
+        return accepted.some(ans => normalizeNumberStr(ans).replace(/°|độ/g, '') === u);
       }
       case 'text': {
         const u = normalizeTextStr(raw);
-        const uNum = normalizeNumberStr(raw);
         const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
-        return accepted.some((ans) => {
-          const eTxt = normalizeTextStr(ans);
-          const eNum = normalizeNumberStr(ans);
-          return (eTxt !== '' && eTxt === u) || (eNum !== '' && uNum !== '' && eNum === uNum);
-        });
+        return accepted.some(ans => normalizeTextStr(ans) === u);
       }
       case 'set': {
         return compareSetItems(raw, rule.answer);
@@ -815,17 +635,19 @@
       case 'ordered_list': {
         const uList = raw
           .split(/[,;]+/)
-          .map((t) => normalizeNumberStr(t))
+          .map(t => normalizeNumberStr(t))
           .filter(Boolean);
-        const eList = rule.answer.map((t) => normalizeNumberStr(t));
+        const eList = rule.answer.map(t => normalizeNumberStr(t));
         if (uList.length !== eList.length) return false;
         return eList.every((v, i) => v === uList[i]);
       }
       case 'any_valid_angle_desc': {
+        // Dành cho câu tìm 1 góc trong hình (ví dụ Bài 8 Tiết 3 Câu 1)
         const u = normalizeTextStr(raw).replace(/\s+/g, '');
-        return rule.validPatterns.some((pat) => u.includes(pat));
+        return rule.validPatterns.some(pat => u.includes(pat));
       }
       case 'drawing_confirm': {
+        // Dành cho câu yêu cầu vẽ đoạn thẳng/góc trực tiếp trên hình tương tác hoặc xác nhận
         return raw === 'done' || raw.length >= 2;
       }
       default:
@@ -843,6 +665,12 @@
       if (q.kind === 'mcq') {
         const checked = document.querySelector(`input[name="${fieldId}"]:checked`);
         userVal = checked ? checked.value : '';
+      } else if (inp.control === 'select') {
+        const el = document.getElementById(fieldId);
+        userVal = el ? el.value : '';
+      } else if (inp.control === 'interactive_svg') {
+        const el = document.getElementById(fieldId);
+        userVal = el ? el.value : '';
       } else {
         const el = document.getElementById(fieldId);
         userVal = el ? el.value : '';
@@ -860,21 +688,22 @@
   // =========================================================================
   function renderReviewList() {
     const container = document.getElementById('viewReviewList');
-    const data = getAllBatchLessons();
+    const data = window.BATCH_1_DATA || [];
 
+    // Nhóm theo Tuần
     const weeksMap = {};
-    data.forEach((lesson) => {
+    data.forEach(lesson => {
       if (!weeksMap[lesson.week]) weeksMap[lesson.week] = [];
       weeksMap[lesson.week].push(lesson);
     });
 
     let html = '';
-    Object.keys(weeksMap).forEach((weekTitle) => {
+    Object.keys(weeksMap).forEach(weekTitle => {
       html += `<div class="week-card">
         <div class="week-header">${weekTitle}</div>
         <div class="lesson-list">`;
 
-      weeksMap[weekTitle].forEach((lesson) => {
+      weeksMap[weekTitle].forEach(lesson => {
         const isLearned = !!learnedMap[lesson.id];
         const totalQ = lesson.sections.reduce((acc, s) => acc + s.questions.length, 0);
         html += `
@@ -896,7 +725,7 @@
       html += `</div></div>`;
     });
 
-    container.innerHTML = html || `<div class="empty-state">Chưa tìm thấy dữ liệu từ batch-1.js đến batch-5.js.</div>`;
+    container.innerHTML = html;
   }
 
   function openLesson(lessonId) {
@@ -910,27 +739,24 @@
   // =========================================================================
   // 4. RENDER CHI TIẾT CÂU HỎI TỪNG BÀI
   // =========================================================================
-  function renderDiagramBox(q) {
-    if (q.diagram && window.VisualRenderer && typeof window.VisualRenderer.render === 'function') {
-      return window.VisualRenderer.render(q.diagram);
-    }
-    if (q.svg) {
-      return `<div class="svg-box">${q.svg}</div>`;
-    }
-    return '';
-  }
-
   function renderQuestionHTML(q, prefix = 'ans_', isRetryMode = false) {
-    let bodyHtml = renderDiagramBox(q);
+    let bodyHtml = '';
 
+    // Hình vẽ SVG nếu có
+    if (q.svg) {
+      bodyHtml += `<div class="svg-box">${q.svg}</div>`;
+    }
+
+    // Bảng dữ liệu / đề bài nếu có
     if (q.tableHtml) {
       bodyHtml += q.tableHtml;
     }
 
+    // Nội dung tương tác nhập liệu
     if (q.kind === 'mcq') {
       const fieldId = `${prefix}${q.id}_0`;
       bodyHtml += `<div class="mcq-options">`;
-      q.options.forEach((opt) => {
+      q.options.forEach(opt => {
         bodyHtml += `
           <label class="mcq-label">
             <input type="radio" name="${fieldId}" value="${opt.value}" />
@@ -953,6 +779,7 @@
       });
       bodyHtml += `</div></div>`;
     } else {
+      // Dạng điền khuyết, bảng, nối, Đ/S, tính nhẩm, đặt tính, vẽ tương tác...
       bodyHtml += renderStructuredInputs(q, prefix);
     }
 
@@ -972,32 +799,32 @@
 
   function renderStructuredInputs(q, prefix) {
     if (!q.layoutHtml) {
-      return q.inputs
-        .map((inp, idx) => {
-          const fieldId = `${prefix}${q.id}_${idx}`;
-          if (inp.control === 'select') {
-            const opts = inp.choices.map((c) => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
-            return `<div class="sub-item">
-              <span>${inp.prefix || ''}</span>
-              <select class="inline-input" id="${fieldId}">${opts}</select>
-              <span class="unit-label">${inp.unit || ''}</span>
-            </div>`;
-          }
+      // Render danh sách input mặc định theo từng dòng
+      return q.inputs.map((inp, idx) => {
+        const fieldId = `${prefix}${q.id}_${idx}`;
+        if (inp.control === 'select') {
+          const opts = inp.choices.map(c => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
           return `<div class="sub-item">
             <span>${inp.prefix || ''}</span>
-            <input type="text" class="inline-input ${inp.digitBox ? 'digit-box' : ''}" id="${fieldId}" placeholder="${inp.placeholder || ''}" />
+            <select class="inline-input" id="${fieldId}">${opts}</select>
             <span class="unit-label">${inp.unit || ''}</span>
           </div>`;
-        })
-        .join('');
+        }
+        return `<div class="sub-item">
+          <span>${inp.prefix || ''}</span>
+          <input type="text" class="inline-input ${inp.digitBox ? 'digit-box' : ''}" id="${fieldId}" placeholder="${inp.placeholder || ''}" />
+          <span class="unit-label">${inp.unit || ''}</span>
+        </div>`;
+      }).join('');
     }
 
+    // Thay thế placeholder {{0}}, {{1}}... trong layoutHtml bằng ô input thực tế
     let html = q.layoutHtml;
     q.inputs.forEach((inp, idx) => {
       const fieldId = `${prefix}${q.id}_${idx}`;
       let controlHtml = '';
       if (inp.control === 'select') {
-        const opts = inp.choices.map((c) => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
+        const opts = inp.choices.map(c => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
         controlHtml = `<select class="inline-input" id="${fieldId}">${opts}</select>`;
       } else if (inp.control === 'interactive_svg') {
         controlHtml = `<input type="hidden" id="${fieldId}" value="" />
@@ -1024,6 +851,7 @@
     }
   }
 
+  // Hàm hỗ trợ tương tác click trên SVG (vẽ đoạn thẳng tạo góc ở Bài 8)
   function toggleSvgRay(svgGroupId, rayIndex, hiddenInputId) {
     const grp = document.getElementById(svgGroupId);
     if (!grp) return;
@@ -1037,7 +865,7 @@
   }
 
   function renderLessonDetail(lessonId) {
-    const lesson = getAllBatchLessons().find((l) => l.id === lessonId);
+    const lesson = (window.BATCH_1_DATA || []).find(l => l.id === lessonId);
     if (!lesson) return;
     const isLearned = !!learnedMap[lesson.id];
 
@@ -1055,16 +883,17 @@
       </div>
     `;
 
-    lesson.sections.forEach((sec) => {
+    lesson.sections.forEach(sec => {
       html += `<div class="tiet-banner">
         <span>${sec.title}</span>
         <span style="font-size:0.85rem; opacity:0.85;">Trang ${sec.page}</span>
       </div>`;
-      sec.questions.forEach((q) => {
+      sec.questions.forEach(q => {
         html += renderQuestionHTML(q, 'ans_', false);
       });
     });
 
+    // Tuyệt đối không có nút gợi ý làm bài hay làm lại — chỉ có nút Chấm bài ở cuối
     html += `
       <div class="submit-area">
         <button class="btn-grade" onclick="gradeLesson('${lesson.id}')">✔ CHẤM BÀI</button>
@@ -1076,14 +905,14 @@
   }
 
   function gradeLesson(lessonId) {
-    const lesson = getAllBatchLessons().find((l) => l.id === lessonId);
+    const lesson = (window.BATCH_1_DATA || []).find(l => l.id === lessonId);
     if (!lesson) return;
 
     let totalQuestions = 0;
     let correctCount = 0;
 
-    lesson.sections.forEach((sec) => {
-      sec.questions.forEach((q) => {
+    lesson.sections.forEach(sec => {
+      sec.questions.forEach(q => {
         totalQuestions++;
         const isOk = evaluateQuestion(q, 'ans_');
         const card = document.getElementById(`card_ans_${q.id}`);
@@ -1100,6 +929,7 @@
           exp.style.display = 'block';
           exp.innerHTML = `<strong>❌ Chưa chính xác — Hướng dẫn từng bước & Đáp án đúng:</strong><br/>${q.explanation}`;
 
+          // Tự động lưu toàn bộ câu sai vào Học lại
           retryMap[q.id] = {
             lessonId: lesson.id,
             lessonTitle: lesson.title,
@@ -1111,13 +941,13 @@
       });
     });
 
+    // Tự động đánh dấu Đã học khi hoàn thành chấm bài
     learnedMap[lesson.id] = true;
     saveState();
 
     const banner = document.getElementById('lessonScoreBanner');
     banner.style.display = 'block';
-    banner.innerHTML =
-      `KẾT QUẢ CHẤM BÀI: ${correctCount}/${totalQuestions} câu đúng` +
+    banner.innerHTML = `KẾT QUẢ CHẤM BÀI: ${correctCount}/${totalQuestions} câu đúng` +
       (correctCount < totalQuestions
         ? `<div style="font-size:0.92rem; font-weight:500; margin-top:6px; color:#fca5a5;">
              Các câu làm sai đã được tự động lưu vào mục <strong>HỌC LẠI</strong>.
@@ -1128,10 +958,10 @@
   }
 
   // =========================================================================
-  // 5. KHU VỰC HỌC LẠI
+  // 5. KHU VỰC HỌC LẠI (LÀM LẠI TỪNG CÂU, CHỈ XÓA KHI ĐÚNG & TÍCH BỎ + LƯU)
   // =========================================================================
   function findQuestionById(qId) {
-    for (const lesson of getAllBatchLessons()) {
+    for (const lesson of (window.BATCH_1_DATA || [])) {
       for (const sec of lesson.sections) {
         for (const q of sec.questions) {
           if (q.id === qId) return { lesson, sec, q };
@@ -1169,7 +999,7 @@
       </div>
     `;
 
-    keys.forEach((qId) => {
+    keys.forEach(qId => {
       const found = findQuestionById(qId);
       if (!found) return;
       html += `<div style="font-size:0.85rem; font-weight:700; color:var(--primary-dark); margin:12px 0 4px;">
@@ -1193,10 +1023,10 @@
 
   function gradeRetryList() {
     const keys = Object.keys(retryMap);
-    const total = keys.length;
+    let total = keys.length;
     let correct = 0;
 
-    keys.forEach((qId) => {
+    keys.forEach(qId => {
       const found = findQuestionById(qId);
       if (!found) return;
       const q = found.q;
@@ -1236,7 +1066,7 @@
       alert('Em chưa tích chọn câu nào để xóa khỏi danh sách Học lại (chỉ câu làm đúng mới có ô tích).');
       return;
     }
-    checkboxes.forEach((cb) => {
+    checkboxes.forEach(cb => {
       const qId = cb.getAttribute('data-qid');
       delete retryMap[qId];
     });
