@@ -3,1257 +3,1773 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOÁN HỌC KỲ 1 - Vở Bài Tập Toán 4</title>
+  <title>Ôn tập Vở bài tập Toán 4 (Tập 1 - KNTT)</title>
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-light: #dbeafe;
-      --accent: #f59e0b;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
     }
 
-    header {
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .app-header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 18px 20px;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.65rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    header .subtitle {
-      font-size: 0.95rem;
-      opacity: 0.92;
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
-    .nav-bar {
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
       display: flex;
-      justify-content: center;
-      gap: 14px;
-      padding: 14px 16px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-btn {
-      padding: 11px 24px;
-      font-size: 1rem;
-      font-weight: 700;
-      border: 2px solid var(--primary);
-      border-radius: 10px;
-      cursor: pointer;
-      background: #fff;
-      color: var(--primary);
-      transition: all 0.2s;
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-    }
-    .nav-btn.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
-    }
-    .badge-count {
-      background: var(--danger);
-      color: #fff;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 0.8rem;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 20px auto 60px;
-      padding: 0 16px;
+    .app-header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
     }
 
-    /* Danh sách Tuần / Bài */
-    .week-card {
-      background: var(--card);
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      overflow: hidden;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    .app-header p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
     }
-    .week-header {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      padding: 12px 18px;
-      font-weight: 800;
-      font-size: 1.08rem;
-      border-bottom: 1px solid #bfdbfe;
-    }
-    .lesson-list {
-      padding: 10px 16px;
+
+    .nav-tabs {
       display: flex;
-      flex-direction: column;
       gap: 10px;
     }
+
+    .nav-tab-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .nav-tab-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: #fff;
+    }
+
+    .retry-badge {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .week-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .week-header {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 12px 18px;
+      border-bottom: 1px solid #dbeafe;
+    }
+
+    .lesson-list {
+      divide-y: 1px solid var(--border);
+    }
+
     .lesson-item {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f8fafc;
-      transition: 0.15s;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
     }
+
+    .lesson-item:last-child {
+      border-bottom: none;
+    }
+
     .lesson-item:hover {
-      border-color: var(--primary);
-      background: #fff;
+      background: #f8fafc;
     }
+
     .lesson-info {
+      flex: 1 1 280px;
       cursor: pointer;
-      flex: 1;
-      min-width: 240px;
     }
+
     .lesson-title {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--primary-dark);
+      font-weight: 650;
+      font-size: 1rem;
+      color: var(--text);
     }
+
     .lesson-meta {
       font-size: 0.85rem;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    /* Thanh trạng thái Đã học / Chưa học */
     .status-pill {
-      padding: 6px 14px;
+      border: 1px solid var(--border);
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
-      border: none;
-      user-select: none;
-      transition: 0.2s;
+      background: #fff;
+      color: var(--muted);
     }
+
     .status-pill.learned {
-      background: var(--success);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
-    }
-    .status-pill.unlearned {
-      background: #e2e8f0;
-      color: #334155;
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #86efac;
     }
 
     .btn-open {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 8px 16px;
       border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    /* Khu vực làm bài */
+    .btn-open:hover {
+      background: var(--primary-dark);
+    }
+
     .topbar-lesson {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: #fff;
-      padding: 14px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
+      gap: 12px;
     }
+
     .btn-back {
-      background: #e2e8f0;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
+      background: #f1f5f9;
       color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      background: #e2e8f0;
     }
 
     .tiet-banner {
-      background: #0f172a;
+      background: #1e293b;
       color: #fff;
-      padding: 9px 16px;
-      border-radius: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin: 18px 0 12px;
       font-weight: 700;
-      margin: 22px 0 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .q-card {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
       padding: 16px 18px;
-      margin-bottom: 16px;
-      transition: 0.2s;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
+
     .q-card.correct {
-      border-color: var(--success);
-      background: var(--success-bg);
+      border-left-color: var(--success);
+      background: #fcfffd;
     }
+
     .q-card.wrong {
-      border-color: var(--danger);
-      background: var(--danger-bg);
+      border-left-color: var(--danger);
+      background: #fffdfd;
     }
+
     .q-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
+
     .q-title {
       font-weight: 700;
-      font-size: 1.02rem;
-      color: #0f172a;
+      font-size: 1rem;
+      color: var(--text);
     }
+
     .q-page-tag {
+      background: #f1f5f9;
+      color: var(--muted);
       font-size: 0.78rem;
-      background: #e2e8f0;
-      color: #334155;
+      font-weight: 600;
       padding: 2px 8px;
       border-radius: 6px;
       white-space: nowrap;
-      font-weight: 600;
     }
 
     .svg-box {
-      margin: 12px 0;
-      padding: 10px;
       background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0 12px;
+      text-align: center;
       overflow-x: auto;
-      text-align: center;
     }
 
-    /* Bảng trong đề bài */
-    table.book-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0;
-      background: #fff;
-    }
-    table.book-table th, table.book-table td {
-      border: 1px solid #64748b;
-      padding: 8px 10px;
-      text-align: center;
-      font-size: 0.95rem;
-    }
-    table.book-table th {
-      background: #e2e8f0;
-      font-weight: 700;
-    }
-    .sample-row {
-      background: #fef9c3;
-      font-style: italic;
-    }
-
-    /* Các kiểu ô nhập liệu */
     .sub-item {
-      margin: 10px 0;
-      padding: 8px 10px;
-      background: rgba(255,255,255,0.7);
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-    }
-    .inline-input {
-      border: 2px solid #94a3b8;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      min-width: 90px;
-      max-width: 100%;
-      background: #fff;
-      color: #0f172a;
-      margin: 2px 4px;
-    }
-    .inline-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #eff6ff;
-    }
-    .digit-box {
-      width: 42px;
-      min-width: 42px;
-      text-align: center;
-      padding: 5px 2px;
-      font-size: 1.1rem;
-    }
-    .unit-label {
-      font-weight: 600;
-      color: var(--muted);
-      margin-right: 8px;
-    }
-
-    /* Trắc nghiệm */
-    .mcq-options {
+      margin: 8px 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inline-input {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      min-width: 72px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .inline-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .inline-input.digit-box {
+      width: 44px;
+      min-width: 44px;
+      text-align: center;
+      font-weight: 700;
+      padding: 6px 4px;
+    }
+
+    .unit-label {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
       margin-top: 8px;
     }
+
     .mcq-label {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border: 1.5px solid #94a3b8;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      background: #fff;
       cursor: pointer;
-      font-weight: 600;
-    }
-    .mcq-label:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
+      background: #f8fafc;
     }
 
-    /* Bài giải có lời văn */
-    .word-problem-box {
+    .mcq-label:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .book-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.94rem;
+    }
+
+    .book-table th,
+    .book-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .book-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .book-table tr.sample-row {
+      background: #fffbeb;
+    }
+
+    .vertical-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
       margin-top: 8px;
     }
-    .steps-textarea {
-      width: 100%;
-      min-height: 95px;
-      border: 1.5px solid #94a3b8;
+
+    .v-calc-card {
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px;
-      font-family: inherit;
-      font-size: 0.96rem;
-      resize: vertical;
-      background: #fff;
-      margin-bottom: 8px;
+      background: #f8fafc;
     }
+
+    .v-calc-expr {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .word-problem-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .steps-textarea {
+      width: 100%;
+      min-height: 68px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
     .final-answer-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      background: #f1f5f9;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
     }
 
-    /* Hướng dẫn giải khi sai */
     .explanation-box {
       margin-top: 12px;
       padding: 12px 14px;
-      background: #fff;
-      border-left: 5px solid var(--danger);
-      border-radius: 6px;
-      font-size: 0.95rem;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
       color: #7f1d1d;
-    }
-    .explanation-box strong {
-      color: #991b1b;
+      font-size: 0.92rem;
     }
 
     .submit-area {
-      margin-top: 24px;
+      margin-top: 22px;
       text-align: center;
     }
+
     .btn-grade {
       background: var(--success);
       color: #fff;
       border: none;
-      padding: 14px 36px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      border-radius: 12px;
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
-      text-transform: uppercase;
+      box-shadow: var(--shadow);
     }
+
     .btn-grade:hover {
       background: #15803d;
     }
 
     .score-banner {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #1e293b;
+      margin-top: 16px;
+      background: #0f172a;
       color: #fff;
-      font-size: 1.25rem;
-      font-weight: 800;
-      text-align: center;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
-    /* Khu vực Học lại */
     .retry-toolbar {
+      background: var(--card);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      background: #fff;
-      padding: 14px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
     }
-    .remove-check-row {
-      margin-top: 10px;
-      padding: 8px 12px;
-      background: #dcfce7;
-      border: 1.5px solid #16a34a;
+
+    .btn-save-retry {
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
       border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .remove-check-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 700;
-      color: #14532d;
-    }
-    .btn-save-retry {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--success-soft);
+      border: 1px solid #86efac;
       border-radius: 8px;
-      font-weight: 700;
+      color: #14532d;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      background: #fff;
-      border-radius: 12px;
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
 
-    /* Đặt tính dọc */
-    .vertical-calc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 8px;
-    }
-    .v-calc-card {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px;
-      background: #fff;
+    .empty-state {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
       text-align: center;
-    }
-    .v-calc-expr {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-      color: var(--primary-dark);
+      color: var(--muted);
+      box-shadow: var(--shadow);
     }
   </style>
 </head>
 <body>
+  <div class="app-container">
+    <header class="app-header">
+      <div>
+        <h1>Vở bài tập Toán 4 — Tập 1</h1>
+        <p>Kết nối tri thức với cuộc sống • Ôn tập theo tuần &amp; Luyện lại câu sai</p>
+      </div>
+      <nav class="nav-tabs">
+        <button id="btnTabReview" class="nav-tab-btn active" onclick="switchTab('review')">
+          📚 Ôn tập tuần
+        </button>
+        <button id="btnTabRetry" class="nav-tab-btn" onclick="switchTab('retry')">
+          🔁 Học lại <span id="retryBadge" class="retry-badge">0</span>
+        </button>
+      </nav>
+    </header>
 
-<header>
-  <h1>TOÁN HỌC</h1>
-  <div class="subtitle">KỲ 1 — VỞ BÀI TẬP TOÁN 4 (KẾT NỐI TRI THỨC VỚI CUỘC SỐNG)</div>
-</header>
+    <main id="viewReviewList"></main>
+    <section id="viewLessonDetail" style="display:none;"></section>
+    <section id="viewRetry" style="display:none;"></section>
+  </div>
 
-<div class="nav-bar">
-  <button id="btnTabReview" class="nav-btn active" onclick="switchTab('review')">
-    📘 ÔN TẬP TUẦN
-  </button>
-  <button id="btnTabRetry" class="nav-btn" onclick="switchTab('retry')">
-    🔄 HỌC LẠI <span id="retryBadge" class="badge-count">0</span>
-  </button>
-</div>
+  <!-- Nạp các file dữ liệu batch -->
+  <script src="batch-1.js"></script>
+  <script src="batch-2.js"></script>
+  <script src="batch-3.js"></script>
+  <script src="batch-4.js"></script>
+  <script src="batch-5.js"></script>
 
-<div class="container">
-  <!-- VIEW 1: DANH SÁCH TUẦN & BÀI -->
-  <div id="viewReviewList"></div>
+  <script>
+    // =========================================================================
+    // 1. QUẢN LÝ TRẠNG THÁI (LOCAL STORAGE)
+    // =========================================================================
+    const STORAGE_LEARNED = 'toan4_k1_learned_v1';
+    const STORAGE_RETRY = 'toan4_k1_retry_v1';
 
-  <!-- VIEW 2: CHI TIẾT LÀM BÀI -->
-  <div id="viewLessonDetail" style="display:none;"></div>
+    let learnedMap = JSON.parse(localStorage.getItem(STORAGE_LEARNED) || '{}');
+    let retryMap = JSON.parse(localStorage.getItem(STORAGE_RETRY) || '{}');
 
-  <!-- VIEW 3: HỌC LẠI -->
-  <div id="viewRetry" style="display:none;"></div>
-</div>
+    let currentTab = 'review';
+    let activeLessonId = null;
 
-<!-- Nạp dữ liệu các Batch -->
-<script src="batch-1.js"></script>
-<script src="batch-2.js"></script>
-<script src="batch-3.js"></script>
-<script src="batch-4.js"></script>
-<script src="batch-5.js"></script>
-
-<script>
-  // =========================================================================
-  // 1. QUẢN LÝ TRẠNG THÁI (LOCAL STORAGE)
-  // =========================================================================
-  const STORAGE_LEARNED = 'toan4_k1_learned_v1';
-  const STORAGE_RETRY = 'toan4_k1_retry_v1';
-
-  let learnedMap = JSON.parse(localStorage.getItem(STORAGE_LEARNED) || '{}');
-  let retryMap = JSON.parse(localStorage.getItem(STORAGE_RETRY) || '{}');
-
-  let currentTab = 'review';
-  let activeLessonId = null;
-
-  function saveState() {
-    localStorage.setItem(STORAGE_LEARNED, JSON.stringify(learnedMap));
-    localStorage.setItem(STORAGE_RETRY, JSON.stringify(retryMap));
-    updateRetryBadge();
-  }
-
-  function updateRetryBadge() {
-    const count = Object.keys(retryMap).length;
-    document.getElementById('retryBadge').textContent = count;
-  }
-
-  function toggleLearned(lessonId, event) {
-    if (event) event.stopPropagation();
-    learnedMap[lessonId] = !learnedMap[lessonId];
-    saveState();
-    if (activeLessonId === lessonId) {
-      renderLessonDetail(lessonId);
-    } else {
-      renderReviewList();
+    function saveState() {
+      localStorage.setItem(STORAGE_LEARNED, JSON.stringify(learnedMap));
+      localStorage.setItem(STORAGE_RETRY, JSON.stringify(retryMap));
+      updateRetryBadge();
     }
-  }
 
-  function switchTab(tab) {
-    currentTab = tab;
-    document.getElementById('btnTabReview').classList.toggle('active', tab === 'review');
-    document.getElementById('btnTabRetry').classList.toggle('active', tab === 'retry');
+    function updateRetryBadge() {
+      const count = Object.keys(retryMap).length;
+      document.getElementById('retryBadge').textContent = count;
+    }
 
-    if (tab === 'review') {
-      document.getElementById('viewRetry').style.display = 'none';
-      if (activeLessonId) {
-        document.getElementById('viewReviewList').style.display = 'none';
-        document.getElementById('viewLessonDetail').style.display = 'block';
-        renderLessonDetail(activeLessonId);
+    function toggleLearned(lessonId, event) {
+      if (event) event.stopPropagation();
+      learnedMap[lessonId] = !learnedMap[lessonId];
+      saveState();
+      if (activeLessonId === lessonId) {
+        renderLessonDetail(lessonId);
       } else {
-        document.getElementById('viewLessonDetail').style.display = 'none';
-        document.getElementById('viewReviewList').style.display = 'block';
         renderReviewList();
       }
-    } else {
-      document.getElementById('viewReviewList').style.display = 'none';
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('btnTabReview').classList.toggle('active', tab === 'review');
+      document.getElementById('btnTabRetry').classList.toggle('active', tab === 'retry');
+
+      if (tab === 'review') {
+        document.getElementById('viewRetry').style.display = 'none';
+        if (activeLessonId) {
+          document.getElementById('viewReviewList').style.display = 'none';
+          document.getElementById('viewLessonDetail').style.display = 'block';
+          renderLessonDetail(activeLessonId);
+        } else {
+          document.getElementById('viewLessonDetail').style.display = 'none';
+          document.getElementById('viewReviewList').style.display = 'block';
+          renderReviewList();
+        }
+      } else {
+        document.getElementById('viewReviewList').style.display = 'none';
+        document.getElementById('viewLessonDetail').style.display = 'none';
+        document.getElementById('viewRetry').style.display = 'block';
+        renderRetryView();
+      }
+    }
+
+    function backToWeeks() {
+      activeLessonId = null;
       document.getElementById('viewLessonDetail').style.display = 'none';
-      document.getElementById('viewRetry').style.display = 'block';
-      renderRetryView();
-    }
-  }
-
-  function backToWeeks() {
-    activeLessonId = null;
-    document.getElementById('viewLessonDetail').style.display = 'none';
-    document.getElementById('viewReviewList').style.display = 'block';
-    renderReviewList();
-  }
-
-  // =========================================================================
-  // 2. KẾT NỐI ĐA BATCH (BATCH-1.JS -> BATCH-5.JS) & TƯƠNG THÍCH DỮ LIỆU
-  // =========================================================================
-  function buildTableFromObj(tbl) {
-    const headers = Array.isArray(tbl.headers) ? tbl.headers : [];
-    const rows = Array.isArray(tbl.rows) ? tbl.rows : [];
-    let h = '<table class="book-table">';
-    if (headers.length > 0) {
-      h += '<thead><tr>' + headers.map(th => `<th>${th}</th>`).join('') + '</tr></thead>';
-    }
-    if (rows.length > 0) {
-      h += '<tbody>' + rows.map(r => {
-        const isSample = !!(r && r.sample);
-        const cells = Array.isArray(r) ? r : (Array.isArray(r.cells) ? r.cells : []);
-        return `<tr class="${isSample ? 'sample-row' : ''}">` +
-          cells.map(c => `<td>${c}</td>`).join('') +
-          '</tr>';
-      }).join('') + '</tbody>';
-    }
-    h += '</table>';
-    return h;
-  }
-
-  function normalizeQuestion(q, lessonId, secNum, qNum) {
-    const qId = String(q.id || `${lessonId}_s${secNum}_q${qNum}`);
-    const title = q.title || q.label || `Câu ${qNum}`;
-    const page = q.page || '—';
-    const prompt = q.prompt || q.question || q.text || '';
-    const svg = q.svg || (q.diagram && q.diagram.svg) || '';
-
-    let tableHtml = q.tableHtml || '';
-    if (!tableHtml && q.table && typeof q.table === 'object') {
-      tableHtml = buildTableFromObj(q.table);
+      document.getElementById('viewReviewList').style.display = 'block';
+      renderReviewList();
     }
 
-    let kind = q.kind || q.type || 'fill';
-    let options = Array.isArray(q.options) ? q.options : [];
-    let inputs = Array.isArray(q.inputs) ? [...q.inputs] : [];
-    let layoutHtml = q.layoutHtml || '';
+    // =========================================================================
+    // 2. KẾT NỐI ĐA BATCH & CHUẨN HÓA DỮ LIỆU
+    // =========================================================================
+    function inferWeekByBai(baiNum) {
+      const n = Number(baiNum);
+      if (!n) return 'Tuần khác';
+      if (n <= 2) return 'Tuần 1';
+      if (n <= 5) return 'Tuần 2';
+      if (n <= 7) return 'Tuần 3';
+      if (n <= 8) return 'Tuần 4';
+      if (n <= 11) return 'Tuần 5';
+      if (n <= 14) return 'Tuần 6';
+      if (n <= 17) return 'Tuần 7';
+      if (n <= 18) return 'Tuần 8';
+      if (n <= 20) return 'Tuần 9';
+      if (n <= 22) return 'Tuần 10';
+      if (n <= 24) return 'Tuần 11';
+      if (n <= 26) return 'Tuần 12';
+      if (n <= 29) return 'Tuần 13';
+      if (n <= 31) return 'Tuần 14';
+      if (n <= 32) return 'Tuần 15';
+      if (n <= 34) return 'Tuần 16';
+      if (n <= 36) return 'Tuần 17';
+      return 'Tuần 18';
+    }
 
-    if (kind === 'mcq' && options.length > 0 && typeof options[0] === 'string') {
-      options = options.map((optStr, i) => {
-        const letter = ['A', 'B', 'C', 'D', 'E'][i] || String(i + 1);
-        return { value: optStr, label: `${letter}. ${optStr}` };
+    function formatPagesRange(pages) {
+      const nums = [];
+      pages.forEach(p => {
+        if (Array.isArray(p)) {
+          p.forEach(sub => {
+            const num = parseInt(String(sub).replace(/[^\d]/g, ''), 10);
+            if (!Number.isNaN(num)) nums.push(num);
+          });
+        } else {
+          const num = parseInt(String(p).replace(/[^\d]/g, ''), 10);
+          if (!Number.isNaN(num)) nums.push(num);
+        }
       });
+      if (nums.length === 0) return '—';
+      const minP = Math.min(...nums);
+      const maxP = Math.max(...nums);
+      return minP === maxP ? `${minP}` : `${minP} - ${maxP}`;
     }
 
-    if (inputs.length === 0) {
-      if (kind === 'mcq') {
-        inputs.push({
-          rule: { type: 'text', answer: q.answer || q.correct || '' }
+    function buildExplanationFromItem(item, inputs) {
+      if (item.explanation) return item.explanation;
+      const parts = [];
+      if (Array.isArray(item.solutionSteps) && item.solutionSteps.length > 0) {
+        parts.push(item.solutionSteps.map(s => `• ${s}`).join('<br/>'));
+      }
+      if (item.finalAnswer) {
+        parts.push(`<strong>Đáp án: ${item.finalAnswer}</strong>`);
+      } else if (inputs.length > 0 && inputs[0].rule && inputs[0].rule.answer !== undefined) {
+        const ans = inputs[0].rule.answer;
+        parts.push(`<strong>Đáp án đúng: ${Array.isArray(ans) ? ans.join(' / ') : ans}</strong>`);
+      }
+      return parts.length > 0 ? parts.join('<br/>') : 'Xem lại hướng dẫn trong bài học.';
+    }
+
+    function renderMatchsticksSVG(spec) {
+      const w = spec.width || 320;
+      const h = spec.height || 120;
+      const sticks = spec.sticks || [];
+
+      const sticksSvg = sticks.map(st => {
+        const strokeColor = st.highlight ? '#dc2626' : '#d97706';
+        const headColor = st.highlight ? '#991b1b' : '#b45309';
+        const sw = st.strokeWidth || 7;
+        const dx = st.x2 - st.x1;
+        const dy = st.y2 - st.y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const hx = st.x1 + ux * Math.min(8, len * 0.16);
+        const hy = st.y1 + uy * Math.min(8, len * 0.16);
+
+        return `
+          <g>
+            <line x1="${st.x1}" y1="${st.y1}" x2="${st.x2}" y2="${st.y2}"
+              stroke="${strokeColor}" stroke-width="${sw}" stroke-linecap="round" />
+            <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${Math.max(3.5, sw * 0.52)}" fill="${headColor}" />
+          </g>`;
+      }).join('');
+
+      const labelsSvg = (spec.labels || []).map(lb =>
+        `<text x="${lb.x}" y="${lb.y}" font-size="${lb.size || 13}" font-weight="${lb.weight || '700'}"
+          fill="${lb.color || '#0f172a'}" text-anchor="${lb.anchor || 'middle'}">${lb.text}</text>`
+      ).join('');
+
+      return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;display:block;margin:auto;">
+        ${sticksSvg}${labelsSvg}
+      </svg>`;
+    }
+
+    function renderDiagramBox(q) {
+      if (q.svg) {
+        return `<div class="svg-box">${q.svg}</div>`;
+      }
+      if (q.diagram) {
+        const cap = q.diagram.caption
+          ? `<div style="font-size:0.88rem; font-weight:600; color:var(--muted); margin-bottom:6px;">${q.diagram.caption}</div>`
+          : '';
+        if (q.diagram.type === 'matchsticks') {
+          return `<div class="svg-box">${cap}${renderMatchsticksSVG(q.diagram)}</div>`;
+        }
+        if (q.diagram.type === 'svg' && q.diagram.svg) {
+          return `<div class="svg-box">${cap}${q.diagram.svg}</div>`;
+        }
+        if (q.diagram.type === 'fallback') {
+          const labels = Array.isArray(q.diagram.labels) ? q.diagram.labels.join(' • ') : '';
+          return `<div class="svg-box">
+            <div style="font-weight:700; color:var(--primary-dark);">${q.diagram.warning || 'Hình minh họa đối chiếu trang sách'}</div>
+            ${labels ? `<div style="font-size:0.9rem; color:var(--muted); margin-top:4px;">${labels}</div>` : ''}
+          </div>`;
+        }
+      }
+      return '';
+    }
+
+    function buildSectionTableHtml(tableSpec, fieldToIdx) {
+      if (!tableSpec) return '';
+      const headers = tableSpec.headers || [];
+      const rows = tableSpec.rows || [];
+      let h = '<table class="book-table">';
+      if (headers.length > 0) {
+        h += '<thead><tr>' + headers.map(th => `<th>${th}</th>`).join('') + '</tr></thead>';
+      }
+      h += '<tbody>';
+      rows.forEach(r => {
+        const isSample = r.some(cell => String(cell).includes('(Mẫu)'));
+        h += `<tr class="${isSample ? 'sample-row' : ''}">` +
+          r.map(cell => {
+            const str = String(cell);
+            const replaced = str.replace(/\{\{input:([a-zA-Z0-9_]+)\}\}/g, (_, fid) => {
+              return fieldToIdx[fid] !== undefined ? `{{${fieldToIdx[fid]}}}` : '';
+            });
+            return `<td>${replaced}</td>`;
+          }).join('') +
+          '</tr>';
+      });
+      h += '</tbody></table>';
+      return h;
+    }
+
+    function buildSectionSubItemsHtml(subItems, fieldToIdx) {
+      if (!Array.isArray(subItems) || subItems.length === 0) return '';
+      return subItems.map(sub => {
+        let line = sub.prefix ? `<span>${sub.prefix}</span> ` : '';
+        const pairs = [
+          ['input', 'suffix'],
+          ['input2', 'suffix2'],
+          ['input3', 'suffix3'],
+          ['input4', 'suffix4']
+        ];
+        pairs.forEach(([inKey, sufKey]) => {
+          if (sub[inKey]) {
+            const replaced = String(sub[inKey]).replace(/\{\{input:([a-zA-Z0-9_]+)\}\}/g, (_, fid) => {
+              return fieldToIdx[fid] !== undefined ? `{{${fieldToIdx[fid]}}}` : '';
+            });
+            line += replaced;
+            if (sub[sufKey]) {
+              line += ` <span class="unit-label">${sub[sufKey]}</span> `;
+            }
+          }
         });
+        return `<div class="sub-item">${line}</div>`;
+      }).join('');
+    }
+
+    function normalizeSectionEntryQuestion(q, fallbackIdx) {
+      const qId = String(q.id || `sec_q_${fallbackIdx}`);
+      const page = q.page || '—';
+      const title = q.title || (q.number ? `${q.number}.` : `Câu ${fallbackIdx}`);
+      const prompt = q.prompt || '';
+      const diagramHtml = renderDiagramBox(q);
+
+      const rawFields = Array.isArray(q.fields) ? q.fields : [];
+      const fieldToIdx = {};
+      const inputs = rawFields.map((f, idx) => {
+        fieldToIdx[f.id] = idx;
+        return {
+          width: f.width || '120px',
+          placeholder: f.placeholder || 'Nhập đáp án',
+          unit: f.unitAfter || '',
+          rule: {
+            type: 'batch_accept',
+            accept: f.accept
+          }
+        };
+      });
+
+      let kind = 'fill';
+      let options = [];
+      let layoutHtml = q.layoutHtml || '';
+      let tableHtml = q.tableHtml || '';
+
+      if (Array.isArray(q.options) && q.options.length > 0) {
+        kind = 'mcq';
+        options = q.options.map((opt, idx) => {
+          if (typeof opt === 'string') {
+            const letter = ['A', 'B', 'C', 'D'][idx] || opt;
+            return { value: letter, label: opt };
+          }
+          return { value: opt.value, label: opt.text || opt.label || opt.value };
+        });
+      } else if (q.tableSpec) {
+        tableHtml = buildSectionTableHtml(q.tableSpec, fieldToIdx);
       } else if (Array.isArray(q.subItems) && q.subItems.length > 0) {
-        const parts = [];
-        q.subItems.forEach((sub, idx) => {
-          const placeholderIdx = inputs.length;
+        layoutHtml = buildSectionSubItemsHtml(q.subItems, fieldToIdx);
+      }
+
+      return {
+        id: qId,
+        title,
+        page,
+        prompt,
+        diagramHtml,
+        tableHtml,
+        kind,
+        options,
+        inputs,
+        layoutHtml,
+        explanation: buildExplanationFromItem(q, inputs)
+      };
+    }
+
+    function groupSectionEntryList(entryList) {
+      const baiMap = new Map();
+
+      entryList.forEach((entry, eIdx) => {
+        if (!entry || typeof entry !== 'object') return;
+        const baiNum = entry.bai !== undefined ? entry.bai : `b_${eIdx}`;
+        const lessonId = `bai_${baiNum}`;
+        const baseTitle = entry.baiTitle || (entry.title ? entry.title.split('–')[0].trim() : `Bài ${baiNum}`);
+        const week = entry.week || inferWeekByBai(entry.bai);
+        const tietLabel = entry.tiet ? `Tiết ${entry.tiet}` : 'Nội dung bài học';
+
+        if (!baiMap.has(lessonId)) {
+          baiMap.set(lessonId, {
+            id: lessonId,
+            week,
+            title: baseTitle,
+            pagesList: [],
+            secMap: new Map()
+          });
+        }
+
+        const baiObj = baiMap.get(lessonId);
+        if (entry.pages) baiObj.pagesList.push(entry.pages);
+
+        if (!baiObj.secMap.has(tietLabel)) {
+          baiObj.secMap.set(tietLabel, {
+            title: tietLabel,
+            pagesList: [],
+            questions: []
+          });
+        }
+
+        const secObj = baiObj.secMap.get(tietLabel);
+        if (entry.pages) secObj.pagesList.push(entry.pages);
+
+        (entry.questions || []).forEach((q, qIdx) => {
+          if (q.page !== undefined) {
+            baiObj.pagesList.push(q.page);
+            secObj.pagesList.push(q.page);
+          }
+          secObj.questions.push(normalizeSectionEntryQuestion(q, `${eIdx + 1}_${qIdx + 1}`));
+        });
+      });
+
+      return Array.from(baiMap.values()).map(bObj => ({
+        id: bObj.id,
+        week: bObj.week,
+        title: bObj.title,
+        pages: formatPagesRange(bObj.pagesList),
+        sections: Array.from(bObj.secMap.values()).map(sObj => ({
+          title: sObj.title,
+          page: formatPagesRange(sObj.pagesList),
+          questions: sObj.questions
+        }))
+      }));
+    }
+
+    function buildTableFromObj(tbl) {
+      const headers = Array.isArray(tbl.headers) ? tbl.headers : [];
+      const rows = Array.isArray(tbl.rows) ? tbl.rows : [];
+      let h = '<table class="book-table">';
+      if (headers.length > 0) {
+        h += '<thead><tr>' + headers.map(th => `<th>${th}</th>`).join('') + '</tr></thead>';
+      }
+      if (rows.length > 0) {
+        h += '<tbody>' + rows.map(r => {
+          const isSample = !!(r && r.sample);
+          const cells = Array.isArray(r) ? r : (Array.isArray(r.cells) ? r.cells : []);
+          return `<tr class="${isSample ? 'sample-row' : ''}">` +
+            cells.map(c => `<td>${c}</td>`).join('') +
+            '</tr>';
+        }).join('') + '</tbody>';
+      }
+      h += '</table>';
+      return h;
+    }
+
+    function normalizeFlatQuestion(q, fallbackIndex) {
+      const qId = String(q.id || `flat_q_${fallbackIndex}`);
+      const page = q.page || '—';
+      const title = q.title || (q.soCau ? `${q.soCau}` : `Câu ${fallbackIndex}`);
+      const prompt = q.prompt || q.question || q.text || '';
+      const diagramHtml = renderDiagramBox(q);
+
+      let kind = 'fill';
+      let options = [];
+      let inputs = [];
+      let layoutHtml = q.layoutHtml || '';
+      let tableHtml = q.tableHtml || '';
+
+      if (q.type === 'mcq' && Array.isArray(q.options)) {
+        kind = 'mcq';
+        options = q.options.map((opt, idx) => {
+          const str = String(opt);
+          const match = str.match(/^([A-D])\.\s*(.*)$/i);
+          const val = match ? match[1].toUpperCase() : (['A', 'B', 'C', 'D'][idx] || str);
+          return { value: val, label: str };
+        });
+        inputs.push({ rule: { type: 'text', answer: q.answer || '' } });
+      } else if (q.type === 'table_fill' && q.tableSpec) {
+        kind = 'table';
+        const spec = q.tableSpec;
+        const ansMap = q.answers || {};
+        const headers = spec.headers || [];
+        const rows = spec.rows || [];
+        let h = '<table class="book-table">';
+        if (headers.length > 0) {
+          h += '<thead><tr>' + headers.map(th => `<th>${th}</th>`).join('') + '</tr></thead>';
+        }
+        h += '<tbody>';
+        rows.forEach(r => {
+          const fixed = r.fixed || [];
+          const rowInputs = r.inputs || [];
+          const inputByCol = {};
+          rowInputs.forEach(ri => {
+            const idx = inputs.length;
+            inputByCol[ri.col] = idx;
+            const ansList = ansMap[ri.key];
+            inputs.push({
+              width: ri.width || '85px',
+              placeholder: ri.placeholder || '',
+              rule: { type: 'text', answer: Array.isArray(ansList) ? ansList : [String(ansList ?? '')] }
+            });
+          });
+          h += '<tr>';
+          for (let c = 0; c < headers.length; c++) {
+            if (inputByCol[c] !== undefined) {
+              h += `<td>{{${inputByCol[c]}}}</td>`;
+            } else {
+              h += `<td>${fixed[c] !== null && fixed[c] !== undefined ? fixed[c] : ''}</td>`;
+            }
+          }
+          h += '</tr>';
+        });
+        h += '</tbody></table>';
+        layoutHtml = h;
+      } else if (Array.isArray(q.subQuestions) && q.subQuestions.length > 0) {
+        kind = 'fill';
+        const parts = q.subQuestions.map((sub, idx) => {
           inputs.push({
+            width: sub.width || '140px',
             placeholder: sub.placeholder || 'Nhập đáp án',
             unit: sub.unit || '',
-            control: sub.control || (sub.choices ? 'select' : 'input'),
-            choices: sub.choices || [],
-            rule: sub.rule || {
-              type: sub.answerType || 'number',
-              answer: sub.answer !== undefined ? sub.answer : ''
-            }
+            rule: { type: 'text', answer: Array.isArray(sub.answer) ? sub.answer : [String(sub.answer ?? '')] }
           });
-          parts.push(`<div class="sub-item">${sub.prefix || sub.label || `Phần ${idx + 1}:`} {{${placeholderIdx}}}</div>`);
+          return `<div class="sub-item"><strong>${sub.label || `Phần ${idx + 1}:`}</strong> {{${idx}}}</div>`;
         });
         layoutHtml = parts.join('');
-      } else if (Array.isArray(q.fields) && q.fields.length > 0) {
-        const parts = [];
-        q.fields.forEach((f, idx) => {
-          const placeholderIdx = inputs.length;
-          inputs.push({
-            placeholder: f.placeholder || '',
-            unit: f.unit || '',
-            digitBox: !!f.digitBox,
-            control: f.control || (f.choices ? 'select' : 'input'),
-            choices: f.choices || [],
-            rule: f.rule || {
-              type: f.answerType || 'number',
-              answer: f.answer !== undefined ? f.answer : ''
-            }
-          });
-          parts.push(`<span style="display:inline-flex; align-items:center; margin:4px 6px;">${f.label || ''}{{${placeholderIdx}}}</span>`);
-        });
-        layoutHtml = parts.join('');
+      } else if (Array.isArray(q.inputs) && q.inputs.length > 0) {
+        kind = q.kind || 'fill';
+        inputs = [...q.inputs];
       } else if (q.answer !== undefined) {
+        inputs.push({
+          rule: { type: Array.isArray(q.answer) ? 'set' : 'number', answer: q.answer }
+        });
+      }
+
+      return {
+        id: qId,
+        title,
+        page,
+        prompt,
+        diagramHtml,
+        tableHtml,
+        kind,
+        options,
+        inputs,
+        layoutHtml,
+        explanation: buildExplanationFromItem(q, inputs)
+      };
+    }
+
+    function groupFlatQuestionsToLessons(flatList, batchNum) {
+      const lessonMap = new Map();
+
+      flatList.forEach((item, idx) => {
+        if (!item || typeof item !== 'object') return;
+        const baiKey = item.bai !== undefined ? String(item.bai) : `${batchNum}_${idx}`;
+        const lessonId = `bai_${baiKey}`;
+        const lessonTitle = item.baiTitle || (item.bai ? `Bài ${item.bai}` : `Bài ${idx + 1}`);
+        const week = item.week || inferWeekByBai(item.bai);
+        const tietTitle = item.tiet || 'Nội dung bài học';
+
+        if (!lessonMap.has(lessonId)) {
+          lessonMap.set(lessonId, {
+            id: lessonId,
+            week,
+            title: lessonTitle,
+            pagesList: [],
+            secMap: new Map()
+          });
+        }
+
+        const lessonObj = lessonMap.get(lessonId);
+        if (item.page !== undefined) lessonObj.pagesList.push(item.page);
+
+        if (!lessonObj.secMap.has(tietTitle)) {
+          lessonObj.secMap.set(tietTitle, {
+            title: tietTitle,
+            pagesList: [],
+            questions: []
+          });
+        }
+
+        const secObj = lessonObj.secMap.get(tietTitle);
+        if (item.page !== undefined) secObj.pagesList.push(item.page);
+        secObj.questions.push(normalizeFlatQuestion(item, idx + 1));
+      });
+
+      return Array.from(lessonMap.values()).map(lObj => ({
+        id: lObj.id,
+        week: lObj.week,
+        title: lObj.title,
+        pages: formatPagesRange(lObj.pagesList),
+        sections: Array.from(lObj.secMap.values()).map(sObj => ({
+          title: sObj.title,
+          page: formatPagesRange(sObj.pagesList),
+          questions: sObj.questions
+        }))
+      }));
+    }
+
+    function normalizeNestedQuestion(q, lessonId, secNum, qNum) {
+      const qId = String(q.id || `${lessonId}_s${secNum}_q${qNum}`);
+      const title = q.title || q.label || `Câu ${qNum}`;
+      const page = q.page || '—';
+      const prompt = q.prompt || q.question || q.text || '';
+      const diagramHtml = renderDiagramBox(q);
+
+      let tableHtml = q.tableHtml || '';
+      if (!tableHtml && q.table && typeof q.table === 'object') {
+        tableHtml = buildTableFromObj(q.table);
+      }
+
+      let kind = q.kind || q.type || 'fill';
+      let options = Array.isArray(q.options) ? q.options : [];
+      let inputs = Array.isArray(q.inputs) ? [...q.inputs] : [];
+      let layoutHtml = q.layoutHtml || '';
+
+      if (kind === 'mcq' && options.length > 0 && typeof options[0] === 'string') {
+        options = options.map((optStr, i) => {
+          const letter = ['A', 'B', 'C', 'D', 'E'][i] || String(i + 1);
+          return { value: optStr, label: `${letter}. ${optStr}` };
+        });
+      }
+
+      if (inputs.length === 0 && q.answer !== undefined) {
         inputs.push({
           prefix: q.prefix || '',
           unit: q.unit || '',
           placeholder: q.placeholder || 'Nhập đáp án',
-          rule: q.rule || {
-            type: Array.isArray(q.answer) ? 'set' : 'number',
-            answer: q.answer
-          }
+          rule: q.rule || { type: Array.isArray(q.answer) ? 'set' : 'number', answer: q.answer }
         });
       }
+
+      return {
+        id: qId,
+        title,
+        page,
+        prompt,
+        diagramHtml,
+        tableHtml,
+        kind,
+        options,
+        inputs,
+        layoutHtml,
+        explanation: buildExplanationFromItem(q, inputs)
+      };
     }
 
-    const explanation = q.explanation || q.guide || q.solution ||
-      (inputs.length > 0 && inputs[0].rule && inputs[0].rule.answer !== undefined
-        ? `Đáp án đúng: <strong>${Array.isArray(inputs[0].rule.answer) ? inputs[0].rule.answer.join(', ') : inputs[0].rule.answer}</strong>.`
-        : 'Xem lại quy tắc và cách tính trong bài học.');
+    function normalizeNestedLesson(raw, batchNum, idxNum) {
+      const id = String(raw.id || raw.lessonId || `b${batchNum}_l${idxNum}`);
+      const title = raw.title || raw.baiTitle || raw.name || `Bài ${idxNum}`;
+      const week = raw.week || inferWeekByBai(raw.bai);
+      const pages = raw.pages || raw.page || '—';
 
-    return {
-      id: qId,
-      title,
-      page,
-      prompt,
-      svg,
-      tableHtml,
-      kind,
-      options,
-      inputs,
-      layoutHtml,
-      explanation
-    };
-  }
-
-  function normalizeLesson(raw, batchNum, idxNum) {
-    const id = String(raw.id || raw.lessonId || `b${batchNum}_l${idxNum}`);
-    const title = raw.title || raw.name || `Bài ${idxNum}`;
-    const week = raw.week || raw.weekTitle || raw.group || `Batch ${batchNum}`;
-    const pages = raw.pages || raw.page || '—';
-
-    let rawSections = [];
-    if (Array.isArray(raw.sections) && raw.sections.length > 0) {
-      rawSections = raw.sections;
-    } else if (Array.isArray(raw.tietList) && raw.tietList.length > 0) {
-      rawSections = raw.tietList;
-    } else if (Array.isArray(raw.questions) && raw.questions.length > 0) {
-      rawSections = [{
-        title: raw.tiet || raw.sectionTitle || 'Nội dung bài học',
-        page: pages,
-        questions: raw.questions
-      }];
-    }
-
-    const sections = rawSections.map((sec, sIdx) => {
-      const secTitle = sec.title || sec.tiet || `Tiết ${sIdx + 1}`;
-      const secPage = sec.page || sec.pages || pages;
-      const qList = Array.isArray(sec.questions)
-        ? sec.questions
-        : (Array.isArray(sec.items) ? sec.items : []);
-
-      const questions = qList.map((q, qIdx) => normalizeQuestion(q, id, sIdx + 1, qIdx + 1));
-      return { title: secTitle, page: secPage, questions };
-    });
-
-    return { id, title, week, pages, sections };
-  }
-
-  function getAllLessons() {
-    const rawBatches = [
-      window.BATCH_1_DATA,
-      window.BATCH_2_DATA,
-      window.BATCH_3_DATA,
-      window.BATCH_4_DATA,
-      window.BATCH_5_DATA,
-      window.LESSONS_DATA,
-      window.TOAN4_DATA
-    ];
-
-    const lessons = [];
-    const seenIds = new Set();
-
-    rawBatches.forEach((batch, bIdx) => {
-      if (!batch) return;
-      const list = Array.isArray(batch)
-        ? batch
-        : (Array.isArray(batch.lessons) ? batch.lessons : Object.values(batch));
-
-      list.forEach((item, lIdx) => {
-        if (!item || typeof item !== 'object') return;
-        const normalized = normalizeLesson(item, bIdx + 1, lIdx + 1);
-        if (normalized && !seenIds.has(normalized.id)) {
-          seenIds.add(normalized.id);
-          lessons.push(normalized);
-        }
+      const sections = (raw.sections || []).map((sec, sIdx) => {
+        const secTitle = sec.title || `Tiết ${sIdx + 1}`;
+        const secPage = sec.page || pages;
+        const qList = Array.isArray(sec.questions) ? sec.questions : [];
+        const questions = qList.map((q, qIdx) => normalizeNestedQuestion(q, id, sIdx + 1, qIdx + 1));
+        return { title: secTitle, page: secPage, questions };
       });
-    });
 
-    return lessons;
-  }
-
-  // =========================================================================
-  // 3. BỘ CHẤM ĐÁP ÁN THÔNG MINH (KHÔNG CHẤM OAN)
-  // =========================================================================
-  function normalizeNumberStr(str) {
-    if (str === null || str === undefined) return '';
-    return String(str).trim().replace(/\s+/g, '').replace(/,/g, '.').toLowerCase();
-  }
-
-  function normalizeTextStr(str) {
-    if (str === null || str === undefined) return '';
-    return String(str)
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, ' ')
-      .replace(/[.;,]+$/g, '');
-  }
-
-  function compareSetItems(userRaw, expectedArr) {
-    const cleanTokens = (s) =>
-      String(s)
-        .split(/[,;]+|\s+và\s+/i)
-        .map(t => normalizeNumberStr(t).replace(/°|độ/g, ''))
-        .filter(Boolean);
-
-    const userTokens = cleanTokens(userRaw);
-    if (userTokens.length !== expectedArr.length) return false;
-
-    const expNorm = expectedArr.map(x => normalizeNumberStr(x).replace(/°|độ/g, '')).sort();
-    const usrNorm = [...userTokens].sort();
-    return expNorm.every((val, idx) => val === usrNorm[idx]);
-  }
-
-  function checkSingleField(userVal, rule) {
-    if (!rule) return true;
-    const raw = (userVal || '').trim();
-    if (!raw && rule.type !== 'optional') return false;
-
-    switch (rule.type) {
-      case 'number': {
-        const u = normalizeNumberStr(raw).replace(/°|độ/g, '');
-        const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
-        return accepted.some(ans => normalizeNumberStr(ans).replace(/°|độ/g, '') === u);
-      }
-      case 'text': {
-        const u = normalizeTextStr(raw);
-        const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
-        return accepted.some(ans => normalizeTextStr(ans) === u);
-      }
-      case 'set': {
-        return compareSetItems(raw, rule.answer);
-      }
-      case 'ordered_list': {
-        const uList = raw
-          .split(/[,;]+/)
-          .map(t => normalizeNumberStr(t))
-          .filter(Boolean);
-        const eList = rule.answer.map(t => normalizeNumberStr(t));
-        if (uList.length !== eList.length) return false;
-        return eList.every((v, i) => v === uList[i]);
-      }
-      case 'any_valid_angle_desc': {
-        const u = normalizeTextStr(raw).replace(/\s+/g, '');
-        return rule.validPatterns.some(pat => u.includes(pat));
-      }
-      case 'drawing_confirm': {
-        return raw === 'done' || raw.length >= 2;
-      }
-      default:
-        return normalizeTextStr(raw) === normalizeTextStr(rule.answer);
+      return { id, title, week, pages, sections };
     }
-  }
 
-  function evaluateQuestion(q, prefix = 'ans_') {
-    let allCorrect = true;
-    for (let i = 0; i < q.inputs.length; i++) {
-      const inp = q.inputs[i];
-      const fieldId = `${prefix}${q.id}_${i}`;
-      let userVal = '';
+    function getAllLessons() {
+      const batchSources = [
+        { data: window.BATCH_1_DATA, num: 1 },
+        { data: window.MATH_BATCH_2 || window.BATCH_2_DATA || window.BATCH_2_LESSONS, num: 2 },
+        { data: window.BATCH_3_LESSONS || window.MATH_BATCH_3 || window.BATCH_3_DATA, num: 3 },
+        { data: window.BATCH_4_LESSONS || window.MATH_BATCH_4 || window.BATCH_4_DATA, num: 4 },
+        { data: window.BATCH_5_LESSONS || window.MATH_BATCH_5 || window.BATCH_5_DATA, num: 5 }
+      ];
+
+      const lessons = [];
+      const seenIds = new Set();
+
+      batchSources.forEach(({ data, num }) => {
+        if (!data) return;
+        const list = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.lessons) ? data.lessons : Object.values(data));
+
+        if (list.length === 0) return;
+
+        const isSectionEntryList = list.some(
+          item => item && typeof item === 'object' && Array.isArray(item.questions) && item.bai !== undefined
+        );
+
+        if (isSectionEntryList) {
+          groupSectionEntryList(list).forEach(normalized => {
+            if (!seenIds.has(normalized.id)) {
+              seenIds.add(normalized.id);
+              lessons.push(normalized);
+            }
+          });
+          return;
+        }
+
+        const isFlatQuestions = list.some(
+          item => item && typeof item === 'object' && !Array.isArray(item.sections) &&
+            (item.bai !== undefined || item.baiTitle !== undefined || Array.isArray(item.subQuestions) || item.tableSpec)
+        );
+
+        if (isFlatQuestions) {
+          groupFlatQuestionsToLessons(list, num).forEach(normalized => {
+            if (!seenIds.has(normalized.id)) {
+              seenIds.add(normalized.id);
+              lessons.push(normalized);
+            }
+          });
+          return;
+        }
+
+        list.forEach((item, lIdx) => {
+          if (!item || typeof item !== 'object') return;
+          const normalized = normalizeNestedLesson(item, num, lIdx + 1);
+          if (!seenIds.has(normalized.id)) {
+            seenIds.add(normalized.id);
+            lessons.push(normalized);
+          }
+        });
+      });
+
+      return lessons;
+    }
+
+    // =========================================================================
+    // 3. BỘ CHẤM ĐÁP ÁN THÔNG MINH (KHÔNG CHẤM OAN)
+    // =========================================================================
+    function stripDiacritics(str) {
+      return String(str)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'd');
+    }
+
+    function normalizeNumberStr(str) {
+      if (str === null || str === undefined) return '';
+      const s = String(str).trim().toLowerCase();
+      if (!s) return '';
+      if (/^-?\d+[.,]\d{1,2}$/.test(s) && !/\d+[.,]\d{3}/.test(s)) {
+        return s.replace(',', '.');
+      }
+      const digitsOnly = s.replace(/[\s.,_-]+/g, '');
+      if (/^-?\d+$/.test(digitsOnly)) {
+        return String(Number(digitsOnly));
+      }
+      return '';
+    }
+
+    function normalizeTextStr(str) {
+      if (str === null || str === undefined) return '';
+      return stripDiacritics(String(str))
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .replace(/[.;:!?]+$/g, '');
+    }
+
+    function parseSequenceList(raw) {
+      if (raw === null || raw === undefined) return [];
+      const cleaned = stripDiacritics(String(raw))
+        .trim()
+        .toLowerCase()
+        .replace(/\b(va|hoac|la|cac|gom|so|chu so|hinh|cap|doan thang|canh|thanh)\b/g, ' ')
+        .replace(/[;|\n]+/g, ',');
+
+      let parts = [];
+      if (cleaned.includes(',')) {
+        parts = cleaned.split(',').map(x => x.trim()).filter(Boolean);
+      } else {
+        const tokens = cleaned.split(/\s+/).filter(Boolean);
+        const merged = [];
+        let numBuf = '';
+        for (const tok of tokens) {
+          if (/^\d+$/.test(tok)) {
+            if (!numBuf) {
+              numBuf = tok;
+            } else if (tok.length < 3 && (numBuf + tok).length <= 9) {
+              numBuf += tok;
+            } else if (tok.length === 3 && numBuf.length <= 6) {
+              numBuf += tok;
+            } else {
+              merged.push(numBuf);
+              numBuf = tok;
+            }
+          } else {
+            if (numBuf) {
+              merged.push(numBuf);
+              numBuf = '';
+            }
+            merged.push(tok);
+          }
+        }
+        if (numBuf) merged.push(numBuf);
+        parts = merged;
+      }
+
+      return parts.map(item => {
+        const n = normalizeNumberStr(item);
+        return n !== '' ? n : normalizeTextStr(item);
+      }).filter(Boolean);
+    }
+
+    function matchSectionAccept(raw, acceptSpec) {
+      if (!raw || String(raw).trim() === '') return false;
+      const acceptList = Array.isArray(acceptSpec) ? acceptSpec : [acceptSpec];
+      const uNum = normalizeNumberStr(raw).replace(/°|độ/g, '');
+      const uTxt = normalizeTextStr(raw);
+
+      for (const spec of acceptList) {
+        if (spec && typeof spec === 'object' && (spec.type === 'list' || spec.type === 'sequence')) {
+          const uArr = parseSequenceList(raw);
+          const eArr = (spec.items || []).map(x => {
+            const n = normalizeNumberStr(x);
+            return n !== '' ? n : normalizeTextStr(x);
+          }).filter(Boolean);
+
+          if (uArr.length !== eArr.length || eArr.length === 0) continue;
+          if (spec.unordered) {
+            const uSorted = [...uArr].sort();
+            const eSorted = [...eArr].sort();
+            if (uSorted.every((v, i) => v === eSorted[i])) return true;
+          } else {
+            if (uArr.every((v, i) => v === eArr[i])) return true;
+          }
+          continue;
+        }
+
+        if (spec && typeof spec === 'object') continue;
+        const eNum = normalizeNumberStr(spec).replace(/°|độ/g, '');
+        const eTxt = normalizeTextStr(spec);
+
+        if (uNum !== '' && eNum !== '' && uNum === eNum) return true;
+        if (uTxt !== '' && eTxt !== '' && uTxt === eTxt) return true;
+      }
+      return false;
+    }
+
+    function compareSetItems(userRaw, expectedArr) {
+      const cleanTokens = (s) =>
+        String(s)
+          .split(/[,;]+|\s+và\s+/i)
+          .map(t => normalizeNumberStr(t).replace(/°|độ/g, ''))
+          .filter(Boolean);
+
+      const userTokens = cleanTokens(userRaw);
+      if (userTokens.length !== expectedArr.length) return false;
+
+      const expNorm = expectedArr.map(x => normalizeNumberStr(x).replace(/°|độ/g, '')).sort();
+      const usrNorm = [...userTokens].sort();
+      return expNorm.every((val, idx) => val === usrNorm[idx]);
+    }
+
+    function checkSingleField(userVal, rule) {
+      if (!rule) return true;
+      if (rule.type === 'batch_accept') {
+        return matchSectionAccept(userVal, rule.accept);
+      }
+
+      const raw = (userVal || '').trim();
+      if (!raw && rule.type !== 'optional') {
+        const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
+        return accepted.some(a => String(a ?? '').trim() === '');
+      }
+
+      switch (rule.type) {
+        case 'number': {
+          const u = normalizeNumberStr(raw).replace(/°|độ/g, '');
+          const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
+          return accepted.some(ans => normalizeNumberStr(ans).replace(/°|độ/g, '') === u);
+        }
+        case 'text': {
+          const uText = normalizeTextStr(raw);
+          const uNum = normalizeNumberStr(raw).replace(/°|độ/g, '');
+          const accepted = Array.isArray(rule.answer) ? rule.answer : [rule.answer];
+          return accepted.some(ans => {
+            const aStr = String(ans ?? '');
+            if (aStr.trim() === '' && raw === '') return true;
+            const aText = normalizeTextStr(aStr);
+            const aNum = normalizeNumberStr(aStr).replace(/°|độ/g, '');
+            return aText === uText || (aNum !== '' && aNum === uNum);
+          });
+        }
+        case 'set': {
+          return compareSetItems(raw, rule.answer);
+        }
+        case 'ordered_list': {
+          const uList = raw
+            .split(/[,;]+/)
+            .map(t => normalizeNumberStr(t))
+            .filter(Boolean);
+          const eList = rule.answer.map(t => normalizeNumberStr(t));
+          if (uList.length !== eList.length) return false;
+          return eList.every((v, i) => v === uList[i]);
+        }
+        case 'any_valid_angle_desc': {
+          const u = normalizeTextStr(raw).replace(/\s+/g, '');
+          return rule.validPatterns.some(pat => u.includes(pat));
+        }
+        case 'drawing_confirm': {
+          return raw === 'done' || raw.length >= 2;
+        }
+        default:
+          return normalizeTextStr(raw) === normalizeTextStr(rule.answer);
+      }
+    }
+
+    function evaluateQuestion(q, prefix = 'ans_') {
+      let allCorrect = true;
+      for (let i = 0; i < q.inputs.length; i++) {
+        const inp = q.inputs[i];
+        const fieldId = `${prefix}${q.id}_${i}`;
+        let userVal = '';
+
+        if (q.kind === 'mcq') {
+          const checked = document.querySelector(`input[name="${fieldId}"]:checked`);
+          userVal = checked ? checked.value : '';
+        } else {
+          const el = document.getElementById(fieldId);
+          userVal = el ? el.value : '';
+        }
+
+        if (!checkSingleField(userVal, inp.rule)) {
+          allCorrect = false;
+        }
+      }
+      return allCorrect;
+    }
+
+    // =========================================================================
+    // 4. RENDER DANH SÁCH TUẦN & BÀI (ÔN TẬP TUẦN)
+    // =========================================================================
+    function renderReviewList() {
+      const container = document.getElementById('viewReviewList');
+      const data = getAllLessons();
+
+      if (data.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            Chưa tìm thấy dữ liệu bài học. Hãy kiểm tra các file <code>batch-1.js</code> đến <code>batch-5.js</code>.
+          </div>`;
+        return;
+      }
+
+      const weeksMap = {};
+      data.forEach(lesson => {
+        if (!weeksMap[lesson.week]) weeksMap[lesson.week] = [];
+        weeksMap[lesson.week].push(lesson);
+      });
+
+      let html = '';
+      Object.keys(weeksMap).forEach(weekTitle => {
+        html += `<div class="week-card">
+          <div class="week-header">${weekTitle}</div>
+          <div class="lesson-list">`;
+
+        weeksMap[weekTitle].forEach(lesson => {
+          const isLearned = !!learnedMap[lesson.id];
+          const totalQ = lesson.sections.reduce((acc, s) => acc + s.questions.length, 0);
+          html += `
+            <div class="lesson-item">
+              <div class="lesson-info" onclick="openLesson('${lesson.id}')">
+                <div class="lesson-title">${lesson.title}</div>
+                <div class="lesson-meta">Trang ${lesson.pages} • ${lesson.sections.length} tiết • ${totalQ} câu hỏi</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <button class="status-pill ${isLearned ? 'learned' : 'unlearned'}"
+                        onclick="toggleLearned('${lesson.id}', event)">
+                  ${isLearned ? '✔ Đã học' : '○ Chưa học'}
+                </button>
+                <button class="btn-open" onclick="openLesson('${lesson.id}')">Làm bài →</button>
+              </div>
+            </div>`;
+        });
+
+        html += `</div></div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openLesson(lessonId) {
+      activeLessonId = lessonId;
+      document.getElementById('viewReviewList').style.display = 'none';
+      document.getElementById('viewLessonDetail').style.display = 'block';
+      renderLessonDetail(lessonId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. RENDER CHI TIẾT CÂU HỎI TỪNG BÀI
+    // =========================================================================
+    function renderQuestionHTML(q, prefix = 'ans_', isRetryMode = false) {
+      let bodyHtml = '';
+
+      if (q.diagramHtml) {
+        bodyHtml += q.diagramHtml;
+      }
+
+      if (q.tableHtml) {
+        bodyHtml += q.tableHtml;
+      }
 
       if (q.kind === 'mcq') {
-        const checked = document.querySelector(`input[name="${fieldId}"]:checked`);
-        userVal = checked ? checked.value : '';
+        const fieldId = `${prefix}${q.id}_0`;
+        bodyHtml += `<div class="mcq-options">`;
+        q.options.forEach(opt => {
+          bodyHtml += `
+            <label class="mcq-label">
+              <input type="radio" name="${fieldId}" value="${opt.value}" />
+              <span>${opt.label}</span>
+            </label>`;
+        });
+        bodyHtml += `</div>`;
+      } else if (q.kind === 'word_problem') {
+        bodyHtml += `<div class="word-problem-box">
+          <div style="font-weight:600; margin-bottom:4px; color:#334155;">Bài giải (Các bước làm):</div>
+          <textarea class="steps-textarea" id="steps_${prefix}${q.id}" placeholder="Viết lời giải và phép tính của em vào đây..."></textarea>
+          <div class="final-answer-row">
+            <strong>Đáp số / Kết quả:</strong>`;
+        q.inputs.forEach((inp, idx) => {
+          const fieldId = `${prefix}${q.id}_${idx}`;
+          bodyHtml += `
+            <span>${inp.prefix || ''}</span>
+            <input type="text" class="inline-input" id="${fieldId}" placeholder="${inp.placeholder || ''}" />
+            <span class="unit-label">${inp.unit || ''}</span>`;
+        });
+        bodyHtml += `</div></div>`;
       } else {
-        const el = document.getElementById(fieldId);
-        userVal = el ? el.value : '';
+        bodyHtml += renderStructuredInputs(q, prefix);
       }
 
-      if (!checkSingleField(userVal, inp.rule)) {
-        allCorrect = false;
-      }
-    }
-    return allCorrect;
-  }
-
-  // =========================================================================
-  // 4. RENDER DANH SÁCH TUẦN & BÀI (ÔN TẬP TUẦN)
-  // =========================================================================
-  function renderReviewList() {
-    const container = document.getElementById('viewReviewList');
-    const data = getAllLessons();
-
-    if (data.length === 0) {
-      container.innerHTML = `
-        <div class="empty-state">
-          Chưa tìm thấy dữ liệu bài học. Hãy kiểm tra các file <code>batch-1.js</code> đến <code>batch-5.js</code>.
-        </div>`;
-      return;
-    }
-
-    const weeksMap = {};
-    data.forEach(lesson => {
-      if (!weeksMap[lesson.week]) weeksMap[lesson.week] = [];
-      weeksMap[lesson.week].push(lesson);
-    });
-
-    let html = '';
-    Object.keys(weeksMap).forEach(weekTitle => {
-      html += `<div class="week-card">
-        <div class="week-header">${weekTitle}</div>
-        <div class="lesson-list">`;
-
-      weeksMap[weekTitle].forEach(lesson => {
-        const isLearned = !!learnedMap[lesson.id];
-        const totalQ = lesson.sections.reduce((acc, s) => acc + s.questions.length, 0);
-        html += `
-          <div class="lesson-item">
-            <div class="lesson-info" onclick="openLesson('${lesson.id}')">
-              <div class="lesson-title">${lesson.title}</div>
-              <div class="lesson-meta">Trang ${lesson.pages} • ${lesson.sections.length} tiết • ${totalQ} câu hỏi</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <button class="status-pill ${isLearned ? 'learned' : 'unlearned'}"
-                      onclick="toggleLearned('${lesson.id}', event)">
-                ${isLearned ? '✔ Đã học' : '○ Chưa học'}
-              </button>
-              <button class="btn-open" onclick="openLesson('${lesson.id}')">Làm bài →</button>
-            </div>
-          </div>`;
-      });
-
-      html += `</div></div>`;
-    });
-
-    container.innerHTML = html;
-  }
-
-  function openLesson(lessonId) {
-    activeLessonId = lessonId;
-    document.getElementById('viewReviewList').style.display = 'none';
-    document.getElementById('viewLessonDetail').style.display = 'block';
-    renderLessonDetail(lessonId);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // =========================================================================
-  // 5. RENDER CHI TIẾT CÂU HỎI TỪNG BÀI
-  // =========================================================================
-  function renderQuestionHTML(q, prefix = 'ans_', isRetryMode = false) {
-    let bodyHtml = '';
-
-    if (q.svg) {
-      bodyHtml += `<div class="svg-box">${q.svg}</div>`;
-    }
-
-    if (q.tableHtml) {
-      bodyHtml += q.tableHtml;
-    }
-
-    if (q.kind === 'mcq') {
-      const fieldId = `${prefix}${q.id}_0`;
-      bodyHtml += `<div class="mcq-options">`;
-      q.options.forEach(opt => {
-        bodyHtml += `
-          <label class="mcq-label">
-            <input type="radio" name="${fieldId}" value="${opt.value}" />
-            <span>${opt.label}</span>
-          </label>`;
-      });
-      bodyHtml += `</div>`;
-    } else if (q.kind === 'word_problem') {
-      bodyHtml += `<div class="word-problem-box">
-        <div style="font-weight:600; margin-bottom:4px; color:#334155;">Bài giải (Các bước làm):</div>
-        <textarea class="steps-textarea" id="steps_${prefix}${q.id}" placeholder="Viết lời giải và phép tính của em vào đây..."></textarea>
-        <div class="final-answer-row">
-          <strong>Đáp số / Kết quả:</strong>`;
-      q.inputs.forEach((inp, idx) => {
-        const fieldId = `${prefix}${q.id}_${idx}`;
-        bodyHtml += `
-          <span>${inp.prefix || ''}</span>
-          <input type="text" class="inline-input" id="${fieldId}" placeholder="${inp.placeholder || ''}" />
-          <span class="unit-label">${inp.unit || ''}</span>`;
-      });
-      bodyHtml += `</div></div>`;
-    } else {
-      bodyHtml += renderStructuredInputs(q, prefix);
-    }
-
-    return `
-      <div class="q-card" id="card_${prefix}${q.id}">
-        <div class="q-header">
-          <div class="q-title">${q.title}</div>
-          <span class="q-page-tag">Trang ${q.page}</span>
+      return `
+        <div class="q-card" id="card_${prefix}${q.id}">
+          <div class="q-header">
+            <div class="q-title">${q.title}</div>
+            <span class="q-page-tag">Trang ${q.page}</span>
+          </div>
+          ${q.prompt ? `<div style="margin-bottom:8px;">${q.prompt}</div>` : ''}
+          ${bodyHtml}
+          <div class="explanation-box" id="exp_${prefix}${q.id}" style="display:none;"></div>
+          ${isRetryMode ? `<div id="chk_wrap_${prefix}${q.id}" style="display:none;"></div>` : ''}
         </div>
-        ${q.prompt ? `<div style="margin-bottom:8px;">${q.prompt}</div>` : ''}
-        ${bodyHtml}
-        <div class="explanation-box" id="exp_${prefix}${q.id}" style="display:none;"></div>
-        ${isRetryMode ? `<div id="chk_wrap_${prefix}${q.id}" style="display:none;"></div>` : ''}
-      </div>
-    `;
-  }
+      `;
+    }
 
-  function renderStructuredInputs(q, prefix) {
-    if (!q.layoutHtml) {
-      return q.inputs.map((inp, idx) => {
-        const fieldId = `${prefix}${q.id}_${idx}`;
-        if (inp.control === 'select') {
-          const opts = inp.choices.map(c => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
+    function renderStructuredInputs(q, prefix) {
+      if (!q.layoutHtml) {
+        return q.inputs.map((inp, idx) => {
+          const fieldId = `${prefix}${q.id}_${idx}`;
+          if (inp.control === 'select') {
+            const opts = inp.choices.map(c => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
+            return `<div class="sub-item">
+              <span>${inp.prefix || ''}</span>
+              <select class="inline-input" id="${fieldId}">${opts}</select>
+              <span class="unit-label">${inp.unit || ''}</span>
+            </div>`;
+          }
           return `<div class="sub-item">
             <span>${inp.prefix || ''}</span>
-            <select class="inline-input" id="${fieldId}">${opts}</select>
+            <input type="text" class="inline-input ${inp.digitBox ? 'digit-box' : ''}" id="${fieldId}" placeholder="${inp.placeholder || ''}" />
             <span class="unit-label">${inp.unit || ''}</span>
           </div>`;
-        }
-        return `<div class="sub-item">
-          <span>${inp.prefix || ''}</span>
-          <input type="text" class="inline-input ${inp.digitBox ? 'digit-box' : ''}" id="${fieldId}" placeholder="${inp.placeholder || ''}" />
-          <span class="unit-label">${inp.unit || ''}</span>
-        </div>`;
-      }).join('');
-    }
-
-    let html = q.layoutHtml;
-    q.inputs.forEach((inp, idx) => {
-      const fieldId = `${prefix}${q.id}_${idx}`;
-      let controlHtml = '';
-      if (inp.control === 'select') {
-        const opts = inp.choices.map(c => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
-        controlHtml = `<select class="inline-input" id="${fieldId}">${opts}</select>`;
-      } else if (inp.control === 'interactive_svg') {
-        controlHtml = `<input type="hidden" id="${fieldId}" value="" />
-          <button type="button" class="btn-open" style="font-size:0.85rem; padding:5px 12px;"
-            onclick="markSvgDrawn('${fieldId}', this)">
-            ✏️ Xác nhận đã vẽ đúng theo yêu cầu
-          </button>`;
-      } else {
-        controlHtml = `<input type="text" class="inline-input ${inp.digitBox ? 'digit-box' : ''}"
-          style="${inp.width ? 'width:' + inp.width : ''}"
-          id="${fieldId}" placeholder="${inp.placeholder || ''}" />`;
+        }).join('');
       }
-      html = html.replace(`{{${idx}}}`, `${controlHtml}${inp.unit ? `<span class="unit-label">${inp.unit}</span>` : ''}`);
-    });
-    return html;
-  }
 
-  function markSvgDrawn(fieldId, btn) {
-    const el = document.getElementById(fieldId);
-    if (el) {
-      el.value = 'done';
-      btn.textContent = '✔ Đã vẽ xong trên hình';
-      btn.style.background = '#16a34a';
-    }
-  }
-
-  function toggleSvgRay(svgGroupId, rayIndex, hiddenInputId) {
-    const grp = document.getElementById(svgGroupId);
-    if (!grp) return;
-    const rays = grp.querySelectorAll('.ray-option');
-    rays.forEach((r, idx) => {
-      r.style.opacity = idx === rayIndex ? '1' : '0.18';
-      r.style.strokeWidth = idx === rayIndex ? '4' : '2';
-    });
-    const inp = document.getElementById(hiddenInputId);
-    if (inp) inp.value = String(rayIndex);
-  }
-
-  function renderLessonDetail(lessonId) {
-    const lesson = getAllLessons().find(l => l.id === lessonId);
-    if (!lesson) return;
-    const isLearned = !!learnedMap[lesson.id];
-
-    let html = `
-      <div class="topbar-lesson">
-        <button class="btn-back" onclick="backToWeeks()">← Quay lại danh sách Tuần</button>
-        <div>
-          <strong style="font-size:1.1rem; color:var(--primary-dark);">${lesson.title}</strong>
-          <span style="color:var(--muted); font-size:0.9rem;"> (Trang ${lesson.pages})</span>
-        </div>
-        <button class="status-pill ${isLearned ? 'learned' : 'unlearned'}"
-                onclick="toggleLearned('${lesson.id}')">
-          ${isLearned ? '✔ Đã học' : '○ Chưa học'}
-        </button>
-      </div>
-    `;
-
-    lesson.sections.forEach(sec => {
-      html += `<div class="tiet-banner">
-        <span>${sec.title}</span>
-        <span style="font-size:0.85rem; opacity:0.85;">Trang ${sec.page}</span>
-      </div>`;
-      sec.questions.forEach(q => {
-        html += renderQuestionHTML(q, 'ans_', false);
+      let html = q.layoutHtml;
+      q.inputs.forEach((inp, idx) => {
+        const fieldId = `${prefix}${q.id}_${idx}`;
+        let controlHtml = '';
+        if (inp.control === 'select') {
+          const opts = inp.choices.map(c => `<option value="${c}">${c || '-- Chọn --'}</option>`).join('');
+          controlHtml = `<select class="inline-input" id="${fieldId}">${opts}</select>`;
+        } else if (inp.control === 'interactive_svg') {
+          controlHtml = `<input type="hidden" id="${fieldId}" value="" />
+            <button type="button" class="btn-open" style="font-size:0.85rem; padding:5px 12px;"
+              onclick="markSvgDrawn('${fieldId}', this)">
+              ✏️ Xác nhận đã vẽ đúng theo yêu cầu
+            </button>`;
+        } else {
+          controlHtml = `<input type="text" class="inline-input ${inp.digitBox ? 'digit-box' : ''}"
+            style="${inp.width ? 'width:' + inp.width : ''}"
+            id="${fieldId}" placeholder="${inp.placeholder || ''}" />`;
+        }
+        html = html.replace(`{{${idx}}}`, `${controlHtml}${inp.unit ? `<span class="unit-label">${inp.unit}</span>` : ''}`);
       });
-    });
+      return html;
+    }
 
-    html += `
-      <div class="submit-area">
-        <button class="btn-grade" onclick="gradeLesson('${lesson.id}')">✔ CHẤM BÀI</button>
-        <div id="lessonScoreBanner" class="score-banner" style="display:none;"></div>
-      </div>
-    `;
+    function markSvgDrawn(fieldId, btn) {
+      const el = document.getElementById(fieldId);
+      if (el) {
+        el.value = 'done';
+        btn.textContent = '✔ Đã vẽ xong trên hình';
+        btn.style.background = '#16a34a';
+      }
+    }
 
-    document.getElementById('viewLessonDetail').innerHTML = html;
-  }
+    function renderLessonDetail(lessonId) {
+      const lesson = getAllLessons().find(l => l.id === lessonId);
+      if (!lesson) return;
+      const isLearned = !!learnedMap[lesson.id];
 
-  function gradeLesson(lessonId) {
-    const lesson = getAllLessons().find(l => l.id === lessonId);
-    if (!lesson) return;
+      let html = `
+        <div class="topbar-lesson">
+          <button class="btn-back" onclick="backToWeeks()">← Quay lại danh sách Tuần</button>
+          <div>
+            <strong style="font-size:1.1rem; color:var(--primary-dark);">${lesson.title}</strong>
+            <span style="color:var(--muted); font-size:0.9rem;"> (Trang ${lesson.pages})</span>
+          </div>
+          <button class="status-pill ${isLearned ? 'learned' : 'unlearned'}"
+                  onclick="toggleLearned('${lesson.id}')">
+            ${isLearned ? '✔ Đã học' : '○ Chưa học'}
+          </button>
+        </div>
+      `;
 
-    let totalQuestions = 0;
-    let correctCount = 0;
+      lesson.sections.forEach(sec => {
+        html += `<div class="tiet-banner">
+          <span>${sec.title}</span>
+          <span style="font-size:0.85rem; opacity:0.85;">Trang ${sec.page}</span>
+        </div>`;
+        sec.questions.forEach(q => {
+          html += renderQuestionHTML(q, 'ans_', false);
+        });
+      });
 
-    lesson.sections.forEach(sec => {
-      sec.questions.forEach(q => {
-        totalQuestions++;
-        const isOk = evaluateQuestion(q, 'ans_');
-        const card = document.getElementById(`card_ans_${q.id}`);
-        const exp = document.getElementById(`exp_ans_${q.id}`);
+      html += `
+        <div class="submit-area">
+          <button class="btn-grade" onclick="gradeLesson('${lesson.id}')">✔ CHẤM BÀI</button>
+          <div id="lessonScoreBanner" class="score-banner" style="display:none;"></div>
+        </div>
+      `;
+
+      document.getElementById('viewLessonDetail').innerHTML = html;
+    }
+
+    function gradeLesson(lessonId) {
+      const lesson = getAllLessons().find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      let totalQuestions = 0;
+      let correctCount = 0;
+
+      lesson.sections.forEach(sec => {
+        sec.questions.forEach(q => {
+          totalQuestions++;
+          const isOk = evaluateQuestion(q, 'ans_');
+          const card = document.getElementById(`card_ans_${q.id}`);
+          const exp = document.getElementById(`exp_ans_${q.id}`);
+
+          if (isOk) {
+            correctCount++;
+            card.classList.remove('wrong');
+            card.classList.add('correct');
+            exp.style.display = 'none';
+          } else {
+            card.classList.remove('correct');
+            card.classList.add('wrong');
+            exp.style.display = 'block';
+            exp.innerHTML = `<strong>❌ Chưa chính xác — Hướng dẫn từng bước & Đáp án đúng:</strong><br/>${q.explanation}`;
+
+            retryMap[q.id] = {
+              lessonId: lesson.id,
+              lessonTitle: lesson.title,
+              sectionTitle: sec.title,
+              questionId: q.id,
+              savedAt: Date.now()
+            };
+          }
+        });
+      });
+
+      learnedMap[lesson.id] = true;
+      saveState();
+
+      const banner = document.getElementById('lessonScoreBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = `KẾT QUẢ CHẤM BÀI: ${correctCount}/${totalQuestions} câu đúng` +
+        (correctCount < totalQuestions
+          ? `<div style="font-size:0.92rem; font-weight:500; margin-top:6px; color:#fca5a5;">
+               Các câu làm sai đã được tự động lưu vào mục <strong>HỌC LẠI</strong>.
+             </div>`
+          : `<div style="font-size:0.92rem; font-weight:500; margin-top:6px; color:#86efac;">
+               Xuất sắc! Em đã làm đúng toàn bộ các câu trong bài này.
+             </div>`);
+    }
+
+    // =========================================================================
+    // 6. KHU VỰC HỌC LẠI (LÀM LẠI TỪNG CÂU, CHỈ XÓA KHI ĐÚNG & TÍCH BỎ + LƯU)
+    // =========================================================================
+    function findQuestionById(qId) {
+      for (const lesson of getAllLessons()) {
+        for (const sec of lesson.sections) {
+          for (const q of sec.questions) {
+            if (q.id === qId) return { lesson, sec, q };
+          }
+        }
+      }
+      return null;
+    }
+
+    function renderRetryView() {
+      const container = document.getElementById('viewRetry');
+      const keys = Object.keys(retryMap);
+
+      if (keys.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            🎉 Tuyệt vời! Hiện tại không có câu nào trong danh sách <strong>HỌC LẠI</strong>.
+          </div>`;
+        return;
+      }
+
+      let html = `
+        <div class="retry-toolbar">
+          <div>
+            <strong style="font-size:1.08rem; color:var(--danger);">
+              DANH SÁCH CÂU CẦN HỌC LẠI (${keys.length} câu)
+            </strong>
+            <div style="font-size:0.88rem; color:var(--muted);">
+              Làm lại từng câu và bấm <strong>Chấm bài</strong>. Chỉ câu làm đúng mới hiện ô tích bỏ từng câu.
+            </div>
+          </div>
+          <button class="btn-save-retry" onclick="saveRemovedRetryItems()">
+            💾 Lưu thay đổi xóa câu đã tích
+          </button>
+        </div>
+      `;
+
+      keys.forEach(qId => {
+        const found = findQuestionById(qId);
+        if (!found) return;
+        html += `<div style="font-size:0.85rem; font-weight:700; color:var(--primary-dark); margin:12px 0 4px;">
+          📌 ${found.lesson.title} — ${found.sec.title}
+        </div>`;
+        html += renderQuestionHTML(found.q, 'retry_', true);
+      });
+
+      html += `
+        <div class="submit-area" style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+          <button class="btn-grade" onclick="gradeRetryList()">✔ CHẤM BÀI HỌC LẠI</button>
+          <button class="btn-save-retry" style="padding:14px 24px; font-size:1.05rem;" onclick="saveRemovedRetryItems()">
+            💾 LƯU &amp; XÓA CÁC CÂU ĐÃ TÍCH
+          </button>
+        </div>
+        <div id="retryScoreBanner" class="score-banner" style="display:none;"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function gradeRetryList() {
+      const keys = Object.keys(retryMap);
+      let total = keys.length;
+      let correct = 0;
+
+      keys.forEach(qId => {
+        const found = findQuestionById(qId);
+        if (!found) return;
+        const q = found.q;
+        const isOk = evaluateQuestion(q, 'retry_');
+        const card = document.getElementById(`card_retry_${q.id}`);
+        const exp = document.getElementById(`exp_retry_${q.id}`);
+        const chkWrap = document.getElementById(`chk_wrap_retry_${q.id}`);
 
         if (isOk) {
-          correctCount++;
+          correct++;
           card.classList.remove('wrong');
           card.classList.add('correct');
           exp.style.display = 'none';
+          chkWrap.style.display = 'block';
+          chkWrap.innerHTML = `
+            <label class="remove-check-row">
+              <input type="checkbox" class="retry-remove-chk" data-qid="${q.id}" />
+              <span>✅ Đã làm đúng! Tích vào ô này rồi bấm "Lưu" để xóa câu này khỏi danh sách Học lại.</span>
+            </label>`;
         } else {
           card.classList.remove('correct');
           card.classList.add('wrong');
           exp.style.display = 'block';
-          exp.innerHTML = `<strong>❌ Chưa chính xác — Hướng dẫn từng bước & Đáp án đúng:</strong><br/>${q.explanation}`;
-
-          retryMap[q.id] = {
-            lessonId: lesson.id,
-            lessonTitle: lesson.title,
-            sectionTitle: sec.title,
-            questionId: q.id,
-            savedAt: Date.now()
-          };
+          exp.innerHTML = `<strong>❌ Vẫn chưa đúng — Hướng dẫn từng bước &amp; Đáp án đúng:</strong><br/>${q.explanation}`;
+          chkWrap.style.display = 'none';
         }
       });
-    });
 
-    learnedMap[lesson.id] = true;
-    saveState();
+      const banner = document.getElementById('retryScoreBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = `KẾT QUẢ HỌC LẠI: ${correct}/${total} câu đúng`;
+    }
 
-    const banner = document.getElementById('lessonScoreBanner');
-    banner.style.display = 'block';
-    banner.innerHTML = `KẾT QUẢ CHẤM BÀI: ${correctCount}/${totalQuestions} câu đúng` +
-      (correctCount < totalQuestions
-        ? `<div style="font-size:0.92rem; font-weight:500; margin-top:6px; color:#fca5a5;">
-             Các câu làm sai đã được tự động lưu vào mục <strong>HỌC LẠI</strong>.
-           </div>`
-        : `<div style="font-size:0.92rem; font-weight:500; margin-top:6px; color:#86efac;">
-             Xuất sắc! Em đã làm đúng toàn bộ các câu trong bài này.
-           </div>`);
-  }
-
-  // =========================================================================
-  // 6. KHU VỰC HỌC LẠI (LÀM LẠI TỪNG CÂU, CHỈ XÓA KHI ĐÚNG & TÍCH BỎ + LƯU)
-  // =========================================================================
-  function findQuestionById(qId) {
-    for (const lesson of getAllLessons()) {
-      for (const sec of lesson.sections) {
-        for (const q of sec.questions) {
-          if (q.id === qId) return { lesson, sec, q };
-        }
+    function saveRemovedRetryItems() {
+      const checkboxes = document.querySelectorAll('.retry-remove-chk:checked');
+      if (checkboxes.length === 0) {
+        alert('Em chưa tích chọn câu nào để xóa khỏi danh sách Học lại (chỉ câu làm đúng mới có ô tích).');
+        return;
       }
-    }
-    return null;
-  }
-
-  function renderRetryView() {
-    const container = document.getElementById('viewRetry');
-    const keys = Object.keys(retryMap);
-
-    if (keys.length === 0) {
-      container.innerHTML = `
-        <div class="empty-state">
-          🎉 Tuyệt vời! Hiện tại không có câu nào trong danh sách <strong>HỌC LẠI</strong>.
-        </div>`;
-      return;
+      checkboxes.forEach(cb => {
+        const qId = cb.getAttribute('data-qid');
+        delete retryMap[qId];
+      });
+      saveState();
+      renderRetryView();
     }
 
-    let html = `
-      <div class="retry-toolbar">
-        <div>
-          <strong style="font-size:1.08rem; color:var(--danger);">
-            DANH SÁCH CÂU CẦN HỌC LẠI (${keys.length} câu)
-          </strong>
-          <div style="font-size:0.88rem; color:var(--muted);">
-            Làm lại từng câu và bấm <strong>Chấm bài</strong>. Chỉ câu làm đúng mới hiện ô tích bỏ từng câu.
-          </div>
-        </div>
-        <button class="btn-save-retry" onclick="saveRemovedRetryItems()">
-          💾 Lưu thay đổi xóa câu đã tích
-        </button>
-      </div>
-    `;
-
-    keys.forEach(qId => {
-      const found = findQuestionById(qId);
-      if (!found) return;
-      html += `<div style="font-size:0.85rem; font-weight:700; color:var(--primary-dark); margin:12px 0 4px;">
-        📌 ${found.lesson.title} — ${found.sec.title}
-      </div>`;
-      html += renderQuestionHTML(found.q, 'retry_', true);
-    });
-
-    html += `
-      <div class="submit-area" style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
-        <button class="btn-grade" onclick="gradeRetryList()">✔ CHẤM BÀI HỌC LẠI</button>
-        <button class="btn-save-retry" style="padding:14px 24px; font-size:1.05rem;" onclick="saveRemovedRetryItems()">
-          💾 LƯU & XÓA CÁC CÂU ĐÃ TÍCH
-        </button>
-      </div>
-      <div id="retryScoreBanner" class="score-banner" style="display:none;"></div>
-    `;
-
-    container.innerHTML = html;
-  }
-
-  function gradeRetryList() {
-    const keys = Object.keys(retryMap);
-    let total = keys.length;
-    let correct = 0;
-
-    keys.forEach(qId => {
-      const found = findQuestionById(qId);
-      if (!found) return;
-      const q = found.q;
-      const isOk = evaluateQuestion(q, 'retry_');
-      const card = document.getElementById(`card_retry_${q.id}`);
-      const exp = document.getElementById(`exp_retry_${q.id}`);
-      const chkWrap = document.getElementById(`chk_wrap_retry_${q.id}`);
-
-      if (isOk) {
-        correct++;
-        card.classList.remove('wrong');
-        card.classList.add('correct');
-        exp.style.display = 'none';
-        chkWrap.style.display = 'block';
-        chkWrap.innerHTML = `
-          <label class="remove-check-row">
-            <input type="checkbox" class="retry-remove-chk" data-qid="${q.id}" />
-            <span>✅ Đã làm đúng! Tích vào ô này rồi bấm "Lưu" để xóa câu này khỏi danh sách Học lại.</span>
-          </label>`;
-      } else {
-        card.classList.remove('correct');
-        card.classList.add('wrong');
-        exp.style.display = 'block';
-        exp.innerHTML = `<strong>❌ Vẫn chưa đúng — Hướng dẫn từng bước & Đáp án đúng:</strong><br/>${q.explanation}`;
-        chkWrap.style.display = 'none';
-      }
-    });
-
-    const banner = document.getElementById('retryScoreBanner');
-    banner.style.display = 'block';
-    banner.innerHTML = `KẾT QUẢ HỌC LẠI: ${correct}/${total} câu đúng`;
-  }
-
-  function saveRemovedRetryItems() {
-    const checkboxes = document.querySelectorAll('.retry-remove-chk:checked');
-    if (checkboxes.length === 0) {
-      alert('Em chưa tích chọn câu nào để xóa khỏi danh sách Học lại (chỉ câu làm đúng mới có ô tích).');
-      return;
-    }
-    checkboxes.forEach(cb => {
-      const qId = cb.getAttribute('data-qid');
-      delete retryMap[qId];
-    });
-    saveState();
-    renderRetryView();
-  }
-
-  // Khởi chạy ứng dụng
-  updateRetryBadge();
-  renderReviewList();
-</script>
+    // Khởi chạy ứng dụng
+    updateRetryBadge();
+    renderReviewList();
+  </script>
 </body>
 </html>
