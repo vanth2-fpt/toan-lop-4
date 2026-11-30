@@ -780,8 +780,8 @@
       }).join('');
     }
 
-    function normalizeSectionEntryQuestion(q, fallbackIdx) {
-      const qId = String(q.id || `sec_q_${fallbackIdx}`);
+    function normalizeSectionEntryQuestion(q, batchNum, fallbackIdx) {
+      const qId = String(q.id || `b${batchNum}_sec_q_${fallbackIdx}`);
       const page = q.page || '—';
       const title = q.title || (q.number ? `${q.number}.` : `Câu ${fallbackIdx}`);
       const prompt = q.prompt || '';
@@ -837,12 +837,12 @@
       };
     }
 
-    function groupSectionEntryList(entryList) {
+    function groupSectionEntryList(entryList, batchNum) {
       const baiMap = new Map();
 
       entryList.forEach((entry, eIdx) => {
         if (!entry || typeof entry !== 'object') return;
-        const baiNum = entry.bai !== undefined ? entry.bai : `b_${eIdx}`;
+        const baiNum = entry.bai !== undefined ? entry.bai : `b${batchNum}_${eIdx}`;
         const lessonId = `bai_${baiNum}`;
         const baseTitle = entry.baiTitle || (entry.title ? entry.title.split('–')[0].trim() : `Bài ${baiNum}`);
         const week = entry.week || inferWeekByBai(entry.bai);
@@ -877,7 +877,7 @@
             baiObj.pagesList.push(q.page);
             secObj.pagesList.push(q.page);
           }
-          secObj.questions.push(normalizeSectionEntryQuestion(q, `${eIdx + 1}_${qIdx + 1}`));
+          secObj.questions.push(normalizeSectionEntryQuestion(q, batchNum, `${eIdx + 1}_${qIdx + 1}`));
         });
       });
 
@@ -914,8 +914,8 @@
       return h;
     }
 
-    function normalizeFlatQuestion(q, fallbackIndex) {
-      const qId = String(q.id || `flat_q_${fallbackIndex}`);
+    function normalizeFlatQuestion(q, batchNum, fallbackIndex) {
+      const qId = String(q.id || `b${batchNum}_flat_q_${fallbackIndex}`);
       const page = q.page || '—';
       const title = q.title || (q.soCau ? `${q.soCau}` : `Câu ${fallbackIndex}`);
       const prompt = q.prompt || q.question || q.text || '';
@@ -1043,7 +1043,7 @@
 
         const secObj = lessonObj.secMap.get(tietTitle);
         if (item.page !== undefined) secObj.pagesList.push(item.page);
-        secObj.questions.push(normalizeFlatQuestion(item, idx + 1));
+        secObj.questions.push(normalizeFlatQuestion(item, batchNum, idx + 1));
       });
 
       return Array.from(lessonMap.values()).map(lObj => ({
@@ -1124,6 +1124,28 @@
       return { id, title, week, pages, sections };
     }
 
+    function mergeLessonIntoMap(lessonMap, normalized) {
+      if (!lessonMap.has(normalized.id)) {
+        lessonMap.set(normalized.id, normalized);
+        return;
+      }
+      const existing = lessonMap.get(normalized.id);
+      const existingQIds = new Set();
+      existing.sections.forEach(s => s.questions.forEach(q => existingQIds.add(q.id)));
+
+      normalized.sections.forEach(sec => {
+        const filteredQ = sec.questions.filter(q => !existingQIds.has(q.id));
+        if (filteredQ.length === 0) return;
+        filteredQ.forEach(q => existingQIds.add(q.id));
+        const matchSec = existing.sections.find(s => s.title === sec.title);
+        if (matchSec) {
+          matchSec.questions.push(...filteredQ);
+        } else {
+          existing.sections.push({ ...sec, questions: filteredQ });
+        }
+      });
+    }
+
     function getAllLessons() {
       const batchSources = [
         { data: window.BATCH_1_DATA, num: 1 },
@@ -1133,8 +1155,7 @@
         { data: window.BATCH_5_LESSONS || window.MATH_BATCH_5 || window.BATCH_5_DATA, num: 5 }
       ];
 
-      const lessons = [];
-      const seenIds = new Set();
+      const lessonMap = new Map();
 
       batchSources.forEach(({ data, num }) => {
         if (!data) return;
@@ -1149,12 +1170,7 @@
         );
 
         if (isSectionEntryList) {
-          groupSectionEntryList(list).forEach(normalized => {
-            if (!seenIds.has(normalized.id)) {
-              seenIds.add(normalized.id);
-              lessons.push(normalized);
-            }
-          });
+          groupSectionEntryList(list, num).forEach(normalized => mergeLessonIntoMap(lessonMap, normalized));
           return;
         }
 
@@ -1164,26 +1180,18 @@
         );
 
         if (isFlatQuestions) {
-          groupFlatQuestionsToLessons(list, num).forEach(normalized => {
-            if (!seenIds.has(normalized.id)) {
-              seenIds.add(normalized.id);
-              lessons.push(normalized);
-            }
-          });
+          groupFlatQuestionsToLessons(list, num).forEach(normalized => mergeLessonIntoMap(lessonMap, normalized));
           return;
         }
 
         list.forEach((item, lIdx) => {
           if (!item || typeof item !== 'object') return;
           const normalized = normalizeNestedLesson(item, num, lIdx + 1);
-          if (!seenIds.has(normalized.id)) {
-            seenIds.add(normalized.id);
-            lessons.push(normalized);
-          }
+          mergeLessonIntoMap(lessonMap, normalized);
         });
       });
 
-      return lessons;
+      return Array.from(lessonMap.values());
     }
 
     // =========================================================================
