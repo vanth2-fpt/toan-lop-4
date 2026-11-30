@@ -510,8 +510,12 @@
   <div id="viewRetry" style="display:none;"></div>
 </div>
 
-<!-- Nạp dữ liệu Bài 1 - Bài 8 -->
+<!-- Nạp dữ liệu các Batch -->
 <script src="batch-1.js"></script>
+<script src="batch-2.js"></script>
+<script src="batch-3.js"></script>
+<script src="batch-4.js"></script>
+<script src="batch-5.js"></script>
 
 <script>
   // =========================================================================
@@ -521,7 +525,7 @@
   const STORAGE_RETRY = 'toan4_k1_retry_v1';
 
   let learnedMap = JSON.parse(localStorage.getItem(STORAGE_LEARNED) || '{}');
-  let retryMap = JSON.parse(localStorage.getItem(STORAGE_RETRY) || '{}'); // { questionId: { lessonId, questionId, savedAt } }
+  let retryMap = JSON.parse(localStorage.getItem(STORAGE_RETRY) || '{}');
 
   let currentTab = 'review';
   let activeLessonId = null;
@@ -580,11 +584,196 @@
   }
 
   // =========================================================================
-  // 2. BỘ CHẤM ĐÁP ÁN THÔNG MINH (KHÔNG CHẤM OAN)
+  // 2. KẾT NỐI ĐA BATCH (BATCH-1.JS -> BATCH-5.JS) & TƯƠNG THÍCH DỮ LIỆU
+  // =========================================================================
+  function buildTableFromObj(tbl) {
+    const headers = Array.isArray(tbl.headers) ? tbl.headers : [];
+    const rows = Array.isArray(tbl.rows) ? tbl.rows : [];
+    let h = '<table class="book-table">';
+    if (headers.length > 0) {
+      h += '<thead><tr>' + headers.map(th => `<th>${th}</th>`).join('') + '</tr></thead>';
+    }
+    if (rows.length > 0) {
+      h += '<tbody>' + rows.map(r => {
+        const isSample = !!(r && r.sample);
+        const cells = Array.isArray(r) ? r : (Array.isArray(r.cells) ? r.cells : []);
+        return `<tr class="${isSample ? 'sample-row' : ''}">` +
+          cells.map(c => `<td>${c}</td>`).join('') +
+          '</tr>';
+      }).join('') + '</tbody>';
+    }
+    h += '</table>';
+    return h;
+  }
+
+  function normalizeQuestion(q, lessonId, secNum, qNum) {
+    const qId = String(q.id || `${lessonId}_s${secNum}_q${qNum}`);
+    const title = q.title || q.label || `Câu ${qNum}`;
+    const page = q.page || '—';
+    const prompt = q.prompt || q.question || q.text || '';
+    const svg = q.svg || (q.diagram && q.diagram.svg) || '';
+
+    let tableHtml = q.tableHtml || '';
+    if (!tableHtml && q.table && typeof q.table === 'object') {
+      tableHtml = buildTableFromObj(q.table);
+    }
+
+    let kind = q.kind || q.type || 'fill';
+    let options = Array.isArray(q.options) ? q.options : [];
+    let inputs = Array.isArray(q.inputs) ? [...q.inputs] : [];
+    let layoutHtml = q.layoutHtml || '';
+
+    if (kind === 'mcq' && options.length > 0 && typeof options[0] === 'string') {
+      options = options.map((optStr, i) => {
+        const letter = ['A', 'B', 'C', 'D', 'E'][i] || String(i + 1);
+        return { value: optStr, label: `${letter}. ${optStr}` };
+      });
+    }
+
+    if (inputs.length === 0) {
+      if (kind === 'mcq') {
+        inputs.push({
+          rule: { type: 'text', answer: q.answer || q.correct || '' }
+        });
+      } else if (Array.isArray(q.subItems) && q.subItems.length > 0) {
+        const parts = [];
+        q.subItems.forEach((sub, idx) => {
+          const placeholderIdx = inputs.length;
+          inputs.push({
+            placeholder: sub.placeholder || 'Nhập đáp án',
+            unit: sub.unit || '',
+            control: sub.control || (sub.choices ? 'select' : 'input'),
+            choices: sub.choices || [],
+            rule: sub.rule || {
+              type: sub.answerType || 'number',
+              answer: sub.answer !== undefined ? sub.answer : ''
+            }
+          });
+          parts.push(`<div class="sub-item">${sub.prefix || sub.label || `Phần ${idx + 1}:`} {{${placeholderIdx}}}</div>`);
+        });
+        layoutHtml = parts.join('');
+      } else if (Array.isArray(q.fields) && q.fields.length > 0) {
+        const parts = [];
+        q.fields.forEach((f, idx) => {
+          const placeholderIdx = inputs.length;
+          inputs.push({
+            placeholder: f.placeholder || '',
+            unit: f.unit || '',
+            digitBox: !!f.digitBox,
+            control: f.control || (f.choices ? 'select' : 'input'),
+            choices: f.choices || [],
+            rule: f.rule || {
+              type: f.answerType || 'number',
+              answer: f.answer !== undefined ? f.answer : ''
+            }
+          });
+          parts.push(`<span style="display:inline-flex; align-items:center; margin:4px 6px;">${f.label || ''}{{${placeholderIdx}}}</span>`);
+        });
+        layoutHtml = parts.join('');
+      } else if (q.answer !== undefined) {
+        inputs.push({
+          prefix: q.prefix || '',
+          unit: q.unit || '',
+          placeholder: q.placeholder || 'Nhập đáp án',
+          rule: q.rule || {
+            type: Array.isArray(q.answer) ? 'set' : 'number',
+            answer: q.answer
+          }
+        });
+      }
+    }
+
+    const explanation = q.explanation || q.guide || q.solution ||
+      (inputs.length > 0 && inputs[0].rule && inputs[0].rule.answer !== undefined
+        ? `Đáp án đúng: <strong>${Array.isArray(inputs[0].rule.answer) ? inputs[0].rule.answer.join(', ') : inputs[0].rule.answer}</strong>.`
+        : 'Xem lại quy tắc và cách tính trong bài học.');
+
+    return {
+      id: qId,
+      title,
+      page,
+      prompt,
+      svg,
+      tableHtml,
+      kind,
+      options,
+      inputs,
+      layoutHtml,
+      explanation
+    };
+  }
+
+  function normalizeLesson(raw, batchNum, idxNum) {
+    const id = String(raw.id || raw.lessonId || `b${batchNum}_l${idxNum}`);
+    const title = raw.title || raw.name || `Bài ${idxNum}`;
+    const week = raw.week || raw.weekTitle || raw.group || `Batch ${batchNum}`;
+    const pages = raw.pages || raw.page || '—';
+
+    let rawSections = [];
+    if (Array.isArray(raw.sections) && raw.sections.length > 0) {
+      rawSections = raw.sections;
+    } else if (Array.isArray(raw.tietList) && raw.tietList.length > 0) {
+      rawSections = raw.tietList;
+    } else if (Array.isArray(raw.questions) && raw.questions.length > 0) {
+      rawSections = [{
+        title: raw.tiet || raw.sectionTitle || 'Nội dung bài học',
+        page: pages,
+        questions: raw.questions
+      }];
+    }
+
+    const sections = rawSections.map((sec, sIdx) => {
+      const secTitle = sec.title || sec.tiet || `Tiết ${sIdx + 1}`;
+      const secPage = sec.page || sec.pages || pages;
+      const qList = Array.isArray(sec.questions)
+        ? sec.questions
+        : (Array.isArray(sec.items) ? sec.items : []);
+
+      const questions = qList.map((q, qIdx) => normalizeQuestion(q, id, sIdx + 1, qIdx + 1));
+      return { title: secTitle, page: secPage, questions };
+    });
+
+    return { id, title, week, pages, sections };
+  }
+
+  function getAllLessons() {
+    const rawBatches = [
+      window.BATCH_1_DATA,
+      window.BATCH_2_DATA,
+      window.BATCH_3_DATA,
+      window.BATCH_4_DATA,
+      window.BATCH_5_DATA,
+      window.LESSONS_DATA,
+      window.TOAN4_DATA
+    ];
+
+    const lessons = [];
+    const seenIds = new Set();
+
+    rawBatches.forEach((batch, bIdx) => {
+      if (!batch) return;
+      const list = Array.isArray(batch)
+        ? batch
+        : (Array.isArray(batch.lessons) ? batch.lessons : Object.values(batch));
+
+      list.forEach((item, lIdx) => {
+        if (!item || typeof item !== 'object') return;
+        const normalized = normalizeLesson(item, bIdx + 1, lIdx + 1);
+        if (normalized && !seenIds.has(normalized.id)) {
+          seenIds.add(normalized.id);
+          lessons.push(normalized);
+        }
+      });
+    });
+
+    return lessons;
+  }
+
+  // =========================================================================
+  // 3. BỘ CHẤM ĐÁP ÁN THÔNG MINH (KHÔNG CHẤM OAN)
   // =========================================================================
   function normalizeNumberStr(str) {
     if (str === null || str === undefined) return '';
-    // Bỏ toàn bộ khoảng trắng giữa các chữ số (vd: "5 000", "5 0 00", "5000" -> "5000")
     return String(str).trim().replace(/\s+/g, '').replace(/,/g, '.').toLowerCase();
   }
 
@@ -597,7 +786,6 @@
       .replace(/[.;,]+$/g, '');
   }
 
-  // So sánh danh sách không phân biệt thứ tự (dùng cho liệt kê dãy số, tên các góc, tên hình...)
   function compareSetItems(userRaw, expectedArr) {
     const cleanTokens = (s) =>
       String(s)
@@ -642,12 +830,10 @@
         return eList.every((v, i) => v === uList[i]);
       }
       case 'any_valid_angle_desc': {
-        // Dành cho câu tìm 1 góc trong hình (ví dụ Bài 8 Tiết 3 Câu 1)
         const u = normalizeTextStr(raw).replace(/\s+/g, '');
         return rule.validPatterns.some(pat => u.includes(pat));
       }
       case 'drawing_confirm': {
-        // Dành cho câu yêu cầu vẽ đoạn thẳng/góc trực tiếp trên hình tương tác hoặc xác nhận
         return raw === 'done' || raw.length >= 2;
       }
       default:
@@ -665,12 +851,6 @@
       if (q.kind === 'mcq') {
         const checked = document.querySelector(`input[name="${fieldId}"]:checked`);
         userVal = checked ? checked.value : '';
-      } else if (inp.control === 'select') {
-        const el = document.getElementById(fieldId);
-        userVal = el ? el.value : '';
-      } else if (inp.control === 'interactive_svg') {
-        const el = document.getElementById(fieldId);
-        userVal = el ? el.value : '';
       } else {
         const el = document.getElementById(fieldId);
         userVal = el ? el.value : '';
@@ -684,13 +864,20 @@
   }
 
   // =========================================================================
-  // 3. RENDER DANH SÁCH TUẦN & BÀI (ÔN TẬP TUẦN)
+  // 4. RENDER DANH SÁCH TUẦN & BÀI (ÔN TẬP TUẦN)
   // =========================================================================
   function renderReviewList() {
     const container = document.getElementById('viewReviewList');
-    const data = window.BATCH_1_DATA || [];
+    const data = getAllLessons();
 
-    // Nhóm theo Tuần
+    if (data.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          Chưa tìm thấy dữ liệu bài học. Hãy kiểm tra các file <code>batch-1.js</code> đến <code>batch-5.js</code>.
+        </div>`;
+      return;
+    }
+
     const weeksMap = {};
     data.forEach(lesson => {
       if (!weeksMap[lesson.week]) weeksMap[lesson.week] = [];
@@ -737,22 +924,19 @@
   }
 
   // =========================================================================
-  // 4. RENDER CHI TIẾT CÂU HỎI TỪNG BÀI
+  // 5. RENDER CHI TIẾT CÂU HỎI TỪNG BÀI
   // =========================================================================
   function renderQuestionHTML(q, prefix = 'ans_', isRetryMode = false) {
     let bodyHtml = '';
 
-    // Hình vẽ SVG nếu có
     if (q.svg) {
       bodyHtml += `<div class="svg-box">${q.svg}</div>`;
     }
 
-    // Bảng dữ liệu / đề bài nếu có
     if (q.tableHtml) {
       bodyHtml += q.tableHtml;
     }
 
-    // Nội dung tương tác nhập liệu
     if (q.kind === 'mcq') {
       const fieldId = `${prefix}${q.id}_0`;
       bodyHtml += `<div class="mcq-options">`;
@@ -779,7 +963,6 @@
       });
       bodyHtml += `</div></div>`;
     } else {
-      // Dạng điền khuyết, bảng, nối, Đ/S, tính nhẩm, đặt tính, vẽ tương tác...
       bodyHtml += renderStructuredInputs(q, prefix);
     }
 
@@ -799,7 +982,6 @@
 
   function renderStructuredInputs(q, prefix) {
     if (!q.layoutHtml) {
-      // Render danh sách input mặc định theo từng dòng
       return q.inputs.map((inp, idx) => {
         const fieldId = `${prefix}${q.id}_${idx}`;
         if (inp.control === 'select') {
@@ -818,7 +1000,6 @@
       }).join('');
     }
 
-    // Thay thế placeholder {{0}}, {{1}}... trong layoutHtml bằng ô input thực tế
     let html = q.layoutHtml;
     q.inputs.forEach((inp, idx) => {
       const fieldId = `${prefix}${q.id}_${idx}`;
@@ -851,7 +1032,6 @@
     }
   }
 
-  // Hàm hỗ trợ tương tác click trên SVG (vẽ đoạn thẳng tạo góc ở Bài 8)
   function toggleSvgRay(svgGroupId, rayIndex, hiddenInputId) {
     const grp = document.getElementById(svgGroupId);
     if (!grp) return;
@@ -865,7 +1045,7 @@
   }
 
   function renderLessonDetail(lessonId) {
-    const lesson = (window.BATCH_1_DATA || []).find(l => l.id === lessonId);
+    const lesson = getAllLessons().find(l => l.id === lessonId);
     if (!lesson) return;
     const isLearned = !!learnedMap[lesson.id];
 
@@ -893,7 +1073,6 @@
       });
     });
 
-    // Tuyệt đối không có nút gợi ý làm bài hay làm lại — chỉ có nút Chấm bài ở cuối
     html += `
       <div class="submit-area">
         <button class="btn-grade" onclick="gradeLesson('${lesson.id}')">✔ CHẤM BÀI</button>
@@ -905,7 +1084,7 @@
   }
 
   function gradeLesson(lessonId) {
-    const lesson = (window.BATCH_1_DATA || []).find(l => l.id === lessonId);
+    const lesson = getAllLessons().find(l => l.id === lessonId);
     if (!lesson) return;
 
     let totalQuestions = 0;
@@ -929,7 +1108,6 @@
           exp.style.display = 'block';
           exp.innerHTML = `<strong>❌ Chưa chính xác — Hướng dẫn từng bước & Đáp án đúng:</strong><br/>${q.explanation}`;
 
-          // Tự động lưu toàn bộ câu sai vào Học lại
           retryMap[q.id] = {
             lessonId: lesson.id,
             lessonTitle: lesson.title,
@@ -941,7 +1119,6 @@
       });
     });
 
-    // Tự động đánh dấu Đã học khi hoàn thành chấm bài
     learnedMap[lesson.id] = true;
     saveState();
 
@@ -958,10 +1135,10 @@
   }
 
   // =========================================================================
-  // 5. KHU VỰC HỌC LẠI (LÀM LẠI TỪNG CÂU, CHỈ XÓA KHI ĐÚNG & TÍCH BỎ + LƯU)
+  // 6. KHU VỰC HỌC LẠI (LÀM LẠI TỪNG CÂU, CHỈ XÓA KHI ĐÚNG & TÍCH BỎ + LƯU)
   // =========================================================================
   function findQuestionById(qId) {
-    for (const lesson of (window.BATCH_1_DATA || [])) {
+    for (const lesson of getAllLessons()) {
       for (const sec of lesson.sections) {
         for (const q of sec.questions) {
           if (q.id === qId) return { lesson, sec, q };
